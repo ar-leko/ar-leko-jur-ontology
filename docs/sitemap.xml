@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/shapes/1.0.1/</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur-shapes.ttl</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/catalog.jsonld</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/catalog.ttl</loc>
+  </url>
+  <url>
+    <loc>https://ar-leko.github.io/ar-leko-jur-ontology/llms.txt</loc>
+  </url>
+</urlset>

@@ -1,0 +1,42 @@
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix org:     <http://www.w3.org/ns/org#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/arleko-jur> a dcat:Catalog, dcat:Dataset ;
+    dcterms:title "AR-LEKO-JUR — Ontología de Datos Abiertos de Justicia"@es ;
+    dcterms:title "AR-LEKO-JUR — Argentine Open Justice Data Ontology"@en ;
+    dcterms:title "AR-LEKO-JUR — Ontologia de Dados Abertos de Justiça"@pt ;
+    dcterms:description "Ontología OWL 2 de ar-leko para datos abiertos de justicia. Modela instituciones, casos del ministerio público, causas judiciales y el envío de archivos, sin datos personales."@es ;
+    dcterms:description "OWL 2 ontology by ar-leko for open justice data. It models institutions, public-prosecution cases, court proceedings and file submission, without personal data."@en ;
+    dcterms:description "Ontologia OWL 2 de ar-leko para dados abertos de justiça. Modela instituições, casos do ministério público, causas judiciais e o envio de arquivos, sem dados pessoais."@pt ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:publisher <https://github.com/ar-leko> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:issued "2026-12-05"^^xsd:date ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:identifier <https://w3id.org/arleko-jur> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/spa> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/eng> ;
+    dcterms:language <http://lexvo.org/id/iso639-3/por> ;
+    dcat:keyword "AR-LEKO-JUR", "ontología jurídica", "legal ontology", "datos abiertos de justicia", "open justice data", "OWL 2", "SHACL", "Argentina", "ministerio público", "Código Penal", "estadística judicial" ;
+    dcat:landingPage <https://ar-leko.github.io/ar-leko-jur-ontology/> ;
+    dcat:distribution <https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl> , <https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur-shapes.ttl> .
+
+<https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl> a dcat:Distribution ;
+    dcterms:title "AR-LEKO-JUR 1.0.1 en Turtle"@es ;
+    dcterms:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl> ;
+    dcat:accessURL <https://w3id.org/arleko-jur> .
+
+<https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur-shapes.ttl> a dcat:Distribution ;
+    dcterms:title "Perfil SHACL de AR-LEKO-JUR 1.0.1"@es ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur-shapes.ttl> ;
+    dcat:accessURL <https://w3id.org/arleko-jur/shapes/1.0.1> .
+
+<https://github.com/ar-leko> a foaf:Organization, org:Organization ;
+    foaf:name "ar-leko" ;
+    foaf:homepage <https://github.com/ar-leko> .

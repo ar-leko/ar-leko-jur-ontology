@@ -1,0 +1,2795 @@
+@prefix arlekojur: <https://w3id.org/arleko-jur#> .
+@prefix ajv:       <https://w3id.org/arleko-jur/vocab#> .
+@prefix sh:        <http://www.w3.org/ns/shacl#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms:   <http://purl.org/dc/terms/> .
+@prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/arleko-jur/shapes/1.0.1> a owl:Ontology ;
+    rdfs:label "Perfil SHACL de AR-LEKO-JUR 1.0.1"@es ;
+    rdfs:label "AR-LEKO-JUR 1.0.1 SHACL profile"@en ;
+    rdfs:label "Perfil SHACL de AR-LEKO-JUR 1.0.1"@pt ;
+    owl:versionIRI <https://w3id.org/arleko-jur/shapes/1.0.1> ;
+    owl:versionInfo "1.0.1" ;
+    dcterms:created "2026-12-06"^^xsd:date ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://w3id.org/arleko-jur> ;
+    rdfs:comment "Restricciones del protocolo que OWL no expresa: lista cerrada de delitos, un delito por expediente, códigos de provincia, IRIs en las propiedades de objeto y claves obligatorias de cada tabla. Los centinelas CSV na, sd y null se omiten, así que las columnas opcionales no tienen minCount."@es ;
+    rdfs:comment "Protocol constraints OWL does not express: the closed offence list, one offence per proceeding, province codes, IRIs on object properties, and the mandatory key of each table. CSV sentinels na, sd and null are omitted, so optional columns have no minCount."@en ;
+    rdfs:comment "Restrições do protocolo que OWL não expressa: lista fechada de delitos, um delito por expediente, códigos de província, IRIs nas propriedades de objeto e a chave obrigatória de cada tabela. Os sentinelas CSV na, sd e null omitem-se, de modo que as colunas opcionais não têm minCount."@pt .
+
+# Lista cerrada de delitos de AR-LEKO-JUR 1.0.1.
+# Cada imputación, decisión, acto procesal penal y recurso penal señala
+# un individuo de esta lista. Varios registros combinan delitos.
+# Un IRI que no está aquí no es un delito válido.
+# La anotación adicional es opcional y puede repetirse.
+# codigoDelito queda en el individuo de la lista y no sustituye este enlace.
+
+arlekojur:ListaDelito a sh:NodeShape ;
+    rdfs:label "lista cerrada de delitos"@es ;
+    sh:in (
+        ajv:Delito-CP.079.0.00.00.00
+        ajv:Delito-CP.080.0.00.00.00
+        ajv:Delito-CP.080.0.01.01.00
+        ajv:Delito-CP.080.0.01.02.00
+        ajv:Delito-CP.080.0.01.03.00
+        ajv:Delito-CP.080.0.01.04.00
+        ajv:Delito-CP.080.0.01.05.00
+        ajv:Delito-CP.080.0.01.06.00
+        ajv:Delito-CP.080.0.01.07.00
+        ajv:Delito-CP.080.0.01.08.00
+        ajv:Delito-CP.080.0.01.09.00
+        ajv:Delito-CP.080.0.01.10.00
+        ajv:Delito-CP.080.0.01.11.00
+        ajv:Delito-CP.080.0.01.12.00
+        ajv:Delito-CP.080.0.02.00.00
+        ajv:Delito-CP.081.0.00.00.00
+        ajv:Delito-CP.081.0.00.01.01
+        ajv:Delito-CP.081.0.00.01.02
+        ajv:Delito-CP.082.0.00.00.00
+        ajv:Delito-CP.082.0.00.00.01
+        ajv:Delito-CP.082.0.00.00.02
+        ajv:Delito-CP.083.0.00.00.00
+        ajv:Delito-CP.084.0.00.00.00
+        ajv:Delito-CP.084.0.01.00.00
+        ajv:Delito-CP.084.0.02.00.00
+        ajv:Delito-CP.084.2.00.00.00
+        ajv:Delito-CP.084.2.01.00.00
+        ajv:Delito-CP.084.2.02.00.00
+        ajv:Delito-CP.085.0.00.00.00
+        ajv:Delito-CP.085.0.00.01.01
+        ajv:Delito-CP.085.0.00.01.02
+        ajv:Delito-CP.085.0.00.02.01
+        ajv:Delito-CP.085.0.00.02.02
+        ajv:Delito-CP.086.0.00.00.00
+        ajv:Delito-CP.086.0.00.01.01
+        ajv:Delito-CP.086.0.00.01.02
+        ajv:Delito-CP.086.0.00.02.01
+        ajv:Delito-CP.086.0.00.02.02
+        ajv:Delito-CP.087.0.00.00.00
+        ajv:Delito-CP.088.0.00.00.00
+        ajv:Delito-CP.089.0.00.00.00
+        ajv:Delito-CP.090.0.00.00.00
+        ajv:Delito-CP.091.0.00.00.00
+        ajv:Delito-CP.092.0.00.00.01
+        ajv:Delito-CP.092.0.00.00.02
+        ajv:Delito-CP.092.0.00.00.03
+        ajv:Delito-CP.092.0.00.01.01
+        ajv:Delito-CP.092.0.00.01.02
+        ajv:Delito-CP.092.0.00.01.03
+        ajv:Delito-CP.092.0.00.02.01
+        ajv:Delito-CP.092.0.00.02.02
+        ajv:Delito-CP.092.0.00.02.03
+        ajv:Delito-CP.092.0.00.03.01
+        ajv:Delito-CP.092.0.00.03.02
+        ajv:Delito-CP.092.0.00.03.03
+        ajv:Delito-CP.092.0.00.04.01
+        ajv:Delito-CP.092.0.00.04.02
+        ajv:Delito-CP.092.0.00.04.03
+        ajv:Delito-CP.092.0.00.05.01
+        ajv:Delito-CP.092.0.00.05.02
+        ajv:Delito-CP.092.0.00.05.03
+        ajv:Delito-CP.092.0.00.06.01
+        ajv:Delito-CP.092.0.00.06.02
+        ajv:Delito-CP.092.0.00.06.03
+        ajv:Delito-CP.092.0.00.07.01
+        ajv:Delito-CP.092.0.00.07.02
+        ajv:Delito-CP.092.0.00.07.03
+        ajv:Delito-CP.092.0.00.08.01
+        ajv:Delito-CP.092.0.00.08.02
+        ajv:Delito-CP.092.0.00.08.03
+        ajv:Delito-CP.092.0.00.09.01
+        ajv:Delito-CP.092.0.00.09.02
+        ajv:Delito-CP.092.0.00.09.03
+        ajv:Delito-CP.092.0.00.10.01
+        ajv:Delito-CP.092.0.00.10.02
+        ajv:Delito-CP.092.0.00.10.03
+        ajv:Delito-CP.092.0.00.11.01
+        ajv:Delito-CP.092.0.00.11.02
+        ajv:Delito-CP.092.0.00.11.03
+        ajv:Delito-CP.092.0.00.12.01
+        ajv:Delito-CP.092.0.00.12.02
+        ajv:Delito-CP.092.0.00.12.03
+        ajv:Delito-CP.093.0.00.00.01
+        ajv:Delito-CP.093.0.00.00.02
+        ajv:Delito-CP.093.0.00.00.03
+        ajv:Delito-CP.094.0.00.00.00
+        ajv:Delito-CP.094.0.01.00.00
+        ajv:Delito-CP.094.0.02.00.00
+        ajv:Delito-CP.094.2.00.00.00
+        ajv:Delito-CP.094.2.01.00.00
+        ajv:Delito-CP.094.2.02.00.00
+        ajv:Delito-CP.095.0.00.00.00
+        ajv:Delito-CP.095.0.00.00.01
+        ajv:Delito-CP.095.0.00.00.02
+        ajv:Delito-CP.096.0.00.00.00
+        ajv:Delito-CP.097.0.00.00.00
+        ajv:Delito-CP.097.0.00.01.00
+        ajv:Delito-CP.097.0.00.02.01
+        ajv:Delito-CP.097.0.00.02.02
+        ajv:Delito-CP.098.0.00.00.00
+        ajv:Delito-CP.098.0.00.01.00
+        ajv:Delito-CP.098.0.00.02.00
+        ajv:Delito-CP.098.0.00.03.00
+        ajv:Delito-CP.099.0.00.00.00
+        ajv:Delito-CP.099.0.00.01.00
+        ajv:Delito-CP.099.0.00.02.00
+        ajv:Delito-CP.100.0.00.00.00
+        ajv:Delito-CP.100.0.00.01.00
+        ajv:Delito-CP.100.0.00.02.00
+        ajv:Delito-CP.100.0.00.03.00
+        ajv:Delito-CP.101.0.00.00.00
+        ajv:Delito-CP.101.0.00.01.00
+        ajv:Delito-CP.101.0.00.02.00
+        ajv:Delito-CP.102.0.00.00.00
+        ajv:Delito-CP.102.0.00.00.01
+        ajv:Delito-CP.102.0.00.00.02
+        ajv:Delito-CP.103.0.00.00.00
+        ajv:Delito-CP.103.0.00.00.01
+        ajv:Delito-CP.103.0.00.00.02
+        ajv:Delito-CP.104.0.00.00.00
+        ajv:Delito-CP.104.0.01.00.00
+        ajv:Delito-CP.104.0.02.00.00
+        ajv:Delito-CP.104.0.03.00.00
+        ajv:Delito-CP.105.0.00.00.00
+        ajv:Delito-CP.105.0.00.00.01
+        ajv:Delito-CP.105.0.00.00.02
+        ajv:Delito-CP.106.0.00.00.00
+        ajv:Delito-CP.106.0.01.00.00
+        ajv:Delito-CP.106.0.02.00.00
+        ajv:Delito-CP.106.0.03.00.00
+        ajv:Delito-CP.107.0.00.00.00
+        ajv:Delito-CP.108.0.00.00.00
+        ajv:Delito-CP.109.0.00.00.00
+        ajv:Delito-CP.110.0.00.00.00
+        ajv:Delito-CP.113.0.00.00.00
+        ajv:Delito-CP.114.0.00.00.00
+        ajv:Delito-CP.115.0.00.00.00
+        ajv:Delito-CP.116.0.00.00.00
+        ajv:Delito-CP.117.2.00.00.00
+        ajv:Delito-CP.117.2.00.02.00
+        ajv:Delito-CP.117.2.00.03.00
+        ajv:Delito-CP.117.2.00.04.00
+        ajv:Delito-CP.119.0.00.00.00
+        ajv:Delito-CP.119.0.01.00.00
+        ajv:Delito-CP.119.0.02.00.00
+        ajv:Delito-CP.119.0.03.00.00
+        ajv:Delito-CP.119.0.04.01.01
+        ajv:Delito-CP.119.0.04.01.02
+        ajv:Delito-CP.119.0.04.02.01
+        ajv:Delito-CP.119.0.04.02.02
+        ajv:Delito-CP.119.0.04.03.01
+        ajv:Delito-CP.119.0.04.03.02
+        ajv:Delito-CP.119.0.04.04.01
+        ajv:Delito-CP.119.0.04.04.02
+        ajv:Delito-CP.119.0.04.05.01
+        ajv:Delito-CP.119.0.04.05.02
+        ajv:Delito-CP.119.0.04.06.01
+        ajv:Delito-CP.119.0.04.06.02
+        ajv:Delito-CP.119.0.05.01.00
+        ajv:Delito-CP.119.0.05.02.00
+        ajv:Delito-CP.119.0.05.04.00
+        ajv:Delito-CP.119.0.05.05.00
+        ajv:Delito-CP.119.0.05.06.00
+        ajv:Delito-CP.120.0.00.00.00
+        ajv:Delito-CP.120.0.01.00.00
+        ajv:Delito-CP.120.0.02.00.00
+        ajv:Delito-CP.124.0.00.00.00
+        ajv:Delito-CP.124.0.00.00.01
+        ajv:Delito-CP.124.0.00.00.02
+        ajv:Delito-CP.125.0.00.00.00
+        ajv:Delito-CP.125.0.01.00.00
+        ajv:Delito-CP.125.0.02.00.00
+        ajv:Delito-CP.125.0.03.00.00
+        ajv:Delito-CP.125.2.00.00.00
+        ajv:Delito-CP.126.0.00.00.00
+        ajv:Delito-CP.126.0.01.01.00
+        ajv:Delito-CP.126.0.01.02.00
+        ajv:Delito-CP.126.0.01.03.00
+        ajv:Delito-CP.126.0.02.01.00
+        ajv:Delito-CP.126.0.02.02.00
+        ajv:Delito-CP.126.0.02.03.00
+        ajv:Delito-CP.127.0.00.00.00
+        ajv:Delito-CP.127.0.01.00.00
+        ajv:Delito-CP.127.0.02.01.00
+        ajv:Delito-CP.127.0.02.02.00
+        ajv:Delito-CP.127.0.02.03.00
+        ajv:Delito-CP.127.0.03.01.00
+        ajv:Delito-CP.127.0.03.02.00
+        ajv:Delito-CP.127.0.03.03.00
+        ajv:Delito-CP.128.0.00.00.00
+        ajv:Delito-CP.128.0.01.00.00
+        ajv:Delito-CP.128.0.02.00.00
+        ajv:Delito-CP.128.0.03.00.00
+        ajv:Delito-CP.128.0.00.00.00-1
+        ajv:Delito-CP.128.0.01.00.00-1
+        ajv:Delito-CP.128.0.02.00.00-1
+        ajv:Delito-CP.128.0.03.00.00-1
+        ajv:Delito-CP.128.0.04.00.00
+        ajv:Delito-CP.129.0.00.00.00
+        ajv:Delito-CP.129.0.01.00.00
+        ajv:Delito-CP.129.0.02.00.00
+        ajv:Delito-CP.130.0.00.00.00
+        ajv:Delito-CP.130.0.01.00.00
+        ajv:Delito-CP.130.0.02.00.00
+        ajv:Delito-CP.130.0.03.00.00
+        ajv:Delito-CP.131.0.00.00.00
+        ajv:Delito-CP.134.0.00.00.00
+        ajv:Delito-CP.135.0.00.00.00
+        ajv:Delito-CP.135.0.00.01.00
+        ajv:Delito-CP.135.0.00.02.00
+        ajv:Delito-CP.136.0.00.00.00
+        ajv:Delito-CP.136.0.01.01.00
+        ajv:Delito-CP.136.0.01.02.00
+        ajv:Delito-CP.136.0.02.00.00
+        ajv:Delito-CP.136.0.03.00.00
+        ajv:Delito-CP.137.0.00.00.00
+        ajv:Delito-CP.138.0.00.00.00
+        ajv:Delito-CP.139.0.00.00.00
+        ajv:Delito-CP.139.0.00.01.00
+        ajv:Delito-CP.139.0.00.02.00
+        ajv:Delito-CP.139.2.00.00.00
+        ajv:Delito-CP.139.2.01.00.00
+        ajv:Delito-CP.139.2.02.00.00
+        ajv:Delito-CP.140.0.00.00.00
+        ajv:Delito-CP.141.0.00.00.00
+        ajv:Delito-CP.142.0.00.00.00
+        ajv:Delito-CP.142.0.00.01.00
+        ajv:Delito-CP.142.0.00.02.00
+        ajv:Delito-CP.142.0.00.03.00
+        ajv:Delito-CP.142.0.00.04.00
+        ajv:Delito-CP.142.0.00.05.00
+        ajv:Delito-CP.142.2.00.00.00
+        ajv:Delito-CP.142.2.01.00.01
+        ajv:Delito-CP.142.2.01.00.02
+        ajv:Delito-CP.142.2.02.01.00
+        ajv:Delito-CP.142.2.02.02.00
+        ajv:Delito-CP.142.2.02.03.00
+        ajv:Delito-CP.142.2.02.04.00
+        ajv:Delito-CP.142.2.02.05.00
+        ajv:Delito-CP.142.2.02.06.00
+        ajv:Delito-CP.142.2.03.00.00
+        ajv:Delito-CP.142.2.04.00.00
+        ajv:Delito-CP.142.2.05.00.00
+        ajv:Delito-CP.142.3.00.00.00
+        ajv:Delito-CP.142.3.01.00.00
+        ajv:Delito-CP.142.3.02.00.00
+        ajv:Delito-CP.142.3.03.00.00
+        ajv:Delito-CP.143.0.00.00.00
+        ajv:Delito-CP.143.0.00.01.00
+        ajv:Delito-CP.143.0.00.02.00
+        ajv:Delito-CP.143.0.00.03.00
+        ajv:Delito-CP.143.0.00.04.00
+        ajv:Delito-CP.143.0.00.05.00
+        ajv:Delito-CP.143.0.00.06.00
+        ajv:Delito-CP.144.0.00.00.00
+        ajv:Delito-CP.144.2.00.00.00
+        ajv:Delito-CP.144.2.01.01.00
+        ajv:Delito-CP.144.2.01.02.00
+        ajv:Delito-CP.144.2.01.03.00
+        ajv:Delito-CP.144.2.02.00.00
+        ajv:Delito-CP.144.3.00.00.00
+        ajv:Delito-CP.144.3.00.01.00
+        ajv:Delito-CP.144.3.00.02.01
+        ajv:Delito-CP.144.3.00.02.02
+        ajv:Delito-CP.144.4.00.00.00
+        ajv:Delito-CP.144.4.00.01.00
+        ajv:Delito-CP.144.4.00.02.00
+        ajv:Delito-CP.144.4.00.03.00
+        ajv:Delito-CP.144.4.00.04.00
+        ajv:Delito-CP.144.5.00.00.00
+        ajv:Delito-CP.145.0.00.00.00
+        ajv:Delito-CP.145.2.00.00.00
+        ajv:Delito-CP.145.3.00.00.00
+        ajv:Delito-CP.145.3.01.01.00
+        ajv:Delito-CP.145.3.01.02.00
+        ajv:Delito-CP.145.3.01.03.00
+        ajv:Delito-CP.145.3.01.04.00
+        ajv:Delito-CP.145.3.01.05.00
+        ajv:Delito-CP.145.3.01.06.00
+        ajv:Delito-CP.145.3.01.07.00
+        ajv:Delito-CP.145.3.02.00.00
+        ajv:Delito-CP.145.3.03.00.00
+        ajv:Delito-CP.146.0.00.00.00
+        ajv:Delito-CP.147.0.00.00.00
+        ajv:Delito-CP.148.0.00.00.00
+        ajv:Delito-CP.148.2.00.00.00
+        ajv:Delito-CP.149.0.00.00.00
+        ajv:Delito-CP.149.0.01.00.00
+        ajv:Delito-CP.149.0.02.00.00
+        ajv:Delito-CP.149.2.00.00.00
+        ajv:Delito-CP.149.2.01.00.01
+        ajv:Delito-CP.149.2.01.00.02
+        ajv:Delito-CP.149.2.02.00.00
+        ajv:Delito-CP.149.3.00.00.00
+        ajv:Delito-CP.149.3.00.01.00
+        ajv:Delito-CP.149.3.00.02.01
+        ajv:Delito-CP.149.3.00.02.02
+        ajv:Delito-CP.150.0.00.00.00
+        ajv:Delito-CP.151.0.00.00.00
+        ajv:Delito-CP.153.0.00.00.00
+        ajv:Delito-CP.153.0.01.00.00
+        ajv:Delito-CP.153.0.02.00.00
+        ajv:Delito-CP.153.0.03.00.00
+        ajv:Delito-CP.153.0.04.00.00
+        ajv:Delito-CP.153.2.00.00.00
+        ajv:Delito-CP.153.2.01.00.00
+        ajv:Delito-CP.153.2.02.00.00
+        ajv:Delito-CP.154.0.00.00.00
+        ajv:Delito-CP.155.0.00.00.00
+        ajv:Delito-CP.156.0.00.00.00
+        ajv:Delito-CP.157.0.00.00.00
+        ajv:Delito-CP.157.2.00.00.00
+        ajv:Delito-CP.157.2.01.01.00
+        ajv:Delito-CP.157.2.01.02.00
+        ajv:Delito-CP.157.2.01.03.00
+        ajv:Delito-CP.157.2.02.00.00
+        ajv:Delito-CP.158.0.00.00.00
+        ajv:Delito-CP.159.0.00.00.00
+        ajv:Delito-CP.160.0.00.00.00
+        ajv:Delito-CP.161.0.00.00.00
+        ajv:Delito-CP.162.0.00.00.00
+        ajv:Delito-CP.163.0.00.00.00
+        ajv:Delito-CP.163.0.00.01.00
+        ajv:Delito-CP.163.0.00.02.00
+        ajv:Delito-CP.163.0.00.03.00
+        ajv:Delito-CP.163.0.00.04.00
+        ajv:Delito-CP.163.0.00.05.00
+        ajv:Delito-CP.163.0.00.06.00
+        ajv:Delito-CP.163.2.00.00.00
+        ajv:Delito-CP.164.0.00.00.00
+        ajv:Delito-CP.165.0.00.00.00
+        ajv:Delito-CP.166.0.00.00.00
+        ajv:Delito-CP.166.0.02.00.00
+        ajv:Delito-CP.166.0.03.00.00
+        ajv:Delito-CP.166.0.01.01.00
+        ajv:Delito-CP.166.0.01.02.00
+        ajv:Delito-CP.167.0.00.00.00
+        ajv:Delito-CP.167.0.00.01.00
+        ajv:Delito-CP.167.0.00.02.00
+        ajv:Delito-CP.167.0.00.03.00
+        ajv:Delito-CP.167.0.00.04.01
+        ajv:Delito-CP.167.0.00.04.02
+        ajv:Delito-CP.167.0.00.04.03
+        ajv:Delito-CP.167.0.00.04.04
+        ajv:Delito-CP.167.0.00.04.05
+        ajv:Delito-CP.167.0.00.04.06
+        ajv:Delito-CP.167.2.00.00.00
+        ajv:Delito-CP.167.3.00.00.00
+        ajv:Delito-CP.167.3.01.00.00
+        ajv:Delito-CP.167.3.02.00.00
+        ajv:Delito-CP.167.4.00.00.00
+        ajv:Delito-CP.167.4.00.01.00
+        ajv:Delito-CP.167.4.00.02.00
+        ajv:Delito-CP.167.4.00.03.00
+        ajv:Delito-CP.167.4.00.04.00
+        ajv:Delito-CP.167.4.00.05.00
+        ajv:Delito-CP.167.4.00.06.00
+        ajv:Delito-CP.167.5.00.00.00
+        ajv:Delito-CP.168.0.00.00.00
+        ajv:Delito-CP.168.0.01.00.00
+        ajv:Delito-CP.168.0.02.00.00
+        ajv:Delito-CP.169.0.00.00.00
+        ajv:Delito-CP.170.0.00.00.00
+        ajv:Delito-CP.170.0.01.00.01
+        ajv:Delito-CP.170.0.01.00.02
+        ajv:Delito-CP.170.0.02.01.00
+        ajv:Delito-CP.170.0.02.02.00
+        ajv:Delito-CP.170.0.02.03.00
+        ajv:Delito-CP.170.0.02.04.00
+        ajv:Delito-CP.170.0.02.05.00
+        ajv:Delito-CP.170.0.02.06.00
+        ajv:Delito-CP.170.0.03.00.00
+        ajv:Delito-CP.170.0.04.00.00
+        ajv:Delito-CP.170.0.05.00.00
+        ajv:Delito-CP.171.0.00.00.00
+        ajv:Delito-CP.172.0.00.00.00
+        ajv:Delito-CP.173.0.00.00.00
+        ajv:Delito-CP.173.0.00.01.00
+        ajv:Delito-CP.173.0.00.02.00
+        ajv:Delito-CP.173.0.00.03.00
+        ajv:Delito-CP.173.0.00.04.00
+        ajv:Delito-CP.173.0.00.05.00
+        ajv:Delito-CP.173.0.00.06.00
+        ajv:Delito-CP.173.0.00.07.00
+        ajv:Delito-CP.173.0.00.08.00
+        ajv:Delito-CP.173.0.00.09.00
+        ajv:Delito-CP.173.0.00.10.00
+        ajv:Delito-CP.173.0.00.11.00
+        ajv:Delito-CP.173.0.00.12.00
+        ajv:Delito-CP.173.0.00.13.00
+        ajv:Delito-CP.173.0.00.14.00
+        ajv:Delito-CP.173.0.00.15.00
+        ajv:Delito-CP.173.0.00.16.00
+        ajv:Delito-CP.174.0.00.00.00
+        ajv:Delito-CP.174.0.01.01.00
+        ajv:Delito-CP.174.0.01.02.00
+        ajv:Delito-CP.174.0.01.03.00
+        ajv:Delito-CP.174.0.01.04.00
+        ajv:Delito-CP.174.0.01.05.00
+        ajv:Delito-CP.174.0.01.06.00
+        ajv:Delito-CP.174.0.02.00.00
+        ajv:Delito-CP.175.0.00.00.00
+        ajv:Delito-CP.175.0.00.01.00
+        ajv:Delito-CP.175.0.00.02.00
+        ajv:Delito-CP.175.0.00.03.00
+        ajv:Delito-CP.175.0.00.04.00
+        ajv:Delito-CP.175.2.00.00.00
+        ajv:Delito-CP.175.2.01.00.00
+        ajv:Delito-CP.175.2.02.00.00
+        ajv:Delito-CP.175.2.03.00.00
+        ajv:Delito-CP.176.0.00.00.00
+        ajv:Delito-CP.176.0.00.01.00
+        ajv:Delito-CP.176.0.00.02.00
+        ajv:Delito-CP.176.0.00.03.00
+        ajv:Delito-CP.177.0.00.00.00
+        ajv:Delito-CP.178.0.00.00.00
+        ajv:Delito-CP.178.0.00.00.01
+        ajv:Delito-CP.178.0.00.00.02
+        ajv:Delito-CP.179.0.00.00.00
+        ajv:Delito-CP.179.0.01.00.00
+        ajv:Delito-CP.179.0.02.00.00
+        ajv:Delito-CP.180.0.00.00.00
+        ajv:Delito-CP.180.0.01.00.00
+        ajv:Delito-CP.180.0.02.00.00
+        ajv:Delito-CP.181.0.00.00.00
+        ajv:Delito-CP.181.0.00.01.00
+        ajv:Delito-CP.181.0.00.02.00
+        ajv:Delito-CP.181.0.00.03.00
+        ajv:Delito-CP.182.0.00.00.00
+        ajv:Delito-CP.182.0.01.01.00
+        ajv:Delito-CP.182.0.01.02.00
+        ajv:Delito-CP.182.0.01.03.00
+        ajv:Delito-CP.182.0.02.00.00
+        ajv:Delito-CP.183.0.00.00.00
+        ajv:Delito-CP.183.0.01.00.00
+        ajv:Delito-CP.183.0.02.00.00
+        ajv:Delito-CP.184.0.00.00.00
+        ajv:Delito-CP.184.0.00.01.00
+        ajv:Delito-CP.184.0.00.02.00
+        ajv:Delito-CP.184.0.00.03.00
+        ajv:Delito-CP.184.0.00.04.00
+        ajv:Delito-CP.184.0.00.05.00
+        ajv:Delito-CP.184.0.00.06.00
+        ajv:Delito-CP.186.0.00.00.00
+        ajv:Delito-CP.186.0.00.01.00
+        ajv:Delito-CP.186.0.00.02.01
+        ajv:Delito-CP.186.0.00.02.02
+        ajv:Delito-CP.186.0.00.02.03
+        ajv:Delito-CP.186.0.00.02.04
+        ajv:Delito-CP.186.0.00.02.05
+        ajv:Delito-CP.186.0.00.02.06
+        ajv:Delito-CP.186.0.00.03.00
+        ajv:Delito-CP.186.0.00.04.00
+        ajv:Delito-CP.186.0.00.05.00
+        ajv:Delito-CP.187.0.00.00.00
+        ajv:Delito-CP.188.0.00.00.00
+        ajv:Delito-CP.188.0.01.00.00
+        ajv:Delito-CP.188.0.02.00.00
+        ajv:Delito-CP.189.0.00.00.00
+        ajv:Delito-CP.189.0.01.00.00
+        ajv:Delito-CP.189.0.02.00.00
+        ajv:Delito-CP.189.2.00.00.00
+        ajv:Delito-CP.189.2.00.01.01
+        ajv:Delito-CP.189.2.00.01.02
+        ajv:Delito-CP.189.2.00.01.03
+        ajv:Delito-CP.189.2.00.02.01
+        ajv:Delito-CP.189.2.00.02.02
+        ajv:Delito-CP.189.2.00.02.03
+        ajv:Delito-CP.189.2.00.02.04
+        ajv:Delito-CP.189.2.00.02.05
+        ajv:Delito-CP.189.2.00.02.06
+        ajv:Delito-CP.189.2.00.02.07
+        ajv:Delito-CP.190.2.00.02.08
+        ajv:Delito-CP.189.2.00.02.09
+        ajv:Delito-CP.189.2.00.03.01
+        ajv:Delito-CP.189.2.00.03.02
+        ajv:Delito-CP.189.2.00.04.01
+        ajv:Delito-CP.189.2.00.04.02
+        ajv:Delito-CP.189.2.00.04.03
+        ajv:Delito-CP.189.2.00.04.04
+        ajv:Delito-CP.189.2.00.05.01
+        ajv:Delito-CP.189.2.00.05.02
+        ajv:Delito-CP.190.0.00.00.00
+        ajv:Delito-CP.190.0.01.00.00
+        ajv:Delito-CP.190.0.02.00.00
+        ajv:Delito-CP.190.0.03.00.01
+        ajv:Delito-CP.190.0.03.00.02
+        ajv:Delito-CP.191.0.00.00.00
+        ajv:Delito-CP.191.0.00.01.00
+        ajv:Delito-CP.191.0.00.02.00
+        ajv:Delito-CP.191.0.00.03.00
+        ajv:Delito-CP.191.0.00.04.00
+        ajv:Delito-CP.192.0.00.00.00
+        ajv:Delito-CP.192.0.00.00.01
+        ajv:Delito-CP.192.0.00.00.02
+        ajv:Delito-CP.192.0.00.00.03
+        ajv:Delito-CP.192.0.00.00.04
+        ajv:Delito-CP.193.0.00.00.00
+        ajv:Delito-CP.193.2.00.00.00
+        ajv:Delito-CP.193.2.01.00.00
+        ajv:Delito-CP.193.2.02.00.00
+        ajv:Delito-CP.194.0.00.00.00
+        ajv:Delito-CP.195.0.00.00.00
+        ajv:Delito-CP.196.0.00.00.00
+        ajv:Delito-CP.196.0.01.00.00
+        ajv:Delito-CP.196.0.02.00.00
+        ajv:Delito-CP.197.0.00.00.00
+        ajv:Delito-CP.198.0.00.00.00
+        ajv:Delito-CP.198.0.00.01.00
+        ajv:Delito-CP.198.0.00.02.00
+        ajv:Delito-CP.198.0.00.03.00
+        ajv:Delito-CP.198.0.00.04.00
+        ajv:Delito-CP.198.0.00.05.00
+        ajv:Delito-CP.198.0.00.06.00
+        ajv:Delito-CP.198.0.00.07.00
+        ajv:Delito-CP.199.0.00.00.00
+        ajv:Delito-CP.200.0.00.00.00
+        ajv:Delito-CP.201.0.00.00.00
+        ajv:Delito-CP.201.2.00.00.00
+        ajv:Delito-CP.201.2.00.00.01
+        ajv:Delito-CP.201.2.00.00.02
+        ajv:Delito-CP.201.2.00.00.03
+        ajv:Delito-CP.202.0.00.00.00
+        ajv:Delito-CP.203.0.00.00.00
+        ajv:Delito-CP.203.0.00.00.01
+        ajv:Delito-CP.203.0.00.00.02
+        ajv:Delito-CP.203.0.00.00.03
+        ajv:Delito-CP.203.0.00.00.04
+        ajv:Delito-CP.203.0.00.00.05
+        ajv:Delito-CP.203.0.00.00.06
+        ajv:Delito-CP.204.0.00.00.00
+        ajv:Delito-CP.204.2.00.00.00
+        ajv:Delito-CP.204.3.00.00.00
+        ajv:Delito-CP.204.4.00.00.00
+        ajv:Delito-CP.204.5.00.00.00
+        ajv:Delito-CP.205.0.00.00.00
+        ajv:Delito-CP.206.0.00.00.00
+        ajv:Delito-CP.207.0.00.00.00
+        ajv:Delito-CP.208.0.00.00.00
+        ajv:Delito-CP.208.0.00.01.00
+        ajv:Delito-CP.208.0.00.02.00
+        ajv:Delito-CP.208.0.00.03.00
+        ajv:Delito-CP.209.0.00.00.00
+        ajv:Delito-CP.209.2.00.00.00
+        ajv:Delito-CP.209.2.00.00.01
+        ajv:Delito-CP.209.2.00.00.02
+        ajv:Delito-CP.210.0.00.00.00
+        ajv:Delito-CP.210.0.00.00.01
+        ajv:Delito-CP.210.0.00.00.02
+        ajv:Delito-CP.210.2.00.00.00
+        ajv:Delito-CP.211.0.00.00.00
+        ajv:Delito-CP.211.0.01.00.00
+        ajv:Delito-CP.211.0.02.00.00
+        ajv:Delito-CP.212.0.00.00.00
+        ajv:Delito-CP.213.0.00.00.00
+        ajv:Delito-CP.213.2.00.00.00
+        ajv:Delito-CP.214.0.00.00.00
+        ajv:Delito-CP.215.0.00.00.00
+        ajv:Delito-CP.215.0.00.01.00
+        ajv:Delito-CP.215.0.00.02.00
+        ajv:Delito-CP.215.0.00.03.00
+        ajv:Delito-CP.216.0.00.00.00
+        ajv:Delito-CP.219.0.00.00.00
+        ajv:Delito-CP.219.0.01.00.01
+        ajv:Delito-CP.219.0.01.00.02
+        ajv:Delito-CP.219.0.02.00.01
+        ajv:Delito-CP.219.0.02.00.02
+        ajv:Delito-CP.220.0.00.00.00
+        ajv:Delito-CP.220.0.01.00.00
+        ajv:Delito-CP.220.0.02.00.00
+        ajv:Delito-CP.221.0.00.00.00
+        ajv:Delito-CP.222.0.00.00.00
+        ajv:Delito-CP.222.0.01.00.00
+        ajv:Delito-CP.222.0.02.00.01
+        ajv:Delito-CP.222.0.02.00.02
+        ajv:Delito-CP.222.0.03.00.00
+        ajv:Delito-CP.223.0.00.00.00
+        ajv:Delito-CP.224.0.00.00.00
+        ajv:Delito-CP.225.0.00.00.00
+        ajv:Delito-CP.226.0.00.00.00
+        ajv:Delito-CP.226.0.00.00.01
+        ajv:Delito-CP.226.0.00.00.02
+        ajv:Delito-CP.226.0.00.00.03
+        ajv:Delito-CP.226.2.00.00.00
+        ajv:Delito-CP.227.0.00.00.00
+        ajv:Delito-CP.227.2.00.00.00
+        ajv:Delito-CP.227.2.00.00.01
+        ajv:Delito-CP.227.2.00.00.02
+        ajv:Delito-CP.227.2.00.00.03
+        ajv:Delito-CP.227.3.00.00.00
+        ajv:Delito-CP.228.0.00.00.00
+        ajv:Delito-CP.228.0.00.00.01
+        ajv:Delito-CP.228.0.00.00.02
+        ajv:Delito-CP.229.0.00.00.00
+        ajv:Delito-CP.230.0.00.00.00
+        ajv:Delito-CP.230.0.00.01.00
+        ajv:Delito-CP.230.0.00.02.00
+        ajv:Delito-CP.237.0.00.00.00
+        ajv:Delito-CP.238.0.00.00.00
+        ajv:Delito-CP.238.0.00.01.00
+        ajv:Delito-CP.238.0.00.02.00
+        ajv:Delito-CP.238.0.00.03.00
+        ajv:Delito-CP.238.0.00.04.00
+        ajv:Delito-CP.238.2.00.00.00
+        ajv:Delito-CP.238.2.01.00.00
+        ajv:Delito-CP.238.2.02.00.00
+        ajv:Delito-CP.238.3.00.00.00
+        ajv:Delito-CP.238.3.00.00.01
+        ajv:Delito-CP.238.3.00.00.02
+        ajv:Delito-CP.238.3.00.00.03
+        ajv:Delito-CP.239.0.00.00.00
+        ajv:Delito-CP.240.0.00.00.00
+        ajv:Delito-CP.241.0.00.00.00
+        ajv:Delito-CP.241.0.00.01.00
+        ajv:Delito-CP.241.0.00.02.00
+        ajv:Delito-CP.241.2.00.00.00
+        ajv:Delito-CP.241.2.00.01.00
+        ajv:Delito-CP.241.2.00.02.00
+        ajv:Delito-CP.241.2.00.03.00
+        ajv:Delito-CP.241.2.00.04.00
+        ajv:Delito-CP.241.2.00.05.00
+        ajv:Delito-CP.242.0.00.00.00
+        ajv:Delito-CP.243.0.00.00.00
+        ajv:Delito-CP.245.0.00.00.00
+        ajv:Delito-CP.246.0.00.00.00
+        ajv:Delito-CP.246.0.01.01.00
+        ajv:Delito-CP.246.0.01.02.00
+        ajv:Delito-CP.246.0.01.03.00
+        ajv:Delito-CP.246.0.02.00.01
+        ajv:Delito-CP.246.0.02.00.02
+        ajv:Delito-CP.247.0.00.00.00
+        ajv:Delito-CP.247.0.01.00.00
+        ajv:Delito-CP.247.0.02.00.00
+        ajv:Delito-CP.248.0.00.00.00
+        ajv:Delito-CP.248.2.00.00.00
+        ajv:Delito-CP.249.0.00.00.00
+        ajv:Delito-CP.249.2.00.00.00
+        ajv:Delito-CP.250.0.00.00.00
+        ajv:Delito-CP.250.2.00.00.00
+        ajv:Delito-CP.250.2.00.01.00
+        ajv:Delito-CP.250.2.00.02.00
+        ajv:Delito-CP.251.0.00.00.00
+        ajv:Delito-CP.252.0.00.00.00
+        ajv:Delito-CP.252.0.01.00.00
+        ajv:Delito-CP.252.0.02.00.00
+        ajv:Delito-CP.252.0.03.00.00
+        ajv:Delito-CP.252.0.04.00.01
+        ajv:Delito-CP.252.0.04.00.02
+        ajv:Delito-CP.253.0.00.00.00
+        ajv:Delito-CP.253.2.00.00.00
+        ajv:Delito-CP.253.3.00.00.00
+        ajv:Delito-CP.254.0.00.00.00
+        ajv:Delito-CP.254.0.00.00.01
+        ajv:Delito-CP.254.0.00.00.02
+        ajv:Delito-CP.254.0.00.00.03
+        ajv:Delito-CP.255.0.00.00.00
+        ajv:Delito-CP.255.0.01.00.00
+        ajv:Delito-CP.255.0.02.00.00
+        ajv:Delito-CP.256.0.00.00.00
+        ajv:Delito-CP.256.2.00.00.00
+        ajv:Delito-CP.256.2.01.00.00
+        ajv:Delito-CP.256.2.02.00.00
+        ajv:Delito-CP.257.0.00.00.00
+        ajv:Delito-CP.258.0.00.00.00
+        ajv:Delito-CP.258.0.01.00.01
+        ajv:Delito-CP.258.0.01.00.02
+        ajv:Delito-CP.258.2.00.00.00
+        ajv:Delito-CP.259.0.00.00.00
+        ajv:Delito-CP.259.0.00.00.01
+        ajv:Delito-CP.259.0.00.00.02
+        ajv:Delito-CP.260.0.00.00.00
+        ajv:Delito-CP.260.0.00.00.01
+        ajv:Delito-CP.260.0.00.00.02
+        ajv:Delito-CP.261.0.00.00.00
+        ajv:Delito-CP.262.0.00.00.00
+        ajv:Delito-CP.263.0.00.00.00
+        ajv:Delito-CP.264.0.00.00.00
+        ajv:Delito-CP.264.0.00.00.01
+        ajv:Delito-CP.264.0.00.00.02
+        ajv:Delito-CP.265.0.00.00.00
+        ajv:Delito-CP.266.0.00.00.00
+        ajv:Delito-CP.267.0.00.00.00
+        ajv:Delito-CP.268.0.00.00.00
+        ajv:Delito-CP.268.1.00.00.00
+        ajv:Delito-CP.268.2.00.00.00
+        ajv:Delito-CP.268.3.00.00.00
+        ajv:Delito-CP.268.3.01.00.00
+        ajv:Delito-CP.268.3.03.00.00
+        ajv:Delito-CP.269.0.00.00.00
+        ajv:Delito-CP.269.0.01.00.00
+        ajv:Delito-CP.269.0.02.00.00
+        ajv:Delito-CP.270.0.00.00.00
+        ajv:Delito-CP.271.0.00.00.00
+        ajv:Delito-CP.272.0.00.00.00
+        ajv:Delito-CP.273.0.00.00.00
+        ajv:Delito-CP.273.0.01.00.00
+        ajv:Delito-CP.273.0.02.00.00
+        ajv:Delito-CP.274.0.00.00.00
+        ajv:Delito-CP.275.0.00.00.00
+        ajv:Delito-CP.275.0.01.00.00
+        ajv:Delito-CP.275.0.02.00.00
+        ajv:Delito-CP.276.0.00.00.00
+        ajv:Delito-CP.276.2.00.00.00
+        ajv:Delito-CP.277.0.00.00.00
+        ajv:Delito-CP.277.0.00.01.01
+        ajv:Delito-CP.277.0.00.01.02
+        ajv:Delito-CP.277.0.00.01.03
+        ajv:Delito-CP.277.0.00.01.04
+        ajv:Delito-CP.277.0.00.01.05
+        ajv:Delito-CP.277.0.00.02.00
+        ajv:Delito-CP.277.0.00.03.01
+        ajv:Delito-CP.277.0.00.03.02
+        ajv:Delito-CP.277.0.00.03.03
+        ajv:Delito-CP.277.0.00.03.04
+        ajv:Delito-CP.277.2.00.00.00
+        ajv:Delito-CP.277.3.00.00.00
+        ajv:Delito-CP.279.0.00.00.00
+        ajv:Delito-CP.280.0.00.00.00
+        ajv:Delito-CP.281.0.00.00.00
+        ajv:Delito-CP.281.0.01.00.00
+        ajv:Delito-CP.281.0.02.00.00
+        ajv:Delito-CP.281.2.00.00.00
+        ajv:Delito-CP.282.0.00.00.00
+        ajv:Delito-CP.283.0.00.00.00
+        ajv:Delito-CP.283.0.01.00.00
+        ajv:Delito-CP.283.0.02.00.00
+        ajv:Delito-CP.284.0.00.00.00
+        ajv:Delito-CP.285.0.00.00.00
+        ajv:Delito-CP.287.0.00.00.00
+        ajv:Delito-CP.288.0.00.00.00
+        ajv:Delito-CP.288.0.00.01.00
+        ajv:Delito-CP.288.0.00.02.00
+        ajv:Delito-CP.289.0.00.00.00
+        ajv:Delito-CP.289.0.00.01.00
+        ajv:Delito-CP.289.0.00.02.00
+        ajv:Delito-CP.289.0.00.03.00
+        ajv:Delito-CP.290.0.00.00.00
+        ajv:Delito-CP.290.0.01.00.00
+        ajv:Delito-CP.290.0.02.00.00
+        ajv:Delito-CP.292.0.00.00.00
+        ajv:Delito-CP.292.0.01.00.01
+        ajv:Delito-CP.292.0.01.00.02
+        ajv:Delito-CP.292.0.02.00.00
+        ajv:Delito-CP.293.0.00.00.00
+        ajv:Delito-CP.293.0.01.00.00
+        ajv:Delito-CP.293.0.02.00.00
+        ajv:Delito-CP.293.2.00.00.00
+        ajv:Delito-CP.294.0.00.00.00
+        ajv:Delito-CP.295.0.00.00.00
+        ajv:Delito-CP.295.0.01.00.00
+        ajv:Delito-CP.295.0.02.00.00
+        ajv:Delito-CP.296.0.00.00.00
+        ajv:Delito-CP.298.2.00.00.00
+        ajv:Delito-CP.298.2.00.00.01
+        ajv:Delito-CP.298.2.00.00.02
+        ajv:Delito-CP.299.0.00.00.00
+        ajv:Delito-CP.300.0.00.00.00
+        ajv:Delito-CP.300.0.00.01.00
+        ajv:Delito-CP.300.0.00.02.00
+        ajv:Delito-CP.300.2.00.00.00
+        ajv:Delito-CP.301.0.00.00.00
+        ajv:Delito-CP.301.0.00.00.01
+        ajv:Delito-CP.301.0.00.00.02
+        ajv:Delito-CP.301.2.00.00.00
+        ajv:Delito-CP.302.0.00.00.00
+        ajv:Delito-CP.302.0.00.01.00
+        ajv:Delito-CP.302.0.00.02.00
+        ajv:Delito-CP.302.0.00.03.00
+        ajv:Delito-CP.302.0.00.04.00
+        ajv:Delito-CP.303.0.00.00.00
+        ajv:Delito-CP.304.0.00.00.00
+        ajv:Delito-CP.306.0.00.00.00
+        ajv:Delito-CP.307.0.00.00.00
+        ajv:Delito-CP.308.0.00.00.00
+        ajv:Delito-CP.309.0.00.00.00
+        ajv:Delito-CP.310.0.00.00.00
+        ajv:Delito-CP.311.0.00.00.00
+        ajv:Delito-CP.312.0.00.00.00
+        ajv:Delito-11723.000.0.00.00.00
+        ajv:Delito-11723.071.0.01.00.00
+        ajv:Delito-11723.072.0.01.01.00
+        ajv:Delito-11723.072.0.01.02.00
+        ajv:Delito-11723.072.0.01.03.00
+        ajv:Delito-11723.072.0.01.04.00
+        ajv:Delito-11723.072.2.01.01.00
+        ajv:Delito-11723.072.2.01.02.00
+        ajv:Delito-11723.072.2.01.03.00
+        ajv:Delito-11723.072.2.01.04.00
+        ajv:Delito-11723.072.2.01.05.00
+        ajv:Delito-11723.073.0.01.01.00
+        ajv:Delito-11723.073.0.01.02.00
+        ajv:Delito-11723.074.0.01.00.00
+        ajv:Delito-12331.000.0.00.00.00
+        ajv:Delito-12331.018.0.00.00.00
+        ajv:Delito-13944.000.0.00.00.00
+        ajv:Delito-13944.001.0.00.00.00
+        ajv:Delito-14346.000.0.00.00.00
+        ajv:Delito-14346.001.0.00.00.00
+        ajv:Delito-14346.002.0.00.00.00
+        ajv:Delito-19359.000.0.00.00.00
+        ajv:Delito-19945.000.0.00.00.00
+        ajv:Delito-19945.131.0.00.00.00
+        ajv:Delito-20655.000.0.00.00.00
+        ajv:Delito-22362.000.0.00.00.00
+        ajv:Delito-22415.000.0.00.00.00
+        ajv:Delito-22421.000.0.00.00.00
+        ajv:Delito-22421.024.0.01.00.00
+        ajv:Delito-22421.025.0.01.00.00
+        ajv:Delito-22421.026.0.01.00.00
+        ajv:Delito-22421.027.0.01.00.00
+        ajv:Delito-22990.000.0.00.00.00
+        ajv:Delito-22990.091.0.00.00.00
+        ajv:Delito-22990.092.0.01.00.00
+        ajv:Delito-22990.092.0.02.00.00
+        ajv:Delito-22990.093.0.00.00.00
+        ajv:Delito-22990.094.0.00.00.00
+        ajv:Delito-23184.000.0.00.00.00
+        ajv:Delito-23592.000.0.00.00.00
+        ajv:Delito-23737.000.0.00.00.00
+        ajv:Delito-23737.005.0.01.03.00
+        ajv:Delito-23737.005.0.01.04.00
+        ajv:Delito-23737.005.0.01.05.00
+        ajv:Delito-23737.005.0.03.00.00
+        ajv:Delito-23737.005.0.04.00.00
+        ajv:Delito-23737.010.0.01.00.00
+        ajv:Delito-23737.011.0.00.00.00
+        ajv:Delito-23737.014.0.01.00.00
+        ajv:Delito-23737.014.0.02.00.00
+        ajv:Delito-23737.029.0.01.00.00
+        ajv:Delito-23737.029.2.00.00.00
+        ajv:Delito-24051.000.0.00.00.00
+        ajv:Delito-24051.055.0.00.00.00
+        ajv:Delito-24051.056.0.00.00.00
+        ajv:Delito-24193.000.0.00.00.00
+        ajv:Delito-24193.028.0.00.00.00
+        ajv:Delito-24193.029.0.00.00.00
+        ajv:Delito-24193.030.0.00.00.00
+        ajv:Delito-24270.000.0.00.00.00
+        ajv:Delito-24270.001.0.01.00.00
+        ajv:Delito-24270.001.0.02.00.00
+        ajv:Delito-24270.002.0.01.00.00
+        ajv:Delito-24270.002.0.02.00.00
+        ajv:Delito-24452.000.0.00.00.00
+        ajv:Delito-24769.000.0.00.00.00
+        ajv:Delito-24769.001.0.00.00.00
+        ajv:Delito-24769.002.0.00.00.00
+        ajv:Delito-24769.003.0.00.00.00
+        ajv:Delito-24769.004.0.00.00.00
+        ajv:Delito-24769.005.0.00.00.00
+        ajv:Delito-24769.006.0.00.00.00
+        ajv:Delito-24769.007.0.00.00.00
+        ajv:Delito-24769.008.0.00.00.00
+        ajv:Delito-24769.009.0.00.00.00
+        ajv:Delito-24769.010.0.00.00.00
+        ajv:Delito-24769.011.0.00.00.00
+        ajv:Delito-24769.012.0.00.00.00
+        ajv:Delito-24769.012.2.00.00.00
+        ajv:Delito-24788.000.0.00.00.00
+        ajv:Delito-24788.015.0.00.00.00
+        ajv:Delito-25761.000.0.00.00.00
+        ajv:Delito-25891.000.0.00.00.00
+        ajv:Delito-26364.000.0.00.00.00
+        ajv:Delito-26991.000.0.00.00.00
+        ajv:Delito-27330.000.0.00.00.00
+    ) .
+
+arlekojur:FormaDelito a sh:NodeShape ;
+    rdfs:label "delito de la lista"@es ;
+    sh:targetClass arlekojur:Delito ;
+    sh:node arlekojur:ListaDelito ;
+    sh:message "El delito no pertenece a la lista oficial."@es .
+
+arlekojur:FormaImputacionDelito a sh:NodeShape ;
+    rdfs:label "imputación de un delito de la lista"@es ;
+    sh:targetClass arlekojur:ImputacionDelito ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property arlekojur:PropiedadRegistradaEn ;
+    sh:property arlekojur:PropiedadDelitoDeLista ;
+    sh:property arlekojur:PropiedadAnotacionDelito ;
+    sh:property arlekojur:PropiedadTentativa ;
+    sh:property arlekojur:PropiedadFlagrancia ;
+    sh:property arlekojur:PropiedadSinCodigoLibre .
+
+arlekojur:FormaDecisionCaso a sh:NodeShape ;
+    rdfs:label "decisión sobre un delito de la lista"@es ;
+    sh:targetClass arlekojur:DecisionCaso ;
+    sh:property arlekojur:PropiedadDelitoDeLista ;
+    sh:property arlekojur:PropiedadAnotacionDelito ;
+    sh:property arlekojur:PropiedadSinCodigoLibre .
+
+arlekojur:FormaActoProcesalPenal a sh:NodeShape ;
+    rdfs:label "acto procesal sobre un delito de la lista"@es ;
+    sh:targetClass arlekojur:ActoProcesalPenal ;
+    sh:property arlekojur:PropiedadDelitoDeLista ;
+    sh:property arlekojur:PropiedadAnotacionDelito ;
+    sh:property arlekojur:PropiedadSinCodigoLibre .
+
+arlekojur:FormaRecursoPenal a sh:NodeShape ;
+    rdfs:label "recurso penal sobre un delito de la lista"@es ;
+    sh:targetClass arlekojur:RecursoPenal ;
+    sh:property arlekojur:PropiedadDelitoDeLista ;
+    sh:property arlekojur:PropiedadAnotacionDelito ;
+    sh:property arlekojur:PropiedadSinCodigoLibre .
+
+arlekojur:PropiedadDelitoDeLista a sh:PropertyShape ;
+    sh:path arlekojur:delito ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:node arlekojur:ListaDelito ;
+    sh:message "El delito tiene que ser uno de la lista oficial, y solo uno por registro."@es .
+
+arlekojur:PropiedadRegistradaEn a sh:PropertyShape ;
+    sh:path arlekojur:registradaEn ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:message "La imputación pertenece a un expediente."@es .
+
+arlekojur:PropiedadTentativa a sh:PropertyShape ;
+    sh:path arlekojur:tentativa ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:boolean ;
+    sh:message "La tentativa es un booleano."@es .
+
+arlekojur:PropiedadFlagrancia a sh:PropertyShape ;
+    sh:path arlekojur:flagrancia ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:boolean ;
+    sh:message "La flagrancia es un booleano."@es .
+
+arlekojur:PropiedadAnotacionDelito a sh:PropertyShape ;
+    sh:path arlekojur:anotacion ;
+    sh:datatype xsd:string ;
+    sh:message "La anotación adicional es un texto del delito elegido."@es .
+
+arlekojur:PropiedadSinCodigoLibre a sh:PropertyShape ;
+    sh:path arlekojur:codigoDelito ;
+    sh:maxCount 0 ;
+    sh:message "El código no se escribe en el expediente. El registro señala el delito de la lista."@es .
+
+# Un expediente no repite un delito. Una persona puede cometer varios,
+# siempre que cada uno esté imputado una sola vez en ese expediente.
+# El fuero de la unidad tiene que cubrir la materia de la causa.
+# El penal solo admite delitos. Cada materia no penal solo admite sus objetos.
+
+arlekojur:FormaDelitoNoRepetido a sh:NodeShape ;
+    rdfs:label "delito único en el expediente"@es ;
+    sh:targetClass arlekojur:ImputacionDelito ;
+    sh:sparql [
+        sh:message "Ese delito ya está imputado en el mismo expediente."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                $this arlekojur:registradaEn ?expediente ;
+                      arlekojur:delito ?delito .
+                ?otra a arlekojur:ImputacionDelito ;
+                      arlekojur:registradaEn ?expediente ;
+                      arlekojur:delito ?delito .
+                FILTER (?otra != $this)
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaPersonaDelitos a sh:NodeShape ;
+    rdfs:label "delitos de la persona"@es ;
+    sh:targetClass arlekojur:PersonaDenunciada ;
+    sh:property [
+        sh:path arlekojur:comete ;
+        sh:node arlekojur:ListaDelito ;
+        sh:message "La persona solo puede cometer delitos de la lista oficial."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Ese delito no está imputado en el expediente de la persona."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                $this arlekojur:comete ?delito ;
+                      arlekojur:vinculadaA ?expediente .
+                FILTER NOT EXISTS {
+                    ?imp a arlekojur:ImputacionDelito ;
+                         arlekojur:registradaEn ?expediente ;
+                         arlekojur:delito ?delito .
+                }
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaCasoPenal a sh:NodeShape ;
+    rdfs:label "caso del fuero penal"@es ;
+    sh:targetClass arlekojur:Caso ;
+    sh:property [
+        sh:path arlekojur:objetoLitigio ;
+        sh:maxCount 0 ;
+        sh:message "Un caso penal no tiene objeto de litigio."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "El caso penal tiene que tramitarlo una unidad con fuero penal."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+            SELECT $this WHERE {
+                $this arlekojur:tramitadoPor ?unidad .
+                FILTER NOT EXISTS { ?unidad arlekojur:fuero ajv:Fuero-Penal }
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaCausaPenalFuero a sh:NodeShape ;
+    rdfs:label "causa del fuero penal"@es ;
+    sh:targetClass arlekojur:CausaPenal ;
+    sh:property [
+        sh:path arlekojur:objetoLitigio ;
+        sh:maxCount 0 ;
+        sh:message "Una causa penal no tiene objeto de litigio."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:materia ;
+        sh:maxCount 0 ;
+        sh:message "Una causa penal no lleva una materia no penal."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "La causa penal tiene que tramitarla una unidad con fuero penal."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+            SELECT $this WHERE {
+                $this arlekojur:tramitadaPor ?unidad .
+                FILTER NOT EXISTS { ?unidad arlekojur:fuero ajv:Fuero-Penal }
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaCausaNoPenalFuero a sh:NodeShape ;
+    rdfs:label "causa del fuero de su materia"@es ;
+    sh:targetClass arlekojur:CausaNoPenal ;
+    sh:property [
+        sh:path arlekojur:materia ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ajv:Materia-A
+            ajv:Materia-CA
+            ajv:Materia-CO
+            ajv:Materia-CP
+            ajv:Materia-CQ
+            ajv:Materia-FC
+            ajv:Materia-FP
+            ajv:Materia-FS
+            ajv:Materia-FV
+            ajv:Materia-LA
+            ajv:Materia-PZ
+            ajv:Materia-TF
+        ) ;
+        sh:message "La causa no penal lleva una materia de la tabla 3."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:objetoLitigio ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ajv:Objeto-F
+            ajv:Objeto-F01
+            ajv:Objeto-F02
+            ajv:Objeto-F03
+            ajv:Objeto-F04
+            ajv:Objeto-F05
+            ajv:Objeto-F06
+            ajv:Objeto-F07
+            ajv:Objeto-F08
+            ajv:Objeto-F09
+            ajv:Objeto-F10
+            ajv:Objeto-L
+            ajv:Objeto-L01
+            ajv:Objeto-L02
+            ajv:Objeto-L03
+            ajv:Objeto-L04
+            ajv:Objeto-L05
+            ajv:Objeto-L06
+            ajv:Objeto-L07
+            ajv:Objeto-L08
+            ajv:Objeto-L09
+            ajv:Objeto-L10
+            ajv:Objeto-L11
+            ajv:Objeto-L12
+            ajv:Objeto-P
+            ajv:Objeto-P01
+            ajv:Objeto-P02
+            ajv:Objeto-P03
+            ajv:Objeto-P04
+            ajv:Objeto-P05
+            ajv:Objeto-P06
+            ajv:Objeto-P07
+            ajv:Objeto-P08
+            ajv:Objeto-P09
+            ajv:Objeto-P10
+            ajv:Objeto-P11
+            ajv:Objeto-P12
+            ajv:Objeto-P13
+            ajv:Objeto-P14
+            ajv:Objeto-P15
+            ajv:Objeto-P16
+            ajv:Objeto-P17
+            ajv:Objeto-P18
+            ajv:Objeto-P19
+            ajv:Objeto-P20
+        ) ;
+        sh:message "El objeto del litigio tiene que ser uno del listado."@es ;
+    ] ;
+    sh:node [
+        sh:message "La materia, el objeto de litigio y el fuero de la unidad no coinciden."@es ;
+        sh:or (
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-A ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-L02
+                ajv:Objeto-P01
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-A ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-CA ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P09
+                ajv:Objeto-P14
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-CA ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-CO ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P
+                ajv:Objeto-P01
+                ajv:Objeto-P02
+                ajv:Objeto-P03
+                ajv:Objeto-P04
+                ajv:Objeto-P05
+                ajv:Objeto-P06
+                ajv:Objeto-P07
+                ajv:Objeto-P08
+                ajv:Objeto-P10
+                ajv:Objeto-P13
+                ajv:Objeto-P15
+                ajv:Objeto-P16
+                ajv:Objeto-P17
+                ajv:Objeto-P18
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-CO ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-CP ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P
+                ajv:Objeto-P01
+                ajv:Objeto-P02
+                ajv:Objeto-P03
+                ajv:Objeto-P04
+                ajv:Objeto-P05
+                ajv:Objeto-P06
+                ajv:Objeto-P07
+                ajv:Objeto-P08
+                ajv:Objeto-P10
+                ajv:Objeto-P13
+                ajv:Objeto-P15
+                ajv:Objeto-P16
+                ajv:Objeto-P17
+                ajv:Objeto-P18
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-CP ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-CQ ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P19
+                ajv:Objeto-P20
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-CQ ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-FC ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-F
+                ajv:Objeto-F02
+                ajv:Objeto-F04
+                ajv:Objeto-F05
+                ajv:Objeto-F06
+                ajv:Objeto-F08
+                ajv:Objeto-F10
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-FC ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-FP ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-F
+                ajv:Objeto-F01
+                ajv:Objeto-F07
+                ajv:Objeto-F09
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-FP ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-FS ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P11
+                ajv:Objeto-P12
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-FS ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-FV ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-F
+                ajv:Objeto-F03
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-FV ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-LA ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-L
+                ajv:Objeto-L01
+                ajv:Objeto-L02
+                ajv:Objeto-L03
+                ajv:Objeto-L04
+                ajv:Objeto-L05
+                ajv:Objeto-L06
+                ajv:Objeto-L07
+                ajv:Objeto-L08
+                ajv:Objeto-L09
+                ajv:Objeto-L10
+                ajv:Objeto-L11
+                ajv:Objeto-L12
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-LA ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-PZ ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P
+                ajv:Objeto-P01
+                ajv:Objeto-P02
+                ajv:Objeto-P03
+                ajv:Objeto-P04
+                ajv:Objeto-P05
+                ajv:Objeto-P06
+                ajv:Objeto-P07
+                ajv:Objeto-P08
+                ajv:Objeto-P10
+                ajv:Objeto-P13
+                ajv:Objeto-P15
+                ajv:Objeto-P16
+                ajv:Objeto-P17
+                ajv:Objeto-P18
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-PZ ]
+                ]
+            ]
+        ]
+        [
+            sh:property [ sh:path arlekojur:materia ; sh:hasValue ajv:Materia-TF ] ;
+            sh:property [ sh:path arlekojur:objetoLitigio ; sh:in (
+                ajv:Objeto-P09
+            ) ] ;
+            sh:property [
+                sh:path arlekojur:tramitadaPor ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedValueShape [
+                    sh:property [ sh:path arlekojur:fuero ; sh:hasValue ajv:Fuero-TF ]
+                ]
+            ]
+        ]
+        )
+    ] ;
+    sh:sparql [
+        sh:message "Una causa no penal no admite delitos del nomenclador penal."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                ?imp a arlekojur:ImputacionDelito ;
+                     arlekojur:registradaEn $this .
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaVinculoExpediente a sh:NodeShape ;
+    rdfs:label "vínculo entre expedientes"@es ;
+    sh:targetClass arlekojur:VinculoExpediente ;
+    sh:property [
+        sh:path arlekojur:expedienteOrigen ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:Causa ]
+            [ sh:class arlekojur:CausaPenal ]
+            [ sh:class arlekojur:CausaNoPenal ]
+        ) ;
+        sh:message "El vínculo parte de un caso o de una causa."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:expedienteVinculado ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:Causa ]
+            [ sh:class arlekojur:CausaPenal ]
+            [ sh:class arlekojur:CausaNoPenal ]
+        ) ;
+        sh:message "El vínculo señala otro caso o causa."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tipoVinculo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ajv:Vinculo-NumeroExpediente
+            ajv:Vinculo-Tramite
+            ajv:Vinculo-Acumulacion
+        ) ;
+        sh:message "El vínculo se apoya en un número de expediente, un trámite o una acumulación."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:numeroVinculo ;
+        sh:datatype xsd:string ;
+        sh:message "El número del vínculo es un texto."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Un expediente no se vincula consigo mismo."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                $this arlekojur:expedienteOrigen ?expediente ;
+                      arlekojur:expedienteVinculado ?expediente .
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaPrejudicialidad a sh:NodeShape ;
+    rdfs:label "prejudicialidad entre expedientes"@es ;
+    sh:targetClass arlekojur:Prejudicialidad ;
+    sh:property [
+        sh:path arlekojur:expedienteSuspendido ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:Causa ]
+            [ sh:class arlekojur:CausaPenal ]
+            [ sh:class arlekojur:CausaNoPenal ]
+        ) ;
+        sh:message "La prejudicialidad parte de un caso o de una causa."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:expedientePrejudicial ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:Causa ]
+            [ sh:class arlekojur:CausaPenal ]
+            [ sh:class arlekojur:CausaNoPenal ]
+        ) ;
+        sh:message "La prejudicialidad señala el expediente cuyo pronunciamiento se espera."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Un expediente no espera su propio pronunciamiento."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                $this arlekojur:expedienteSuspendido ?expediente ;
+                      arlekojur:expedientePrejudicial ?expediente .
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaContiendaCompetencia a sh:NodeShape ;
+    rdfs:label "contienda de competencia"@es ;
+    sh:targetClass arlekojur:ContiendaCompetencia ;
+    sh:property [
+        sh:path arlekojur:expedienteEnContienda ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:Causa ]
+            [ sh:class arlekojur:CausaPenal ]
+            [ sh:class arlekojur:CausaNoPenal ]
+        ) ;
+        sh:message "La contienda se refiere a un caso o a una causa."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:unidadEnContienda ;
+        sh:minCount 2 ;
+        sh:or (
+            [ sh:class arlekojur:UnidadOperativa ]
+            [ sh:class arlekojur:UnidadOperativaJusticia ]
+            [ sh:class arlekojur:UnidadMinisterioPublico ]
+        ) ;
+        sh:message "La contienda reúne al menos dos unidades."@es ;
+    ] .
+
+arlekojur:FormaConcurso a sh:NodeShape ;
+    rdfs:label "concurso de delitos"@es ;
+    sh:targetClass arlekojur:Concurso ;
+    sh:property [
+        sh:path arlekojur:concursoEn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:class arlekojur:Caso ]
+            [ sh:class arlekojur:CausaPenal ]
+        ) ;
+        sh:message "El concurso se registra en un caso o en una causa penal."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tipoConcurso ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( ajv:Concurso-Ideal ajv:Concurso-Real ) ;
+        sh:message "El concurso es ideal o real."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:agrupaImputacion ;
+        sh:minCount 2 ;
+        sh:class arlekojur:ImputacionDelito ;
+        sh:message "El concurso agrupa al menos dos imputaciones."@es ;
+    ] ;
+    sh:sparql [
+        sh:message "Las imputaciones del concurso pertenecen a ese expediente."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            SELECT $this WHERE {
+                $this arlekojur:concursoEn ?expediente ;
+                      arlekojur:agrupaImputacion ?imputacion .
+                FILTER NOT EXISTS {
+                    ?imputacion arlekojur:registradaEn ?expediente .
+                }
+            }
+        """ ;
+    ] .
+
+# Claves de las tablas del protocolo. Cada minCount exige el dato que
+# identifica la fila. Fecha, circunscripción, conteos, género y edad pueden
+# venir como na o sd en el CSV y en RDF se omiten.
+# La tabla 5 es la causa penal de la que cuelga la tabla 5.1.
+# En la persona denunciada, el código anónimo se omite cuando el CSV trae 0:
+# ese caso se registra con autorNoIdentificado.
+
+arlekojur:FormaTabla1 a sh:NodeShape ;
+    rdfs:label "tabla 1, caso"@es ;
+    sh:targetClass arlekojur:Caso ;
+    sh:property [
+        sh:path arlekojur:identificadorLocal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "El caso lleva su identificador local."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tramitadoPor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El caso lo tramita una unidad."@es ;
+    ] .
+
+arlekojur:FormaTabla12 a sh:NodeShape ;
+    rdfs:label "tabla 1.2, víctima"@es ;
+    sh:targetClass arlekojur:VictimaRegistrada ;
+    sh:property [
+        sh:path arlekojur:victimaDe ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La víctima pertenece a un caso."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tipoVictima ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La víctima tiene un tipo."@es ;
+    ] .
+
+arlekojur:FormaTabla2 a sh:NodeShape ;
+    rdfs:label "tabla 2, decisión"@es ;
+    sh:targetClass arlekojur:DecisionCaso ;
+    sh:property [
+        sh:path arlekojur:decisionEnCaso ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La decisión pertenece a un caso."@es ;
+    ] .
+
+arlekojur:FormaTabla21 a sh:NodeShape ;
+    rdfs:label "tablas 2.1 y 6.1, persona denunciada"@es ;
+    sh:targetClass arlekojur:PersonaDenunciada ;
+    sh:property [
+        sh:path arlekojur:vinculadaA ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La persona denunciada está vinculada a un expediente."@es ;
+    ] .
+
+arlekojur:FormaTabla3 a sh:NodeShape ;
+    rdfs:label "tabla 3, causa no penal"@es ;
+    sh:targetClass arlekojur:CausaNoPenal ;
+    sh:property [
+        sh:path arlekojur:identificadorLocal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "La causa no penal lleva su identificador local."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tramitadaPor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La causa no penal la tramita una unidad."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:materia ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La causa no penal lleva una materia."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:objetoLitigio ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La causa no penal lleva un objeto de litigio."@es ;
+    ] .
+
+arlekojur:FormaTabla31 a sh:NodeShape ;
+    rdfs:label "tabla 3.1, parte"@es ;
+    sh:targetClass arlekojur:Parte ;
+    sh:property [
+        sh:path arlekojur:parteEn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La parte pertenece a una causa."@es ;
+    ] .
+
+arlekojur:FormaTabla4 a sh:NodeShape ;
+    rdfs:label "tabla 4, movimiento"@es ;
+    sh:targetClass arlekojur:MovimientoProcesal ;
+    sh:property [
+        sh:path arlekojur:movimientoEn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El movimiento pertenece a una causa."@es ;
+    ] .
+
+arlekojur:FormaTabla41 a sh:NodeShape ;
+    rdfs:label "tabla 4.1, audiencia"@es ;
+    sh:targetClass arlekojur:Audiencia ;
+    sh:property [
+        sh:path arlekojur:audienciaEn ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La audiencia pertenece a una causa."@es ;
+    ] .
+
+arlekojur:FormaTabla42 a sh:NodeShape ;
+    rdfs:label "tabla 4.2, recurso no penal"@es ;
+    sh:targetClass arlekojur:RecursoNoPenal ;
+    sh:property [
+        sh:path arlekojur:tribunalAlzada ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El recurso no penal indica el tribunal de alzada."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tribunalOrigen ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El recurso no penal indica el tribunal de origen."@es ;
+    ] .
+
+arlekojur:FormaTabla5 a sh:NodeShape ;
+    rdfs:label "tabla 5, causa penal"@es ;
+    sh:targetClass arlekojur:CausaPenal ;
+    sh:property [
+        sh:path arlekojur:identificadorLocal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "La causa penal lleva su identificador local."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tramitadaPor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "La causa penal la tramita una unidad."@es ;
+    ] .
+
+arlekojur:FormaTabla6 a sh:NodeShape ;
+    rdfs:label "tabla 6, acto procesal penal"@es ;
+    sh:targetClass arlekojur:ActoProcesalPenal ;
+    sh:property [
+        sh:path arlekojur:actoEnCausa ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El acto procesal pertenece a una causa penal."@es ;
+    ] .
+
+arlekojur:FormaTabla62 a sh:NodeShape ;
+    rdfs:label "tabla 6.2, recurso penal"@es ;
+    sh:targetClass arlekojur:RecursoPenal ;
+    sh:property [
+        sh:path arlekojur:tribunalAlzada ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El recurso penal indica el tribunal de alzada."@es ;
+    ] ;
+    sh:property [
+        sh:path arlekojur:tribunalOrigen ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "El recurso penal indica el tribunal de origen."@es ;
+    ] .
+
+# El código del nomenclador vive en el individuo Delito. sh:in enumera
+# las 864 cadenas oficiales, incluidas las cuatro variantes /1 del art. 128.
+# sh:maxCount 1 de codigoDelito en la imputación es 0: el expediente no
+# reescribe el código. La pareja (expediente, delito) es FormaDelitoNoRepetido.
+
+arlekojur:FormaCodigoDelito a sh:NodeShape ;
+    rdfs:label "código del nomenclador cerrado"@es ;
+    sh:targetClass arlekojur:Delito ;
+    sh:property [
+        sh:path arlekojur:codigoDelito ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in (
+        "11723.000.0.00.00.00"^^xsd:string
+        "11723.071.0.01.00.00"^^xsd:string
+        "11723.072.0.01.01.00"^^xsd:string
+        "11723.072.0.01.02.00"^^xsd:string
+        "11723.072.0.01.03.00"^^xsd:string
+        "11723.072.0.01.04.00"^^xsd:string
+        "11723.072.2.01.01.00"^^xsd:string
+        "11723.072.2.01.02.00"^^xsd:string
+        "11723.072.2.01.03.00"^^xsd:string
+        "11723.072.2.01.04.00"^^xsd:string
+        "11723.072.2.01.05.00"^^xsd:string
+        "11723.073.0.01.01.00"^^xsd:string
+        "11723.073.0.01.02.00"^^xsd:string
+        "11723.074.0.01.00.00"^^xsd:string
+        "12331.000.0.00.00.00"^^xsd:string
+        "12331.018.0.00.00.00"^^xsd:string
+        "13944.000.0.00.00.00"^^xsd:string
+        "13944.001.0.00.00.00"^^xsd:string
+        "14346.000.0.00.00.00"^^xsd:string
+        "14346.001.0.00.00.00"^^xsd:string
+        "14346.002.0.00.00.00"^^xsd:string
+        "19359.000.0.00.00.00"^^xsd:string
+        "19945.000.0.00.00.00"^^xsd:string
+        "19945.131.0.00.00.00"^^xsd:string
+        "20655.000.0.00.00.00"^^xsd:string
+        "22362.000.0.00.00.00"^^xsd:string
+        "22415.000.0.00.00.00"^^xsd:string
+        "22421.000.0.00.00.00"^^xsd:string
+        "22421.024.0.01.00.00"^^xsd:string
+        "22421.025.0.01.00.00"^^xsd:string
+        "22421.026.0.01.00.00"^^xsd:string
+        "22421.027.0.01.00.00"^^xsd:string
+        "22990.000.0.00.00.00"^^xsd:string
+        "22990.091.0.00.00.00"^^xsd:string
+        "22990.092.0.01.00.00"^^xsd:string
+        "22990.092.0.02.00.00"^^xsd:string
+        "22990.093.0.00.00.00"^^xsd:string
+        "22990.094.0.00.00.00"^^xsd:string
+        "23184.000.0.00.00.00"^^xsd:string
+        "23592.000.0.00.00.00"^^xsd:string
+        "23737.000.0.00.00.00"^^xsd:string
+        "23737.005.0.01.03.00"^^xsd:string
+        "23737.005.0.01.04.00"^^xsd:string
+        "23737.005.0.01.05.00"^^xsd:string
+        "23737.005.0.03.00.00"^^xsd:string
+        "23737.005.0.04.00.00"^^xsd:string
+        "23737.010.0.01.00.00"^^xsd:string
+        "23737.011.0.00.00.00"^^xsd:string
+        "23737.014.0.01.00.00"^^xsd:string
+        "23737.014.0.02.00.00"^^xsd:string
+        "23737.029.0.01.00.00"^^xsd:string
+        "23737.029.2.00.00.00"^^xsd:string
+        "24051.000.0.00.00.00"^^xsd:string
+        "24051.055.0.00.00.00"^^xsd:string
+        "24051.056.0.00.00.00"^^xsd:string
+        "24193.000.0.00.00.00"^^xsd:string
+        "24193.028.0.00.00.00"^^xsd:string
+        "24193.029.0.00.00.00"^^xsd:string
+        "24193.030.0.00.00.00"^^xsd:string
+        "24270.000.0.00.00.00"^^xsd:string
+        "24270.001.0.01.00.00"^^xsd:string
+        "24270.001.0.02.00.00"^^xsd:string
+        "24270.002.0.01.00.00"^^xsd:string
+        "24270.002.0.02.00.00"^^xsd:string
+        "24452.000.0.00.00.00"^^xsd:string
+        "24769.000.0.00.00.00"^^xsd:string
+        "24769.001.0.00.00.00"^^xsd:string
+        "24769.002.0.00.00.00"^^xsd:string
+        "24769.003.0.00.00.00"^^xsd:string
+        "24769.004.0.00.00.00"^^xsd:string
+        "24769.005.0.00.00.00"^^xsd:string
+        "24769.006.0.00.00.00"^^xsd:string
+        "24769.007.0.00.00.00"^^xsd:string
+        "24769.008.0.00.00.00"^^xsd:string
+        "24769.009.0.00.00.00"^^xsd:string
+        "24769.010.0.00.00.00"^^xsd:string
+        "24769.011.0.00.00.00"^^xsd:string
+        "24769.012.0.00.00.00"^^xsd:string
+        "24769.012.2.00.00.00"^^xsd:string
+        "24788.000.0.00.00.00"^^xsd:string
+        "24788.015.0.00.00.00"^^xsd:string
+        "25761.000.0.00.00.00"^^xsd:string
+        "25891.000.0.00.00.00"^^xsd:string
+        "26364.000.0.00.00.00"^^xsd:string
+        "26991.000.0.00.00.00"^^xsd:string
+        "27330.000.0.00.00.00"^^xsd:string
+        "CP.079.0.00.00.00"^^xsd:string
+        "CP.080.0.00.00.00"^^xsd:string
+        "CP.080.0.01.01.00"^^xsd:string
+        "CP.080.0.01.02.00"^^xsd:string
+        "CP.080.0.01.03.00"^^xsd:string
+        "CP.080.0.01.04.00"^^xsd:string
+        "CP.080.0.01.05.00"^^xsd:string
+        "CP.080.0.01.06.00"^^xsd:string
+        "CP.080.0.01.07.00"^^xsd:string
+        "CP.080.0.01.08.00"^^xsd:string
+        "CP.080.0.01.09.00"^^xsd:string
+        "CP.080.0.01.10.00"^^xsd:string
+        "CP.080.0.01.11.00"^^xsd:string
+        "CP.080.0.01.12.00"^^xsd:string
+        "CP.080.0.02.00.00"^^xsd:string
+        "CP.081.0.00.00.00"^^xsd:string
+        "CP.081.0.00.01.01"^^xsd:string
+        "CP.081.0.00.01.02"^^xsd:string
+        "CP.082.0.00.00.00"^^xsd:string
+        "CP.082.0.00.00.01"^^xsd:string
+        "CP.082.0.00.00.02"^^xsd:string
+        "CP.083.0.00.00.00"^^xsd:string
+        "CP.084.0.00.00.00"^^xsd:string
+        "CP.084.0.01.00.00"^^xsd:string
+        "CP.084.0.02.00.00"^^xsd:string
+        "CP.084.2.00.00.00"^^xsd:string
+        "CP.084.2.01.00.00"^^xsd:string
+        "CP.084.2.02.00.00"^^xsd:string
+        "CP.085.0.00.00.00"^^xsd:string
+        "CP.085.0.00.01.01"^^xsd:string
+        "CP.085.0.00.01.02"^^xsd:string
+        "CP.085.0.00.02.01"^^xsd:string
+        "CP.085.0.00.02.02"^^xsd:string
+        "CP.086.0.00.00.00"^^xsd:string
+        "CP.086.0.00.01.01"^^xsd:string
+        "CP.086.0.00.01.02"^^xsd:string
+        "CP.086.0.00.02.01"^^xsd:string
+        "CP.086.0.00.02.02"^^xsd:string
+        "CP.087.0.00.00.00"^^xsd:string
+        "CP.088.0.00.00.00"^^xsd:string
+        "CP.089.0.00.00.00"^^xsd:string
+        "CP.090.0.00.00.00"^^xsd:string
+        "CP.091.0.00.00.00"^^xsd:string
+        "CP.092.0.00.00.01"^^xsd:string
+        "CP.092.0.00.00.02"^^xsd:string
+        "CP.092.0.00.00.03"^^xsd:string
+        "CP.092.0.00.01.01"^^xsd:string
+        "CP.092.0.00.01.02"^^xsd:string
+        "CP.092.0.00.01.03"^^xsd:string
+        "CP.092.0.00.02.01"^^xsd:string
+        "CP.092.0.00.02.02"^^xsd:string
+        "CP.092.0.00.02.03"^^xsd:string
+        "CP.092.0.00.03.01"^^xsd:string
+        "CP.092.0.00.03.02"^^xsd:string
+        "CP.092.0.00.03.03"^^xsd:string
+        "CP.092.0.00.04.01"^^xsd:string
+        "CP.092.0.00.04.02"^^xsd:string
+        "CP.092.0.00.04.03"^^xsd:string
+        "CP.092.0.00.05.01"^^xsd:string
+        "CP.092.0.00.05.02"^^xsd:string
+        "CP.092.0.00.05.03"^^xsd:string
+        "CP.092.0.00.06.01"^^xsd:string
+        "CP.092.0.00.06.02"^^xsd:string
+        "CP.092.0.00.06.03"^^xsd:string
+        "CP.092.0.00.07.01"^^xsd:string
+        "CP.092.0.00.07.02"^^xsd:string
+        "CP.092.0.00.07.03"^^xsd:string
+        "CP.092.0.00.08.01"^^xsd:string
+        "CP.092.0.00.08.02"^^xsd:string
+        "CP.092.0.00.08.03"^^xsd:string
+        "CP.092.0.00.09.01"^^xsd:string
+        "CP.092.0.00.09.02"^^xsd:string
+        "CP.092.0.00.09.03"^^xsd:string
+        "CP.092.0.00.10.01"^^xsd:string
+        "CP.092.0.00.10.02"^^xsd:string
+        "CP.092.0.00.10.03"^^xsd:string
+        "CP.092.0.00.11.01"^^xsd:string
+        "CP.092.0.00.11.02"^^xsd:string
+        "CP.092.0.00.11.03"^^xsd:string
+        "CP.092.0.00.12.01"^^xsd:string
+        "CP.092.0.00.12.02"^^xsd:string
+        "CP.092.0.00.12.03"^^xsd:string
+        "CP.093.0.00.00.01"^^xsd:string
+        "CP.093.0.00.00.02"^^xsd:string
+        "CP.093.0.00.00.03"^^xsd:string
+        "CP.094.0.00.00.00"^^xsd:string
+        "CP.094.0.01.00.00"^^xsd:string
+        "CP.094.0.02.00.00"^^xsd:string
+        "CP.094.2.00.00.00"^^xsd:string
+        "CP.094.2.01.00.00"^^xsd:string
+        "CP.094.2.02.00.00"^^xsd:string
+        "CP.095.0.00.00.00"^^xsd:string
+        "CP.095.0.00.00.01"^^xsd:string
+        "CP.095.0.00.00.02"^^xsd:string
+        "CP.096.0.00.00.00"^^xsd:string
+        "CP.097.0.00.00.00"^^xsd:string
+        "CP.097.0.00.01.00"^^xsd:string
+        "CP.097.0.00.02.01"^^xsd:string
+        "CP.097.0.00.02.02"^^xsd:string
+        "CP.098.0.00.00.00"^^xsd:string
+        "CP.098.0.00.01.00"^^xsd:string
+        "CP.098.0.00.02.00"^^xsd:string
+        "CP.098.0.00.03.00"^^xsd:string
+        "CP.099.0.00.00.00"^^xsd:string
+        "CP.099.0.00.01.00"^^xsd:string
+        "CP.099.0.00.02.00"^^xsd:string
+        "CP.100.0.00.00.00"^^xsd:string
+        "CP.100.0.00.01.00"^^xsd:string
+        "CP.100.0.00.02.00"^^xsd:string
+        "CP.100.0.00.03.00"^^xsd:string
+        "CP.101.0.00.00.00"^^xsd:string
+        "CP.101.0.00.01.00"^^xsd:string
+        "CP.101.0.00.02.00"^^xsd:string
+        "CP.102.0.00.00.00"^^xsd:string
+        "CP.102.0.00.00.01"^^xsd:string
+        "CP.102.0.00.00.02"^^xsd:string
+        "CP.103.0.00.00.00"^^xsd:string
+        "CP.103.0.00.00.01"^^xsd:string
+        "CP.103.0.00.00.02"^^xsd:string
+        "CP.104.0.00.00.00"^^xsd:string
+        "CP.104.0.01.00.00"^^xsd:string
+        "CP.104.0.02.00.00"^^xsd:string
+        "CP.104.0.03.00.00"^^xsd:string
+        "CP.105.0.00.00.00"^^xsd:string
+        "CP.105.0.00.00.01"^^xsd:string
+        "CP.105.0.00.00.02"^^xsd:string
+        "CP.106.0.00.00.00"^^xsd:string
+        "CP.106.0.01.00.00"^^xsd:string
+        "CP.106.0.02.00.00"^^xsd:string
+        "CP.106.0.03.00.00"^^xsd:string
+        "CP.107.0.00.00.00"^^xsd:string
+        "CP.108.0.00.00.00"^^xsd:string
+        "CP.109.0.00.00.00"^^xsd:string
+        "CP.110.0.00.00.00"^^xsd:string
+        "CP.113.0.00.00.00"^^xsd:string
+        "CP.114.0.00.00.00"^^xsd:string
+        "CP.115.0.00.00.00"^^xsd:string
+        "CP.116.0.00.00.00"^^xsd:string
+        "CP.117.2.00.00.00"^^xsd:string
+        "CP.117.2.00.02.00"^^xsd:string
+        "CP.117.2.00.03.00"^^xsd:string
+        "CP.117.2.00.04.00"^^xsd:string
+        "CP.119.0.00.00.00"^^xsd:string
+        "CP.119.0.01.00.00"^^xsd:string
+        "CP.119.0.02.00.00"^^xsd:string
+        "CP.119.0.03.00.00"^^xsd:string
+        "CP.119.0.04.01.01"^^xsd:string
+        "CP.119.0.04.01.02"^^xsd:string
+        "CP.119.0.04.02.01"^^xsd:string
+        "CP.119.0.04.02.02"^^xsd:string
+        "CP.119.0.04.03.01"^^xsd:string
+        "CP.119.0.04.03.02"^^xsd:string
+        "CP.119.0.04.04.01"^^xsd:string
+        "CP.119.0.04.04.02"^^xsd:string
+        "CP.119.0.04.05.01"^^xsd:string
+        "CP.119.0.04.05.02"^^xsd:string
+        "CP.119.0.04.06.01"^^xsd:string
+        "CP.119.0.04.06.02"^^xsd:string
+        "CP.119.0.05.01.00"^^xsd:string
+        "CP.119.0.05.02.00"^^xsd:string
+        "CP.119.0.05.04.00"^^xsd:string
+        "CP.119.0.05.05.00"^^xsd:string
+        "CP.119.0.05.06.00"^^xsd:string
+        "CP.120.0.00.00.00"^^xsd:string
+        "CP.120.0.01.00.00"^^xsd:string
+        "CP.120.0.02.00.00"^^xsd:string
+        "CP.124.0.00.00.00"^^xsd:string
+        "CP.124.0.00.00.01"^^xsd:string
+        "CP.124.0.00.00.02"^^xsd:string
+        "CP.125.0.00.00.00"^^xsd:string
+        "CP.125.0.01.00.00"^^xsd:string
+        "CP.125.0.02.00.00"^^xsd:string
+        "CP.125.0.03.00.00"^^xsd:string
+        "CP.125.2.00.00.00"^^xsd:string
+        "CP.126.0.00.00.00"^^xsd:string
+        "CP.126.0.01.01.00"^^xsd:string
+        "CP.126.0.01.02.00"^^xsd:string
+        "CP.126.0.01.03.00"^^xsd:string
+        "CP.126.0.02.01.00"^^xsd:string
+        "CP.126.0.02.02.00"^^xsd:string
+        "CP.126.0.02.03.00"^^xsd:string
+        "CP.127.0.00.00.00"^^xsd:string
+        "CP.127.0.01.00.00"^^xsd:string
+        "CP.127.0.02.01.00"^^xsd:string
+        "CP.127.0.02.02.00"^^xsd:string
+        "CP.127.0.02.03.00"^^xsd:string
+        "CP.127.0.03.01.00"^^xsd:string
+        "CP.127.0.03.02.00"^^xsd:string
+        "CP.127.0.03.03.00"^^xsd:string
+        "CP.128.0.00.00.00"^^xsd:string
+        "CP.128.0.00.00.00/1"^^xsd:string
+        "CP.128.0.01.00.00"^^xsd:string
+        "CP.128.0.01.00.00/1"^^xsd:string
+        "CP.128.0.02.00.00"^^xsd:string
+        "CP.128.0.02.00.00/1"^^xsd:string
+        "CP.128.0.03.00.00"^^xsd:string
+        "CP.128.0.03.00.00/1"^^xsd:string
+        "CP.128.0.04.00.00"^^xsd:string
+        "CP.129.0.00.00.00"^^xsd:string
+        "CP.129.0.01.00.00"^^xsd:string
+        "CP.129.0.02.00.00"^^xsd:string
+        "CP.130.0.00.00.00"^^xsd:string
+        "CP.130.0.01.00.00"^^xsd:string
+        "CP.130.0.02.00.00"^^xsd:string
+        "CP.130.0.03.00.00"^^xsd:string
+        "CP.131.0.00.00.00"^^xsd:string
+        "CP.134.0.00.00.00"^^xsd:string
+        "CP.135.0.00.00.00"^^xsd:string
+        "CP.135.0.00.01.00"^^xsd:string
+        "CP.135.0.00.02.00"^^xsd:string
+        "CP.136.0.00.00.00"^^xsd:string
+        "CP.136.0.01.01.00"^^xsd:string
+        "CP.136.0.01.02.00"^^xsd:string
+        "CP.136.0.02.00.00"^^xsd:string
+        "CP.136.0.03.00.00"^^xsd:string
+        "CP.137.0.00.00.00"^^xsd:string
+        "CP.138.0.00.00.00"^^xsd:string
+        "CP.139.0.00.00.00"^^xsd:string
+        "CP.139.0.00.01.00"^^xsd:string
+        "CP.139.0.00.02.00"^^xsd:string
+        "CP.139.2.00.00.00"^^xsd:string
+        "CP.139.2.01.00.00"^^xsd:string
+        "CP.139.2.02.00.00"^^xsd:string
+        "CP.140.0.00.00.00"^^xsd:string
+        "CP.141.0.00.00.00"^^xsd:string
+        "CP.142.0.00.00.00"^^xsd:string
+        "CP.142.0.00.01.00"^^xsd:string
+        "CP.142.0.00.02.00"^^xsd:string
+        "CP.142.0.00.03.00"^^xsd:string
+        "CP.142.0.00.04.00"^^xsd:string
+        "CP.142.0.00.05.00"^^xsd:string
+        "CP.142.2.00.00.00"^^xsd:string
+        "CP.142.2.01.00.01"^^xsd:string
+        "CP.142.2.01.00.02"^^xsd:string
+        "CP.142.2.02.01.00"^^xsd:string
+        "CP.142.2.02.02.00"^^xsd:string
+        "CP.142.2.02.03.00"^^xsd:string
+        "CP.142.2.02.04.00"^^xsd:string
+        "CP.142.2.02.05.00"^^xsd:string
+        "CP.142.2.02.06.00"^^xsd:string
+        "CP.142.2.03.00.00"^^xsd:string
+        "CP.142.2.04.00.00"^^xsd:string
+        "CP.142.2.05.00.00"^^xsd:string
+        "CP.142.3.00.00.00"^^xsd:string
+        "CP.142.3.01.00.00"^^xsd:string
+        "CP.142.3.02.00.00"^^xsd:string
+        "CP.142.3.03.00.00"^^xsd:string
+        "CP.143.0.00.00.00"^^xsd:string
+        "CP.143.0.00.01.00"^^xsd:string
+        "CP.143.0.00.02.00"^^xsd:string
+        "CP.143.0.00.03.00"^^xsd:string
+        "CP.143.0.00.04.00"^^xsd:string
+        "CP.143.0.00.05.00"^^xsd:string
+        "CP.143.0.00.06.00"^^xsd:string
+        "CP.144.0.00.00.00"^^xsd:string
+        "CP.144.2.00.00.00"^^xsd:string
+        "CP.144.2.01.01.00"^^xsd:string
+        "CP.144.2.01.02.00"^^xsd:string
+        "CP.144.2.01.03.00"^^xsd:string
+        "CP.144.2.02.00.00"^^xsd:string
+        "CP.144.3.00.00.00"^^xsd:string
+        "CP.144.3.00.01.00"^^xsd:string
+        "CP.144.3.00.02.01"^^xsd:string
+        "CP.144.3.00.02.02"^^xsd:string
+        "CP.144.4.00.00.00"^^xsd:string
+        "CP.144.4.00.01.00"^^xsd:string
+        "CP.144.4.00.02.00"^^xsd:string
+        "CP.144.4.00.03.00"^^xsd:string
+        "CP.144.4.00.04.00"^^xsd:string
+        "CP.144.5.00.00.00"^^xsd:string
+        "CP.145.0.00.00.00"^^xsd:string
+        "CP.145.2.00.00.00"^^xsd:string
+        "CP.145.3.00.00.00"^^xsd:string
+        "CP.145.3.01.01.00"^^xsd:string
+        "CP.145.3.01.02.00"^^xsd:string
+        "CP.145.3.01.03.00"^^xsd:string
+        "CP.145.3.01.04.00"^^xsd:string
+        "CP.145.3.01.05.00"^^xsd:string
+        "CP.145.3.01.06.00"^^xsd:string
+        "CP.145.3.01.07.00"^^xsd:string
+        "CP.145.3.02.00.00"^^xsd:string
+        "CP.145.3.03.00.00"^^xsd:string
+        "CP.146.0.00.00.00"^^xsd:string
+        "CP.147.0.00.00.00"^^xsd:string
+        "CP.148.0.00.00.00"^^xsd:string
+        "CP.148.2.00.00.00"^^xsd:string
+        "CP.149.0.00.00.00"^^xsd:string
+        "CP.149.0.01.00.00"^^xsd:string
+        "CP.149.0.02.00.00"^^xsd:string
+        "CP.149.2.00.00.00"^^xsd:string
+        "CP.149.2.01.00.01"^^xsd:string
+        "CP.149.2.01.00.02"^^xsd:string
+        "CP.149.2.02.00.00"^^xsd:string
+        "CP.149.3.00.00.00"^^xsd:string
+        "CP.149.3.00.01.00"^^xsd:string
+        "CP.149.3.00.02.01"^^xsd:string
+        "CP.149.3.00.02.02"^^xsd:string
+        "CP.150.0.00.00.00"^^xsd:string
+        "CP.151.0.00.00.00"^^xsd:string
+        "CP.153.0.00.00.00"^^xsd:string
+        "CP.153.0.01.00.00"^^xsd:string
+        "CP.153.0.02.00.00"^^xsd:string
+        "CP.153.0.03.00.00"^^xsd:string
+        "CP.153.0.04.00.00"^^xsd:string
+        "CP.153.2.00.00.00"^^xsd:string
+        "CP.153.2.01.00.00"^^xsd:string
+        "CP.153.2.02.00.00"^^xsd:string
+        "CP.154.0.00.00.00"^^xsd:string
+        "CP.155.0.00.00.00"^^xsd:string
+        "CP.156.0.00.00.00"^^xsd:string
+        "CP.157.0.00.00.00"^^xsd:string
+        "CP.157.2.00.00.00"^^xsd:string
+        "CP.157.2.01.01.00"^^xsd:string
+        "CP.157.2.01.02.00"^^xsd:string
+        "CP.157.2.01.03.00"^^xsd:string
+        "CP.157.2.02.00.00"^^xsd:string
+        "CP.158.0.00.00.00"^^xsd:string
+        "CP.159.0.00.00.00"^^xsd:string
+        "CP.160.0.00.00.00"^^xsd:string
+        "CP.161.0.00.00.00"^^xsd:string
+        "CP.162.0.00.00.00"^^xsd:string
+        "CP.163.0.00.00.00"^^xsd:string
+        "CP.163.0.00.01.00"^^xsd:string
+        "CP.163.0.00.02.00"^^xsd:string
+        "CP.163.0.00.03.00"^^xsd:string
+        "CP.163.0.00.04.00"^^xsd:string
+        "CP.163.0.00.05.00"^^xsd:string
+        "CP.163.0.00.06.00"^^xsd:string
+        "CP.163.2.00.00.00"^^xsd:string
+        "CP.164.0.00.00.00"^^xsd:string
+        "CP.165.0.00.00.00"^^xsd:string
+        "CP.166.0.00.00.00"^^xsd:string
+        "CP.166.0.01.01.00"^^xsd:string
+        "CP.166.0.01.02.00"^^xsd:string
+        "CP.166.0.02.00.00"^^xsd:string
+        "CP.166.0.03.00.00"^^xsd:string
+        "CP.167.0.00.00.00"^^xsd:string
+        "CP.167.0.00.01.00"^^xsd:string
+        "CP.167.0.00.02.00"^^xsd:string
+        "CP.167.0.00.03.00"^^xsd:string
+        "CP.167.0.00.04.01"^^xsd:string
+        "CP.167.0.00.04.02"^^xsd:string
+        "CP.167.0.00.04.03"^^xsd:string
+        "CP.167.0.00.04.04"^^xsd:string
+        "CP.167.0.00.04.05"^^xsd:string
+        "CP.167.0.00.04.06"^^xsd:string
+        "CP.167.2.00.00.00"^^xsd:string
+        "CP.167.3.00.00.00"^^xsd:string
+        "CP.167.3.01.00.00"^^xsd:string
+        "CP.167.3.02.00.00"^^xsd:string
+        "CP.167.4.00.00.00"^^xsd:string
+        "CP.167.4.00.01.00"^^xsd:string
+        "CP.167.4.00.02.00"^^xsd:string
+        "CP.167.4.00.03.00"^^xsd:string
+        "CP.167.4.00.04.00"^^xsd:string
+        "CP.167.4.00.05.00"^^xsd:string
+        "CP.167.4.00.06.00"^^xsd:string
+        "CP.167.5.00.00.00"^^xsd:string
+        "CP.168.0.00.00.00"^^xsd:string
+        "CP.168.0.01.00.00"^^xsd:string
+        "CP.168.0.02.00.00"^^xsd:string
+        "CP.169.0.00.00.00"^^xsd:string
+        "CP.170.0.00.00.00"^^xsd:string
+        "CP.170.0.01.00.01"^^xsd:string
+        "CP.170.0.01.00.02"^^xsd:string
+        "CP.170.0.02.01.00"^^xsd:string
+        "CP.170.0.02.02.00"^^xsd:string
+        "CP.170.0.02.03.00"^^xsd:string
+        "CP.170.0.02.04.00"^^xsd:string
+        "CP.170.0.02.05.00"^^xsd:string
+        "CP.170.0.02.06.00"^^xsd:string
+        "CP.170.0.03.00.00"^^xsd:string
+        "CP.170.0.04.00.00"^^xsd:string
+        "CP.170.0.05.00.00"^^xsd:string
+        "CP.171.0.00.00.00"^^xsd:string
+        "CP.172.0.00.00.00"^^xsd:string
+        "CP.173.0.00.00.00"^^xsd:string
+        "CP.173.0.00.01.00"^^xsd:string
+        "CP.173.0.00.02.00"^^xsd:string
+        "CP.173.0.00.03.00"^^xsd:string
+        "CP.173.0.00.04.00"^^xsd:string
+        "CP.173.0.00.05.00"^^xsd:string
+        "CP.173.0.00.06.00"^^xsd:string
+        "CP.173.0.00.07.00"^^xsd:string
+        "CP.173.0.00.08.00"^^xsd:string
+        "CP.173.0.00.09.00"^^xsd:string
+        "CP.173.0.00.10.00"^^xsd:string
+        "CP.173.0.00.11.00"^^xsd:string
+        "CP.173.0.00.12.00"^^xsd:string
+        "CP.173.0.00.13.00"^^xsd:string
+        "CP.173.0.00.14.00"^^xsd:string
+        "CP.173.0.00.15.00"^^xsd:string
+        "CP.173.0.00.16.00"^^xsd:string
+        "CP.174.0.00.00.00"^^xsd:string
+        "CP.174.0.01.01.00"^^xsd:string
+        "CP.174.0.01.02.00"^^xsd:string
+        "CP.174.0.01.03.00"^^xsd:string
+        "CP.174.0.01.04.00"^^xsd:string
+        "CP.174.0.01.05.00"^^xsd:string
+        "CP.174.0.01.06.00"^^xsd:string
+        "CP.174.0.02.00.00"^^xsd:string
+        "CP.175.0.00.00.00"^^xsd:string
+        "CP.175.0.00.01.00"^^xsd:string
+        "CP.175.0.00.02.00"^^xsd:string
+        "CP.175.0.00.03.00"^^xsd:string
+        "CP.175.0.00.04.00"^^xsd:string
+        "CP.175.2.00.00.00"^^xsd:string
+        "CP.175.2.01.00.00"^^xsd:string
+        "CP.175.2.02.00.00"^^xsd:string
+        "CP.175.2.03.00.00"^^xsd:string
+        "CP.176.0.00.00.00"^^xsd:string
+        "CP.176.0.00.01.00"^^xsd:string
+        "CP.176.0.00.02.00"^^xsd:string
+        "CP.176.0.00.03.00"^^xsd:string
+        "CP.177.0.00.00.00"^^xsd:string
+        "CP.178.0.00.00.00"^^xsd:string
+        "CP.178.0.00.00.01"^^xsd:string
+        "CP.178.0.00.00.02"^^xsd:string
+        "CP.179.0.00.00.00"^^xsd:string
+        "CP.179.0.01.00.00"^^xsd:string
+        "CP.179.0.02.00.00"^^xsd:string
+        "CP.180.0.00.00.00"^^xsd:string
+        "CP.180.0.01.00.00"^^xsd:string
+        "CP.180.0.02.00.00"^^xsd:string
+        "CP.181.0.00.00.00"^^xsd:string
+        "CP.181.0.00.01.00"^^xsd:string
+        "CP.181.0.00.02.00"^^xsd:string
+        "CP.181.0.00.03.00"^^xsd:string
+        "CP.182.0.00.00.00"^^xsd:string
+        "CP.182.0.01.01.00"^^xsd:string
+        "CP.182.0.01.02.00"^^xsd:string
+        "CP.182.0.01.03.00"^^xsd:string
+        "CP.182.0.02.00.00"^^xsd:string
+        "CP.183.0.00.00.00"^^xsd:string
+        "CP.183.0.01.00.00"^^xsd:string
+        "CP.183.0.02.00.00"^^xsd:string
+        "CP.184.0.00.00.00"^^xsd:string
+        "CP.184.0.00.01.00"^^xsd:string
+        "CP.184.0.00.02.00"^^xsd:string
+        "CP.184.0.00.03.00"^^xsd:string
+        "CP.184.0.00.04.00"^^xsd:string
+        "CP.184.0.00.05.00"^^xsd:string
+        "CP.184.0.00.06.00"^^xsd:string
+        "CP.186.0.00.00.00"^^xsd:string
+        "CP.186.0.00.01.00"^^xsd:string
+        "CP.186.0.00.02.01"^^xsd:string
+        "CP.186.0.00.02.02"^^xsd:string
+        "CP.186.0.00.02.03"^^xsd:string
+        "CP.186.0.00.02.04"^^xsd:string
+        "CP.186.0.00.02.05"^^xsd:string
+        "CP.186.0.00.02.06"^^xsd:string
+        "CP.186.0.00.03.00"^^xsd:string
+        "CP.186.0.00.04.00"^^xsd:string
+        "CP.186.0.00.05.00"^^xsd:string
+        "CP.187.0.00.00.00"^^xsd:string
+        "CP.188.0.00.00.00"^^xsd:string
+        "CP.188.0.01.00.00"^^xsd:string
+        "CP.188.0.02.00.00"^^xsd:string
+        "CP.189.0.00.00.00"^^xsd:string
+        "CP.189.0.01.00.00"^^xsd:string
+        "CP.189.0.02.00.00"^^xsd:string
+        "CP.189.2.00.00.00"^^xsd:string
+        "CP.189.2.00.01.01"^^xsd:string
+        "CP.189.2.00.01.02"^^xsd:string
+        "CP.189.2.00.01.03"^^xsd:string
+        "CP.189.2.00.02.01"^^xsd:string
+        "CP.189.2.00.02.02"^^xsd:string
+        "CP.189.2.00.02.03"^^xsd:string
+        "CP.189.2.00.02.04"^^xsd:string
+        "CP.189.2.00.02.05"^^xsd:string
+        "CP.189.2.00.02.06"^^xsd:string
+        "CP.189.2.00.02.07"^^xsd:string
+        "CP.189.2.00.02.09"^^xsd:string
+        "CP.189.2.00.03.01"^^xsd:string
+        "CP.189.2.00.03.02"^^xsd:string
+        "CP.189.2.00.04.01"^^xsd:string
+        "CP.189.2.00.04.02"^^xsd:string
+        "CP.189.2.00.04.03"^^xsd:string
+        "CP.189.2.00.04.04"^^xsd:string
+        "CP.189.2.00.05.01"^^xsd:string
+        "CP.189.2.00.05.02"^^xsd:string
+        "CP.190.0.00.00.00"^^xsd:string
+        "CP.190.0.01.00.00"^^xsd:string
+        "CP.190.0.02.00.00"^^xsd:string
+        "CP.190.0.03.00.01"^^xsd:string
+        "CP.190.0.03.00.02"^^xsd:string
+        "CP.190.2.00.02.08"^^xsd:string
+        "CP.191.0.00.00.00"^^xsd:string
+        "CP.191.0.00.01.00"^^xsd:string
+        "CP.191.0.00.02.00"^^xsd:string
+        "CP.191.0.00.03.00"^^xsd:string
+        "CP.191.0.00.04.00"^^xsd:string
+        "CP.192.0.00.00.00"^^xsd:string
+        "CP.192.0.00.00.01"^^xsd:string
+        "CP.192.0.00.00.02"^^xsd:string
+        "CP.192.0.00.00.03"^^xsd:string
+        "CP.192.0.00.00.04"^^xsd:string
+        "CP.193.0.00.00.00"^^xsd:string
+        "CP.193.2.00.00.00"^^xsd:string
+        "CP.193.2.01.00.00"^^xsd:string
+        "CP.193.2.02.00.00"^^xsd:string
+        "CP.194.0.00.00.00"^^xsd:string
+        "CP.195.0.00.00.00"^^xsd:string
+        "CP.196.0.00.00.00"^^xsd:string
+        "CP.196.0.01.00.00"^^xsd:string
+        "CP.196.0.02.00.00"^^xsd:string
+        "CP.197.0.00.00.00"^^xsd:string
+        "CP.198.0.00.00.00"^^xsd:string
+        "CP.198.0.00.01.00"^^xsd:string
+        "CP.198.0.00.02.00"^^xsd:string
+        "CP.198.0.00.03.00"^^xsd:string
+        "CP.198.0.00.04.00"^^xsd:string
+        "CP.198.0.00.05.00"^^xsd:string
+        "CP.198.0.00.06.00"^^xsd:string
+        "CP.198.0.00.07.00"^^xsd:string
+        "CP.199.0.00.00.00"^^xsd:string
+        "CP.200.0.00.00.00"^^xsd:string
+        "CP.201.0.00.00.00"^^xsd:string
+        "CP.201.2.00.00.00"^^xsd:string
+        "CP.201.2.00.00.01"^^xsd:string
+        "CP.201.2.00.00.02"^^xsd:string
+        "CP.201.2.00.00.03"^^xsd:string
+        "CP.202.0.00.00.00"^^xsd:string
+        "CP.203.0.00.00.00"^^xsd:string
+        "CP.203.0.00.00.01"^^xsd:string
+        "CP.203.0.00.00.02"^^xsd:string
+        "CP.203.0.00.00.03"^^xsd:string
+        "CP.203.0.00.00.04"^^xsd:string
+        "CP.203.0.00.00.05"^^xsd:string
+        "CP.203.0.00.00.06"^^xsd:string
+        "CP.204.0.00.00.00"^^xsd:string
+        "CP.204.2.00.00.00"^^xsd:string
+        "CP.204.3.00.00.00"^^xsd:string
+        "CP.204.4.00.00.00"^^xsd:string
+        "CP.204.5.00.00.00"^^xsd:string
+        "CP.205.0.00.00.00"^^xsd:string
+        "CP.206.0.00.00.00"^^xsd:string
+        "CP.207.0.00.00.00"^^xsd:string
+        "CP.208.0.00.00.00"^^xsd:string
+        "CP.208.0.00.01.00"^^xsd:string
+        "CP.208.0.00.02.00"^^xsd:string
+        "CP.208.0.00.03.00"^^xsd:string
+        "CP.209.0.00.00.00"^^xsd:string
+        "CP.209.2.00.00.00"^^xsd:string
+        "CP.209.2.00.00.01"^^xsd:string
+        "CP.209.2.00.00.02"^^xsd:string
+        "CP.210.0.00.00.00"^^xsd:string
+        "CP.210.0.00.00.01"^^xsd:string
+        "CP.210.0.00.00.02"^^xsd:string
+        "CP.210.2.00.00.00"^^xsd:string
+        "CP.211.0.00.00.00"^^xsd:string
+        "CP.211.0.01.00.00"^^xsd:string
+        "CP.211.0.02.00.00"^^xsd:string
+        "CP.212.0.00.00.00"^^xsd:string
+        "CP.213.0.00.00.00"^^xsd:string
+        "CP.213.2.00.00.00"^^xsd:string
+        "CP.214.0.00.00.00"^^xsd:string
+        "CP.215.0.00.00.00"^^xsd:string
+        "CP.215.0.00.01.00"^^xsd:string
+        "CP.215.0.00.02.00"^^xsd:string
+        "CP.215.0.00.03.00"^^xsd:string
+        "CP.216.0.00.00.00"^^xsd:string
+        "CP.219.0.00.00.00"^^xsd:string
+        "CP.219.0.01.00.01"^^xsd:string
+        "CP.219.0.01.00.02"^^xsd:string
+        "CP.219.0.02.00.01"^^xsd:string
+        "CP.219.0.02.00.02"^^xsd:string
+        "CP.220.0.00.00.00"^^xsd:string
+        "CP.220.0.01.00.00"^^xsd:string
+        "CP.220.0.02.00.00"^^xsd:string
+        "CP.221.0.00.00.00"^^xsd:string
+        "CP.222.0.00.00.00"^^xsd:string
+        "CP.222.0.01.00.00"^^xsd:string
+        "CP.222.0.02.00.01"^^xsd:string
+        "CP.222.0.02.00.02"^^xsd:string
+        "CP.222.0.03.00.00"^^xsd:string
+        "CP.223.0.00.00.00"^^xsd:string
+        "CP.224.0.00.00.00"^^xsd:string
+        "CP.225.0.00.00.00"^^xsd:string
+        "CP.226.0.00.00.00"^^xsd:string
+        "CP.226.0.00.00.01"^^xsd:string
+        "CP.226.0.00.00.02"^^xsd:string
+        "CP.226.0.00.00.03"^^xsd:string
+        "CP.226.2.00.00.00"^^xsd:string
+        "CP.227.0.00.00.00"^^xsd:string
+        "CP.227.2.00.00.00"^^xsd:string
+        "CP.227.2.00.00.01"^^xsd:string
+        "CP.227.2.00.00.02"^^xsd:string
+        "CP.227.2.00.00.03"^^xsd:string
+        "CP.227.3.00.00.00"^^xsd:string
+        "CP.228.0.00.00.00"^^xsd:string
+        "CP.228.0.00.00.01"^^xsd:string
+        "CP.228.0.00.00.02"^^xsd:string
+        "CP.229.0.00.00.00"^^xsd:string
+        "CP.230.0.00.00.00"^^xsd:string
+        "CP.230.0.00.01.00"^^xsd:string
+        "CP.230.0.00.02.00"^^xsd:string
+        "CP.237.0.00.00.00"^^xsd:string
+        "CP.238.0.00.00.00"^^xsd:string
+        "CP.238.0.00.01.00"^^xsd:string
+        "CP.238.0.00.02.00"^^xsd:string
+        "CP.238.0.00.03.00"^^xsd:string
+        "CP.238.0.00.04.00"^^xsd:string
+        "CP.238.2.00.00.00"^^xsd:string
+        "CP.238.2.01.00.00"^^xsd:string
+        "CP.238.2.02.00.00"^^xsd:string
+        "CP.238.3.00.00.00"^^xsd:string
+        "CP.238.3.00.00.01"^^xsd:string
+        "CP.238.3.00.00.02"^^xsd:string
+        "CP.238.3.00.00.03"^^xsd:string
+        "CP.239.0.00.00.00"^^xsd:string
+        "CP.240.0.00.00.00"^^xsd:string
+        "CP.241.0.00.00.00"^^xsd:string
+        "CP.241.0.00.01.00"^^xsd:string
+        "CP.241.0.00.02.00"^^xsd:string
+        "CP.241.2.00.00.00"^^xsd:string
+        "CP.241.2.00.01.00"^^xsd:string
+        "CP.241.2.00.02.00"^^xsd:string
+        "CP.241.2.00.03.00"^^xsd:string
+        "CP.241.2.00.04.00"^^xsd:string
+        "CP.241.2.00.05.00"^^xsd:string
+        "CP.242.0.00.00.00"^^xsd:string
+        "CP.243.0.00.00.00"^^xsd:string
+        "CP.245.0.00.00.00"^^xsd:string
+        "CP.246.0.00.00.00"^^xsd:string
+        "CP.246.0.01.01.00"^^xsd:string
+        "CP.246.0.01.02.00"^^xsd:string
+        "CP.246.0.01.03.00"^^xsd:string
+        "CP.246.0.02.00.01"^^xsd:string
+        "CP.246.0.02.00.02"^^xsd:string
+        "CP.247.0.00.00.00"^^xsd:string
+        "CP.247.0.01.00.00"^^xsd:string
+        "CP.247.0.02.00.00"^^xsd:string
+        "CP.248.0.00.00.00"^^xsd:string
+        "CP.248.2.00.00.00"^^xsd:string
+        "CP.249.0.00.00.00"^^xsd:string
+        "CP.249.2.00.00.00"^^xsd:string
+        "CP.250.0.00.00.00"^^xsd:string
+        "CP.250.2.00.00.00"^^xsd:string
+        "CP.250.2.00.01.00"^^xsd:string
+        "CP.250.2.00.02.00"^^xsd:string
+        "CP.251.0.00.00.00"^^xsd:string
+        "CP.252.0.00.00.00"^^xsd:string
+        "CP.252.0.01.00.00"^^xsd:string
+        "CP.252.0.02.00.00"^^xsd:string
+        "CP.252.0.03.00.00"^^xsd:string
+        "CP.252.0.04.00.01"^^xsd:string
+        "CP.252.0.04.00.02"^^xsd:string
+        "CP.253.0.00.00.00"^^xsd:string
+        "CP.253.2.00.00.00"^^xsd:string
+        "CP.253.3.00.00.00"^^xsd:string
+        "CP.254.0.00.00.00"^^xsd:string
+        "CP.254.0.00.00.01"^^xsd:string
+        "CP.254.0.00.00.02"^^xsd:string
+        "CP.254.0.00.00.03"^^xsd:string
+        "CP.255.0.00.00.00"^^xsd:string
+        "CP.255.0.01.00.00"^^xsd:string
+        "CP.255.0.02.00.00"^^xsd:string
+        "CP.256.0.00.00.00"^^xsd:string
+        "CP.256.2.00.00.00"^^xsd:string
+        "CP.256.2.01.00.00"^^xsd:string
+        "CP.256.2.02.00.00"^^xsd:string
+        "CP.257.0.00.00.00"^^xsd:string
+        "CP.258.0.00.00.00"^^xsd:string
+        "CP.258.0.01.00.01"^^xsd:string
+        "CP.258.0.01.00.02"^^xsd:string
+        "CP.258.2.00.00.00"^^xsd:string
+        "CP.259.0.00.00.00"^^xsd:string
+        "CP.259.0.00.00.01"^^xsd:string
+        "CP.259.0.00.00.02"^^xsd:string
+        "CP.260.0.00.00.00"^^xsd:string
+        "CP.260.0.00.00.01"^^xsd:string
+        "CP.260.0.00.00.02"^^xsd:string
+        "CP.261.0.00.00.00"^^xsd:string
+        "CP.262.0.00.00.00"^^xsd:string
+        "CP.263.0.00.00.00"^^xsd:string
+        "CP.264.0.00.00.00"^^xsd:string
+        "CP.264.0.00.00.01"^^xsd:string
+        "CP.264.0.00.00.02"^^xsd:string
+        "CP.265.0.00.00.00"^^xsd:string
+        "CP.266.0.00.00.00"^^xsd:string
+        "CP.267.0.00.00.00"^^xsd:string
+        "CP.268.0.00.00.00"^^xsd:string
+        "CP.268.1.00.00.00"^^xsd:string
+        "CP.268.2.00.00.00"^^xsd:string
+        "CP.268.3.00.00.00"^^xsd:string
+        "CP.268.3.01.00.00"^^xsd:string
+        "CP.268.3.03.00.00"^^xsd:string
+        "CP.269.0.00.00.00"^^xsd:string
+        "CP.269.0.01.00.00"^^xsd:string
+        "CP.269.0.02.00.00"^^xsd:string
+        "CP.270.0.00.00.00"^^xsd:string
+        "CP.271.0.00.00.00"^^xsd:string
+        "CP.272.0.00.00.00"^^xsd:string
+        "CP.273.0.00.00.00"^^xsd:string
+        "CP.273.0.01.00.00"^^xsd:string
+        "CP.273.0.02.00.00"^^xsd:string
+        "CP.274.0.00.00.00"^^xsd:string
+        "CP.275.0.00.00.00"^^xsd:string
+        "CP.275.0.01.00.00"^^xsd:string
+        "CP.275.0.02.00.00"^^xsd:string
+        "CP.276.0.00.00.00"^^xsd:string
+        "CP.276.2.00.00.00"^^xsd:string
+        "CP.277.0.00.00.00"^^xsd:string
+        "CP.277.0.00.01.01"^^xsd:string
+        "CP.277.0.00.01.02"^^xsd:string
+        "CP.277.0.00.01.03"^^xsd:string
+        "CP.277.0.00.01.04"^^xsd:string
+        "CP.277.0.00.01.05"^^xsd:string
+        "CP.277.0.00.02.00"^^xsd:string
+        "CP.277.0.00.03.01"^^xsd:string
+        "CP.277.0.00.03.02"^^xsd:string
+        "CP.277.0.00.03.03"^^xsd:string
+        "CP.277.0.00.03.04"^^xsd:string
+        "CP.277.2.00.00.00"^^xsd:string
+        "CP.277.3.00.00.00"^^xsd:string
+        "CP.279.0.00.00.00"^^xsd:string
+        "CP.280.0.00.00.00"^^xsd:string
+        "CP.281.0.00.00.00"^^xsd:string
+        "CP.281.0.01.00.00"^^xsd:string
+        "CP.281.0.02.00.00"^^xsd:string
+        "CP.281.2.00.00.00"^^xsd:string
+        "CP.282.0.00.00.00"^^xsd:string
+        "CP.283.0.00.00.00"^^xsd:string
+        "CP.283.0.01.00.00"^^xsd:string
+        "CP.283.0.02.00.00"^^xsd:string
+        "CP.284.0.00.00.00"^^xsd:string
+        "CP.285.0.00.00.00"^^xsd:string
+        "CP.287.0.00.00.00"^^xsd:string
+        "CP.288.0.00.00.00"^^xsd:string
+        "CP.288.0.00.01.00"^^xsd:string
+        "CP.288.0.00.02.00"^^xsd:string
+        "CP.289.0.00.00.00"^^xsd:string
+        "CP.289.0.00.01.00"^^xsd:string
+        "CP.289.0.00.02.00"^^xsd:string
+        "CP.289.0.00.03.00"^^xsd:string
+        "CP.290.0.00.00.00"^^xsd:string
+        "CP.290.0.01.00.00"^^xsd:string
+        "CP.290.0.02.00.00"^^xsd:string
+        "CP.292.0.00.00.00"^^xsd:string
+        "CP.292.0.01.00.01"^^xsd:string
+        "CP.292.0.01.00.02"^^xsd:string
+        "CP.292.0.02.00.00"^^xsd:string
+        "CP.293.0.00.00.00"^^xsd:string
+        "CP.293.0.01.00.00"^^xsd:string
+        "CP.293.0.02.00.00"^^xsd:string
+        "CP.293.2.00.00.00"^^xsd:string
+        "CP.294.0.00.00.00"^^xsd:string
+        "CP.295.0.00.00.00"^^xsd:string
+        "CP.295.0.01.00.00"^^xsd:string
+        "CP.295.0.02.00.00"^^xsd:string
+        "CP.296.0.00.00.00"^^xsd:string
+        "CP.298.2.00.00.00"^^xsd:string
+        "CP.298.2.00.00.01"^^xsd:string
+        "CP.298.2.00.00.02"^^xsd:string
+        "CP.299.0.00.00.00"^^xsd:string
+        "CP.300.0.00.00.00"^^xsd:string
+        "CP.300.0.00.01.00"^^xsd:string
+        "CP.300.0.00.02.00"^^xsd:string
+        "CP.300.2.00.00.00"^^xsd:string
+        "CP.301.0.00.00.00"^^xsd:string
+        "CP.301.0.00.00.01"^^xsd:string
+        "CP.301.0.00.00.02"^^xsd:string
+        "CP.301.2.00.00.00"^^xsd:string
+        "CP.302.0.00.00.00"^^xsd:string
+        "CP.302.0.00.01.00"^^xsd:string
+        "CP.302.0.00.02.00"^^xsd:string
+        "CP.302.0.00.03.00"^^xsd:string
+        "CP.302.0.00.04.00"^^xsd:string
+        "CP.303.0.00.00.00"^^xsd:string
+        "CP.304.0.00.00.00"^^xsd:string
+        "CP.306.0.00.00.00"^^xsd:string
+        "CP.307.0.00.00.00"^^xsd:string
+        "CP.308.0.00.00.00"^^xsd:string
+        "CP.309.0.00.00.00"^^xsd:string
+        "CP.310.0.00.00.00"^^xsd:string
+        "CP.311.0.00.00.00"^^xsd:string
+        "CP.312.0.00.00.00"^^xsd:string
+        ) ;
+        sh:message "El código no pertenece al nomenclador oficial del 11 de octubre de 2019."@es ;
+    ] .
+
+# Cada provincia publica dos notaciones tipadas. El patrón también acepta
+# xsd:string con la misma forma léxica. La Nación no tiene código de dos
+# dígitos y no está entre los targetNode.
+# Los targetNode cubren el nomenclador publicado con SHACL Core.
+# El objetivo SPARQL cubre cualquier otro miembro del esquema cuando el
+# validador ejecuta SHACL Advanced. La consulta de abajo hace lo mismo
+# en los validadores que ya ejecutan sh:sparql.
+
+arlekojur:ObjetivoProvincia a sh:SPARQLTarget ;
+    sh:select """
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+        SELECT DISTINCT ?this WHERE {
+            ?this skos:inScheme ajv:EsquemaJurisdiccion ;
+                  skos:notation ?codigo .
+        }
+    """ .
+
+arlekojur:FormaCodigoProvincia a sh:NodeShape ;
+    rdfs:label "código AFIP e ISO 3166-2:AR"@es ;
+    sh:target arlekojur:ObjetivoProvincia ;
+    sh:targetNode ajv:Jurisdiccion-BuenosAires ;
+    sh:targetNode ajv:Jurisdiccion-CABA ;
+    sh:targetNode ajv:Jurisdiccion-Catamarca ;
+    sh:targetNode ajv:Jurisdiccion-Chaco ;
+    sh:targetNode ajv:Jurisdiccion-Chubut ;
+    sh:targetNode ajv:Jurisdiccion-Cordoba ;
+    sh:targetNode ajv:Jurisdiccion-Corrientes ;
+    sh:targetNode ajv:Jurisdiccion-EntreRios ;
+    sh:targetNode ajv:Jurisdiccion-Formosa ;
+    sh:targetNode ajv:Jurisdiccion-Jujuy ;
+    sh:targetNode ajv:Jurisdiccion-LaPampa ;
+    sh:targetNode ajv:Jurisdiccion-LaRioja ;
+    sh:targetNode ajv:Jurisdiccion-Mendoza ;
+    sh:targetNode ajv:Jurisdiccion-Misiones ;
+    sh:targetNode ajv:Jurisdiccion-Neuquen ;
+    sh:targetNode ajv:Jurisdiccion-RioNegro ;
+    sh:targetNode ajv:Jurisdiccion-Salta ;
+    sh:targetNode ajv:Jurisdiccion-SanJuan ;
+    sh:targetNode ajv:Jurisdiccion-SanLuis ;
+    sh:targetNode ajv:Jurisdiccion-SantaCruz ;
+    sh:targetNode ajv:Jurisdiccion-SantaFe ;
+    sh:targetNode ajv:Jurisdiccion-SantiagoDelEstero ;
+    sh:targetNode ajv:Jurisdiccion-TierraDelFuego ;
+    sh:targetNode ajv:Jurisdiccion-Tucuman ;
+    sh:property [
+        sh:path skos:notation ;
+        sh:or (
+            [ sh:datatype ajv:CodigoProvinciaAfip ; sh:pattern "^[0-9]{2}$" ]
+            [ sh:datatype ajv:CodigoIso3166-2 ; sh:pattern "^AR-[A-Z]$" ]
+            [ sh:datatype xsd:string ; sh:pattern "^[0-9]{2}$" ]
+            [ sh:datatype xsd:string ; sh:pattern "^AR-[A-Z]$" ]
+        ) ;
+        sh:message "La notación de provincia es un código AFIP de dos dígitos o un código ISO 3166-2:AR."@es ;
+    ] .
+
+arlekojur:FormaCodigoProvinciaTexto a sh:NodeShape ;
+    rdfs:label "código de provincia en el esquema"@es ;
+    sh:targetSubjectsOf skos:inScheme ;
+    sh:sparql [
+        sh:message "La notación de provincia es un código AFIP de dos dígitos o un código ISO 3166-2:AR."@es ;
+        sh:select """
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+            SELECT $this WHERE {
+                $this skos:inScheme ajv:EsquemaJurisdiccion ;
+                      skos:notation ?codigo .
+                FILTER (
+                    (DATATYPE(?codigo) = ajv:CodigoProvinciaAfip && !REGEX(STR(?codigo), "^[0-9]{2}$"))
+                    || (DATATYPE(?codigo) = ajv:CodigoIso3166-2 && !REGEX(STR(?codigo), "^AR-[A-Z]$"))
+                    || (DATATYPE(?codigo) = <http://www.w3.org/2001/XMLSchema#string> && !REGEX(STR(?codigo), "^([0-9]{2}|AR-[A-Z])$"))
+                )
+            }
+        """ ;
+    ] .
+
+arlekojur:FormaObjetoIRI a sh:NodeShape ;
+    rdfs:label "objeto de una propiedad de objeto"@es ;
+    sh:nodeKind sh:IRI ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#actoEnCausa> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#acumulaEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#admiteObjeto> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#afectaImputado> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#afectaPersona> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#afectadaPorDecision> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#agrupaImputacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#archivoEnEnvio> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#audienciaEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#cargo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#casoOrigen> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#categoriaFuncionario> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#circunscripcionDeInstitucion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#codigoOrganismo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#comete> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#comprendeUnidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#concursoEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#condicionDotacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#contieneArchivo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#controlSobre> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#correspondeAMateria> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#deInstitucion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#deUnidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#decisionEnCaso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#delito> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#enCircunscripcion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#estadoAudiencia> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#expedienteEnContienda> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#expedienteOrigen> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#expedientePrejudicial> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#expedienteSuspendido> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#expedienteVinculado> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#formatoPublicacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#fuero> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#genero> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#indicadorDe> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#institucionEnJurisdiccion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#lugarHecho> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#materia> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#movimientoDeAcumulacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#movimientoEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#objetoLitigio> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#parteEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#periodicidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#perteneceAInstitucion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#publicaDatosDe> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#recibeRecurso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#registradaEn> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#relacionVictima> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#remiteRecurso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#rolParte> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#situacionPlaza> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tablaEnvio> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneActoProcesal> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneAudiencia> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneCausaJudicial> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneCircunscripcion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneConcurso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneContienda> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneControl> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneDecision> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneImputacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneInforme> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneInformeUnidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneInstitucion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneMovimiento> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneParte> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tienePersonaDenunciada> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tienePrejudicialidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tienePublicacion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneUnidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneVictima> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tieneVinculo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipificadoPor> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoActo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoAudiencia> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoConcurso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoControl> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoDecision> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoInstitucion> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoPersonaJuridica> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoProcedimiento> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoRecurso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoUnidad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoVictima> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tipoVinculo> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tramitaCaso> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tramitaCausa> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tramitadaPor> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tramitadoPor> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tramoEdad> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tribunalAlzada> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#tribunalOrigen> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#unidadEnContienda> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#victimaDe> ;
+    sh:targetObjectsOf <https://w3id.org/arleko-jur#vinculadaA> ;
+    sh:message "El objeto de la propiedad es un IRI."@es .

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR-LEKO-JUR — Ontología de Datos Abiertos de Justicia</title>
+  <meta name="description" content="AR-LEKO-JUR es la ontología OWL 2 de ar-leko para datos abiertos de justicia: instituciones, casos del ministerio público, causas, delitos y envío de archivos. Versión 1.0.1.">
+  <meta name="author" content="ar-leko">
+  <meta name="keywords" content="AR-LEKO-JUR, ontología jurídica, legal ontology, ontologia jurídica, datos abiertos de justicia, open justice data, OWL 2, SHACL, Argentina, ministerio público, Código Penal, estadística judicial">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="AR-LEKO-JUR — Ontología de Datos Abiertos de Justicia">
+  <meta property="og:description" content="Ontología OWL 2 de ar-leko para datos abiertos de justicia. Versión 1.0.1. Licencia CC BY 4.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://w3id.org/arleko-jur">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://w3id.org/arleko-jur">
+  <link rel="author" href="https://github.com/ar-leko">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="cite-as" href="https://w3id.org/arleko-jur">
+  <link rel="alternate" type="text/turtle" href="ontology/arlekojur.ttl" title="AR-LEKO-JUR en Turtle">
+  <link rel="describedby" type="application/ld+json" href="catalog.jsonld" title="Ficha schema.org">
+  <link rel="describedby" type="text/turtle" href="catalog.ttl" title="Ficha DCAT">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@graph": [
+    {
+      "@type": ["DefinedTermSet", "Dataset"],
+      "@id": "https://w3id.org/arleko-jur",
+      "name": [
+        {"@language": "es", "@value": "AR-LEKO-JUR — Ontología de Datos Abiertos de Justicia"},
+        {"@language": "en", "@value": "AR-LEKO-JUR — Argentine Open Justice Data Ontology"},
+        {"@language": "pt", "@value": "AR-LEKO-JUR — Ontologia de Dados Abertos de Justiça"}
+      ],
+      "alternateName": "AR-LEKO-JUR",
+      "version": "1.0.1",
+      "url": "https://w3id.org/arleko-jur",
+      "identifier": [
+        "https://w3id.org/arleko-jur",
+        "https://w3id.org/arleko-jur/1.0.1"
+      ],
+      "description": [
+        {"@language": "es", "@value": "Ontología OWL 2 de ar-leko para datos abiertos de justicia. Modela instituciones, casos del ministerio público, causas judiciales y el envío de archivos, sin datos personales. Está basada en el archivo Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf."},
+        {"@language": "en", "@value": "OWL 2 ontology by ar-leko for open justice data. It models institutions, public-prosecution cases, court proceedings and file submission, without personal data. It is based on Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf."},
+        {"@language": "pt", "@value": "Ontologia OWL 2 de ar-leko para dados abertos de justiça. Modela instituições, casos do ministério público, causas judiciais e o envio de arquivos, sem dados pessoais. Baseia-se no arquivo Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf."}
+      ],
+      "inLanguage": ["es", "en", "pt"],
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {"@id": "https://github.com/ar-leko"},
+      "publisher": {"@id": "https://github.com/ar-leko"},
+      "dateCreated": "2026-12-05",
+      "dateModified": "2026-12-06",
+      "keywords": [
+        "AR-LEKO-JUR",
+        "ontología jurídica",
+        "legal ontology",
+        "ontologia jurídica",
+        "datos abiertos de justicia",
+        "open justice data",
+        "dados abertos de justiça",
+        "OWL 2",
+        "SHACL",
+        "Argentina",
+        "ministerio público",
+        "public prosecution",
+        "Código Penal",
+        "estadística judicial",
+        "judicial statistics"
+      ],
+      "isBasedOn": {
+        "@type": "CreativeWork",
+        "name": "Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf"
+      },
+      "encoding": [
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "text/turtle",
+          "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl"
+        },
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "text/html",
+          "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/"
+        }
+      ],
+      "hasPart": {"@id": "https://w3id.org/arleko-jur/shapes/1.0.1"}
+    },
+    {
+      "@type": "DigitalDocument",
+      "@id": "https://w3id.org/arleko-jur/shapes/1.0.1",
+      "name": "Perfil SHACL de AR-LEKO-JUR 1.0.1",
+      "encodingFormat": "text/turtle",
+      "creator": {"@id": "https://github.com/ar-leko"},
+      "isPartOf": {"@id": "https://w3id.org/arleko-jur"},
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://w3id.org/arleko-jur/shapes/1.0.1"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://github.com/ar-leko",
+      "name": "ar-leko",
+      "url": "https://github.com/ar-leko"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #d9d1c4;
+      --paper: #f7f3eb;
+      --band: #243044;
+      --band-ink: #f4efe6;
+      --accent: #8c3b2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    header {
+      background: var(--band);
+      color: var(--band-ink);
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    main, header, footer { max-width: 46rem; margin: 0 auto; }
+    main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    h1 { font-weight: 600; font-size: 2rem; letter-spacing: 0.01em; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
+    .kicker { margin: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; color: #d7c4a4; }
+    .lede { font-size: 1.12rem; }
+    a { color: var(--accent); }
+    header a { color: #f0d7a8; }
+    code, .iri { font-family: "IBM Plex Mono", "Source Code Pro", ui-monospace, monospace; font-size: 0.92em; }
+    table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; width: 34%; }
+    ul { padding-left: 1.2rem; }
+    .downloads a { display: inline-block; margin: 0 0.8rem 0.4rem 0; }
+    footer { color: var(--muted); padding-bottom: 2.5rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Ontología OWL 2 · versión 1.0.1</p>
+    <h1>AR-LEKO-JUR</h1>
+    <p>Ontología de Datos Abiertos de Justicia<br>Argentine Open Justice Data Ontology</p>
+  </header>
+  <main>
+    <p class="lede">AR-LEKO-JUR representa el Protocolo Técnico de Datos y de Procesos, versión III, del Convenio Interjurisdiccional de Datos Abiertos de Justicia: instituciones, datos estructurales, casos del ministerio público, causas judiciales y el envío de los archivos.</p>
+    <p>Es un modelo conceptual. Las personas físicas se registran con un código local, el género y la edad. Los datos personales quedan en la institución que los tutela.</p>
+
+    <h2>Identificadores</h2>
+    <table>
+      <tr><th>IRI de la ontología</th><td class="iri">https://w3id.org/arleko-jur</td></tr>
+      <tr><th>IRI de esta versión</th><td class="iri">https://w3id.org/arleko-jur/1.0.1</td></tr>
+      <tr><th>Términos</th><td class="iri">https://w3id.org/arleko-jur#</td></tr>
+      <tr><th>Vocabularios</th><td class="iri">https://w3id.org/arleko-jur/vocab#</td></tr>
+      <tr><th>Perfil SHACL</th><td class="iri">https://w3id.org/arleko-jur/shapes/1.0.1</td></tr>
+      <tr><th>Protocolo</th><td><a href="../Protocolo%20de%20Implementaci%C3%B3n%20del%20Convenio%20Inertjurisdiccional%20de%20Datos%20Abiertos%20de%20Justicia%20versi%C3%B3n%20III-1.pdf">Protocolo Técnico de Datos y de Procesos, versión III (agosto 2021)</a></td></tr>
+    </table>
+    <p>El identificador es el IRI estable. Con las reglas de <span class="iri">w3id/arleko-jur/.htaccess</span>, un navegador recibe esta página y un cliente que pide Turtle recibe el documento RDF. Los términos usan el fragmento <span class="iri">#</span> y los vocabularios el documento <span class="iri">/vocab</span>.</p>
+
+    <h2>Representaciones</h2>
+    <p class="downloads">
+      <a href="ontology/arlekojur.ttl" type="text/turtle">Turtle</a>
+      <a href="1.0.1/">Versión 1.0.1</a>
+      <a href="ontology/arlekojur-shapes.ttl">Perfil SHACL</a>
+    </p>
+
+    <h2>Qué modela</h2>
+    <ul>
+      <li><strong>Instituciones:</strong> jurisdicción, circunscripción y unidades del ministerio público o del poder judicial.</li>
+      <li><strong>Casos y causas:</strong> delitos, víctimas, decisiones, actos procesales, audiencias y recursos.</li>
+      <li><strong>Vínculos:</strong> un expediente puede relacionarse con otro del mismo fuero u organismo, o de otro, por número de expediente, trámite o acumulación. Puede además esperar el pronunciamiento de otro, o ser objeto de una contienda sobre quién lo tramita. Ninguna de esas relaciones traslada la tramitación.</li>
+      <li><strong>Nomencladores:</strong> los 864 delitos son la única lista penal, ordenados en rama, capítulo, tipo y subtipo, y no se repiten en un expediente. Varias imputaciones pueden formar un concurso ideal o real. Cada fuero tramita sus asuntos: el penal, esos delitos; civil, comercial, administrativo y las demás materias, solo sus objetos de litigio. Las sucesiones se codifican P11 y P12 y las tramita el fuero de familia. Las provincias llevan código AFIP e ISO 3166-2.</li>
+      <li><strong>Estructura:</strong> edificios, dotación, presupuesto, salarios y mediación.</li>
+      <li><strong>Envío:</strong> el nombre del archivo, el período y el control de calidad previo a la publicación.</li>
+    </ul>
+    <p>El protocolo llama <span class="iri">caso</span> a la investigación del ministerio público y <span class="iri">causa</span> al proceso judicial. Castellano es el idioma principal. Las clases, propiedades y conceptos tienen etiquetas en inglés y en portugués.</p>
+
+    <h2>Licencia</h2>
+    <p>Autor: <a href="https://github.com/ar-leko">ar-leko</a>. AR-LEKO-JUR 1.0.1 se publica bajo <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>.</p>
+    <p>Está basada en el archivo del protocolo enlazado arriba. Estándares de la representación: OWL 2, SHACL, SKOS, XKOS, ORG, DCAT, PROV, WGS84 Geo e ISO 3166-2:AR.</p>
+  </main>
+  <footer>
+    <p>Autor: ar-leko. No certifica cifras ni sustituye el expediente.</p>
+  </footer>
+</body>
+</html>

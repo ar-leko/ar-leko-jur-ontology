@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "AR-LEKO-JUR: Argentine Open Justice Data Ontology"
+message: "Si usás esta ontología, citála con estos datos. El autor es ar-leko."
+type: dataset
+authors:
+  - name: "ar-leko"
+version: 1.0.1
+date-released: 2026-12-06
+license: CC-BY-4.0
+url: "https://w3id.org/arleko-jur"
+identifiers:
+  - type: url
+    value: "https://w3id.org/arleko-jur/1.0.1"
+    description: "IRI de la versión 1.0.1"
+  - type: url
+    value: "https://w3id.org/arleko-jur/shapes/1.0.1"
+    description: "Perfil SHACL de la versión 1.0.1"
+keywords:
+  - "AR-LEKO-JUR"
+  - "ontología jurídica"
+  - "legal ontology"
+  - "open justice data"
+  - "OWL 2"
+  - "SHACL"
+  - "Argentina"
+  - "ministerio público"
+  - "Código Penal"
+  - "estadística judicial"
+abstract: "Ontología OWL 2 de ar-leko. Está basada en el archivo Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf. Modela instituciones, datos estructurales, casos del ministerio público y causas judiciales, sin datos personales. Reutiliza OWL 2, SHACL, SKOS, XKOS, ORG, DCAT, PROV, WGS84 Geo e ISO 3166-2:AR. La versión 1.0.1 ordena los delitos en cuatro niveles, separa la prejudicialidad y la contienda de competencia del vínculo entre expedientes, registra el concurso real o ideal y publica el perfil SHACL."

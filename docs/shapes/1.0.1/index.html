@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil SHACL de AR-LEKO-JUR 1.0.1</title>
+  <meta name="description" content="Perfil SHACL 1.0.1 de AR-LEKO-JUR, de ar-leko. Valida delitos, provincias, IRIs y las claves de cada tabla.">
+  <meta name="author" content="ar-leko">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://w3id.org/arleko-jur/shapes/1.0.1">
+  <link rel="author" href="https://github.com/ar-leko">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="cite-as" href="https://w3id.org/arleko-jur/shapes/1.0.1">
+  <link rel="alternate" type="text/turtle" href="arlekojur-shapes.ttl" title="Perfil SHACL en Turtle">
+  <link rel="describedby" type="application/ld+json" href="../../catalog.jsonld">
+  <style>
+    :root { color-scheme: light; --ink: #1c1915; --muted: #5c564c; --line: #d9d1c4; --paper: #f7f3eb; --band: #243044; --band-ink: #f4efe6; --accent: #8c3b2a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: var(--ink); background: var(--paper); line-height: 1.55; }
+    header { background: var(--band); color: var(--band-ink); padding: 2.5rem 1.25rem 2rem; }
+    main, header, footer { max-width: 46rem; margin: 0 auto; }
+    main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+    h1 { font-weight: 600; font-size: 2rem; margin: 0 0 0.35rem; }
+    .kicker { margin: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; color: #d7c4a8; }
+    a { color: var(--accent); }
+    header a { color: #f0d7a8; }
+    .iri { font-family: ui-monospace, monospace; font-size: 0.92em; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; width: 34%; }
+    .downloads a { display: inline-block; margin: 0 0.8rem 0.4rem 0; }
+    footer { color: var(--muted); padding-bottom: 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Perfil SHACL · versión 1.0.1</p>
+    <h1>AR-LEKO-JUR</h1>
+    <p>Restricciones del protocolo que OWL no expresa</p>
+  </header>
+  <main>
+    <p>Este perfil cierra la imputación de un delito, exige una de las 864 cadenas oficiales, impide repetir un delito en el mismo expediente, controla el código AFIP y el código ISO 3166-2:AR, pide un IRI en cada propiedad de objeto y exige la clave de cada tabla.</p>
+    <table>
+      <tr><th>IRI del perfil</th><td class="iri">https://w3id.org/arleko-jur/shapes/1.0.1</td></tr>
+      <tr><th>Ontología</th><td class="iri"><a href="https://w3id.org/arleko-jur">https://w3id.org/arleko-jur</a></td></tr>
+    </table>
+    <p class="downloads">
+      <a href="arlekojur-shapes.ttl" type="text/turtle">Turtle</a>
+      <a href="../../1.0.1/">Versión 1.0.1</a>
+      <a href="../../">Documentación</a>
+    </p>
+  </main>
+  <footer>
+    <p>Licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+</body>
+</html>

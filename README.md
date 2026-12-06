@@ -15,7 +15,7 @@
 **Autor:** ar-leko  
 **Licencia:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-**Basado en:** [Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf](<Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf>)
+**Basado en:** [Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III.pdf](<https://datos.jus.gob.ar/th/blog/protocolo-tecnico-de-datos-y-procesos-version-iii>)
 
 > **Estado del identificador:** `https://w3id.org/arleko-jur` es el IRI estable. La negociación de contenido está escrita en `w3id/arleko-jur/.htaccess`, lista para copiarse a `ids/arleko-jur/` del repositorio [perma-id/w3id.org](https://github.com/perma-id/w3id.org). El archivo canónico es `docs/ontology/arlekojur.ttl`.
 

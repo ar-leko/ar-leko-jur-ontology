@@ -2,26 +2,37 @@
 
 > Ontología OWL 2 de ar-leko, versión 1.0.1, para datos abiertos de justicia. Autor: ar-leko. Licencia CC BY 4.0. Está basada en el archivo Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III-1.pdf.
 
-IRI: https://w3id.org/arleko-jur
-Versión: https://w3id.org/arleko-jur/1.0.1
-Términos: https://w3id.org/arleko-jur#
-Vocabularios: https://w3id.org/arleko-jur/vocab#
-Perfil SHACL: https://w3id.org/arleko-jur/shapes/1.0.1
-Prefijos: arlekojur para los términos y ajv para los vocabularios controlados.
+AR-LEKO-JUR describe instituciones de justicia, circunscripciones y unidades, casos del ministerio público, causas judiciales penales y no penales, delitos de un nomenclador cerrado, fueros, objetos de litigio, vínculos entre expedientes y el envío de archivos. Las personas físicas son códigos locales, con género y edad, sin nombre ni documento. No es un corpus de causas. No certifica cifras ni sustituye el expediente.
 
-## Documentos
+## Identificadores
 
-- [Documentación](https://ar-leko.github.io/ar-leko-jur-ontology/): página principal en castellano, con etiquetas de la ontología también en inglés y portugués.
-- [Turtle](https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl): ontología canónica, versión 1.0.1.
-- [Perfil SHACL](https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur-shapes.ttl): validación de la lista de delitos, la pareja expediente-delito, los códigos de provincia, los IRIs y las claves de cada tabla.
-- [Ficha schema.org](https://ar-leko.github.io/ar-leko-jur-ontology/catalog.jsonld): descripción para buscadores y catálogos.
-- [Ficha DCAT](https://ar-leko.github.io/ar-leko-jur-ontology/catalog.ttl): descripción para catálogos de datos.
-- [Versión 1.0.1](https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/): copia fija de esta versión.
+- IRI de la ontología: https://w3id.org/arleko-jur
+- IRI de la versión 1.0.1: https://w3id.org/arleko-jur/1.0.1
+- Prefijo arlekojur: https://w3id.org/arleko-jur#
+- Prefijo ajv: https://w3id.org/arleko-jur/vocab#
+- Perfil SHACL: https://w3id.org/arleko-jur/shapes/1.0.1
+- Licencia: https://creativecommons.org/licenses/by/4.0/
+- Autoría: https://github.com/ar-leko
+- Repositorio: https://github.com/ar-leko/ar-leko-jur-ontology
 
-## Qué cubre
+## Cómo obtener el grafo
 
-Instituciones de justicia, circunscripciones y unidades. Casos del ministerio público y causas judiciales, penales y no penales. Delitos de un nomenclador cerrado de 864 códigos, en rama, capítulo, tipo y subtipo. Fueros y objetos de litigio. Vínculo entre expedientes, prejudicialidad, contienda de competencia y concurso ideal o real. Envío de archivos y datos estructurales. Las personas físicas son códigos locales, con género y edad, sin nombre ni documento.
+Pedir https://w3id.org/arleko-jur con uno de estos encabezados Accept. La respuesta es 303 See Other.
 
-## Qué no afirma
+- text/turtle: https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl
+- application/ld+json: https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.jsonld
+- application/rdf+xml: https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.rdf
+- application/n-triples: https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.nt
 
-No es un corpus de causas. No certifica cifras ni sustituye el expediente. El autor es ar-leko.
+Sin ese encabezado, la respuesta es la documentación HTML: https://ar-leko.github.io/ar-leko-jur-ontology/
+
+https://w3id.org/arleko-jur/vocab entrega el mismo documento. Los conceptos controlados usan el prefijo ajv.
+
+Versión publicada 1.0.1: https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/arlekojur.ttl
+
+## Documentación
+
+- [Documentación HTML](https://ar-leko.github.io/ar-leko-jur-ontology/): identificadores y descarga de las serializaciones.
+- [README](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/README.md): modelo, vocabularios y límites.
+- [Citación](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/CITATION.cff): Citation File Format 1.2.0.
+- [Formas SHACL](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/shapes/arlekojur-shapes.ttl): validación de instancias, no del archivo de la ontología.

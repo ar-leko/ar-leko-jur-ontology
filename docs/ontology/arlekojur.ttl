@@ -21,8 +21,9 @@
 # Namespace de vocabularios: https://w3id.org/arleko-jur/vocab#
 #
 # El identificador w3id.org es el IRI estable. Las reglas de negociación
-# están en w3id/arleko-jur/.htaccess: el navegador recibe el HTML y un
-# cliente RDF recibe este Turtle. El archivo canónico es este documento.
+# están en publication/w3id/ids/arleko-jur/.htaccess: el navegador recibe
+# el HTML y un cliente RDF recibe este Turtle. El archivo canónico es
+# docs/ontology/arlekojur.ttl. La copia de trabajo es ontology/arlekojur-1.0.1.ttl.
 # =====================================================================
 
 <https://w3id.org/arleko-jur> a owl:Ontology ;

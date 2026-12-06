@@ -19,8 +19,9 @@
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
   <link rel="cite-as" href="https://w3id.org/arleko-jur">
   <link rel="alternate" type="text/turtle" href="ontology/arlekojur.ttl" title="AR-LEKO-JUR en Turtle">
-  <link rel="describedby" type="application/ld+json" href="catalog.jsonld" title="Ficha schema.org">
-  <link rel="describedby" type="text/turtle" href="catalog.ttl" title="Ficha DCAT">
+  <link rel="alternate" type="application/ld+json" href="ontology/arlekojur.jsonld" title="AR-LEKO-JUR en JSON-LD">
+  <link rel="alternate" type="application/rdf+xml" href="ontology/arlekojur.rdf" title="AR-LEKO-JUR en RDF/XML">
+  <link rel="alternate" type="application/n-triples" href="ontology/arlekojur.nt" title="AR-LEKO-JUR en N-Triples">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org/",
@@ -77,6 +78,21 @@
           "@type": "MediaObject",
           "encodingFormat": "text/turtle",
           "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.ttl"
+        },
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "application/ld+json",
+          "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.jsonld"
+        },
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "application/rdf+xml",
+          "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.rdf"
+        },
+        {
+          "@type": "MediaObject",
+          "encodingFormat": "application/n-triples",
+          "contentUrl": "https://ar-leko.github.io/ar-leko-jur-ontology/ontology/arlekojur.nt"
         },
         {
           "@type": "MediaObject",
@@ -165,13 +181,16 @@
       <tr><th>Perfil SHACL</th><td class="iri">https://w3id.org/arleko-jur/shapes/1.0.1</td></tr>
       <tr><th>Protocolo</th><td><a href="../Protocolo%20de%20Implementaci%C3%B3n%20del%20Convenio%20Inertjurisdiccional%20de%20Datos%20Abiertos%20de%20Justicia%20versi%C3%B3n%20III-1.pdf">Protocolo Técnico de Datos y de Procesos, versión III (agosto 2021)</a></td></tr>
     </table>
-    <p>El identificador es el IRI estable. Con las reglas de <span class="iri">w3id/arleko-jur/.htaccess</span>, un navegador recibe esta página y un cliente que pide Turtle recibe el documento RDF. Los términos usan el fragmento <span class="iri">#</span> y los vocabularios el documento <span class="iri">/vocab</span>.</p>
+    <p>El identificador es el IRI estable. Con las reglas de <span class="iri">publication/w3id/ids/arleko-jur/.htaccess</span>, un navegador recibe esta página y un cliente RDF recibe Turtle, JSON-LD, RDF/XML o N-Triples. Los términos usan el fragmento <span class="iri">#</span> y los vocabularios el documento <span class="iri">/vocab</span>.</p>
 
     <h2>Representaciones</h2>
     <p class="downloads">
       <a href="ontology/arlekojur.ttl" type="text/turtle">Turtle</a>
+      <a href="ontology/arlekojur.jsonld" type="application/ld+json">JSON-LD</a>
+      <a href="ontology/arlekojur.rdf" type="application/rdf+xml">RDF/XML</a>
+      <a href="ontology/arlekojur.nt" type="application/n-triples">N-Triples</a>
       <a href="1.0.1/">Versión 1.0.1</a>
-      <a href="ontology/arlekojur-shapes.ttl">Perfil SHACL</a>
+      <a href="https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/shapes/arlekojur-shapes.ttl">Perfil SHACL</a>
     </p>
 
     <h2>Qué modela</h2>

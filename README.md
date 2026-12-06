@@ -17,7 +17,7 @@
 
 **Basado en:** [Protocolo de Implementación del Convenio Inertjurisdiccional de Datos Abiertos de Justicia versión III.pdf](<https://datos.jus.gob.ar/th/blog/protocolo-tecnico-de-datos-y-procesos-version-iii>)
 
-> **Estado del identificador:** `https://w3id.org/arleko-jur` es el IRI estable. La negociación de contenido está escrita en `w3id/arleko-jur/.htaccess`, lista para copiarse a `ids/arleko-jur/` del repositorio [perma-id/w3id.org](https://github.com/perma-id/w3id.org). El archivo canónico es `docs/ontology/arlekojur.ttl`.
+> **Estado del identificador:** `https://w3id.org/arleko-jur` es el IRI estable. La negociación de contenido está escrita en `publication/w3id/ids/arleko-jur/.htaccess`, lista para copiarse a `ids/arleko-jur/` del repositorio [perma-id/w3id.org](https://github.com/perma-id/w3id.org). El archivo canónico es `docs/ontology/arlekojur.ttl`.
 
 ---
 
@@ -191,7 +191,7 @@ AR-LEKO-JUR reutiliza IRIs canónicos mediante `rdfs:subClassOf` y `rdfs:subProp
 
 - **OWL 2** es el lenguaje de la ontología. [OWL 2 Overview](https://www.w3.org/TR/owl2-overview/).
 - **RDF 1.1 Turtle** es la serialización.
-- **SHACL** valida la lista cerrada, la pareja expediente-delito, los códigos de provincia, los IRIs y las claves de cada tabla. [SHACL](https://www.w3.org/TR/shacl/). El perfil es `docs/ontology/arlekojur-shapes.ttl`.
+- **SHACL** valida la lista cerrada, la pareja expediente-delito, los códigos de provincia, los IRIs y las claves de cada tabla. [SHACL](https://www.w3.org/TR/shacl/). El perfil es `shapes/arlekojur-shapes.ttl`.
 - **SKOS** para los vocabularios. [SKOS](https://www.w3.org/2004/02/skos/core).
 - **XKOS:** `EsquemaDelito` ordena rama, capítulo, tipo y subtipo con `xkos:levels`. [XKOS](http://rdf-vocabulary.ddialliance.org/xkos).
 - **ORG:** `InstitucionJusticia` y `UnidadOperativa` son `org:Organization`. [Organization Ontology](https://www.w3.org/TR/vocab-org/).
@@ -217,20 +217,20 @@ Quien necesite los axiomas de SKOS, XKOS, ORG, Geo, PROV o DCAT tiene que cargar
 - Prefijo de términos: `arlekojur`
 - Prefijo de vocabularios: `ajv`
 
-La versión publicada es la 1.0.1. El archivo canónico es `docs/ontology/arlekojur.ttl` y la copia de esta versión es `docs/1.0.1/arlekojur.ttl`. Los conceptos controlados están definidos en el mismo documento Turtle.
+La versión publicada es la 1.0.1. El archivo canónico es `docs/ontology/arlekojur.ttl`, con las mismas tripletas en JSON-LD, RDF/XML y N-Triples. La copia de esta versión es `docs/1.0.1/arlekojur.ttl`. La copia de trabajo para las pruebas es `ontology/arlekojur-1.0.1.ttl`. Los conceptos controlados están definidos en el mismo documento.
 
-La redirección sigue el mismo alojamiento que AR-LEKO. Un cliente con `Accept: text/turtle` recibe el Turtle desde jsDelivr, que lo sirve como `text/turtle`. Cualquier otro cliente, incluido un navegador, recibe el HTML de GitHub Pages.
+La redirección sigue el mismo alojamiento que AR-LEKO. Un cliente con `Accept: text/turtle`, `application/ld+json`, `application/rdf+xml` o `application/n-triples` recibe esa serialización desde jsDelivr. Cualquier otro cliente, incluido un navegador, recibe el HTML de GitHub Pages.
 
-| IRI | Turtle | HTML |
+| IRI | RDF | HTML |
 | :--- | :--- | :--- |
-| `https://w3id.org/arleko-jur` | `docs/ontology/arlekojur.ttl` en `main` | `https://ar-leko.github.io/ar-leko-jur-ontology/` |
-| `https://w3id.org/arleko-jur/vocab` | el mismo Turtle | la misma página |
-| `https://w3id.org/arleko-jur/1.0.1` | `docs/1.0.1/arlekojur.ttl` en la etiqueta `1.0.1` | `https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/` |
-| `https://w3id.org/arleko-jur/shapes/1.0.1` | `docs/shapes/1.0.1/arlekojur-shapes.ttl` en la etiqueta `1.0.1` | `https://ar-leko.github.io/ar-leko-jur-ontology/shapes/1.0.1/` |
+| `https://w3id.org/arleko-jur` | `docs/ontology/arlekojur.*` en `main` | `https://ar-leko.github.io/ar-leko-jur-ontology/` |
+| `https://w3id.org/arleko-jur/vocab` | el mismo documento | la misma página |
+| `https://w3id.org/arleko-jur/1.0.1` | `docs/1.0.1/arlekojur.*` en la etiqueta `1.0.1` | `https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/` |
+| `https://w3id.org/arleko-jur/shapes/1.0.1` | `shapes/arlekojur-shapes.ttl` en la etiqueta `1.0.1` | el archivo en GitHub |
 
-w3id.org solo redirige: el contenido tiene que estar publicado antes del pull request. El repositorio público es `https://github.com/ar-leko/ar-leko-jur-ontology`, la rama `main` publica GitHub Pages desde la carpeta `docs/`, y la etiqueta `1.0.1` fija la versión y el perfil SHACL. El directorio `w3id/arleko-jur/` se copia tal cual a `ids/arleko-jur/` de [perma-id/w3id.org](https://github.com/perma-id/w3id.org). El nombre `arleko-jur` está libre. La administración queda en la cuenta `ar-leko`, igual que `https://w3id.org/arleko`.
+w3id.org solo redirige: el contenido tiene que estar publicado antes del pull request. El repositorio público es `https://github.com/ar-leko/ar-leko-jur-ontology`, la rama `main` publica GitHub Pages desde la carpeta `docs/`, y la etiqueta `1.0.1` fija la versión y el perfil SHACL. El directorio `publication/w3id/ids/arleko-jur/` se copia tal cual a `ids/arleko-jur/` de [perma-id/w3id.org](https://github.com/perma-id/w3id.org). El nombre `arleko-jur` está libre. La administración queda en la cuenta `ar-leko`, igual que `https://w3id.org/arleko`.
 
-Para catálogos, buscadores y agentes, el autor `ar-leko` y las materias están en el Turtle (`dcterms:creator`, `dcterms:subject`, `dcat:keyword`). La ficha schema.org es `docs/catalog.jsonld` y la ficha DCAT es `docs/catalog.ttl`. `docs/sitemap.xml` y `docs/robots.txt` orientan a los buscadores. `docs/llms.txt` resume el modelo para un agente.
+Para catálogos, buscadores y agentes, el autor `ar-leko` y las materias están en el Turtle (`dcterms:creator`, `dcterms:subject`, `dcat:keyword`) y en el JSON-LD de `docs/index.html`. `docs/sitemap.xml` y `docs/robots.txt` orientan a los buscadores. `docs/llms.txt` resume el modelo para un agente.
 
 ## 10. Ejemplo de datos
 
@@ -290,7 +290,7 @@ En un conjunto de producción, los IRI de las instancias tienen que seguir una p
 
 El Turtle se parseó con RDFLib 7.6.0. El grafo contiene **18.244 tripletas, 45 clases, 96 propiedades de objeto, 75 propiedades de datos, 1 propiedad de anotación, 3 tipos de datos, 33 esquemas SKOS y 1.265 conceptos**. Cada clase, propiedad y tipo de datos tiene etiqueta en castellano, inglés y portugués. Cada esquema y cada concepto tiene `skos:prefLabel` en los tres idiomas.
 
-`docs/ontology/arlekojur-shapes.ttl` es el perfil SHACL 1.0.1. La copia de versión está en `docs/1.0.1/arlekojur-shapes.ttl` y en `docs/shapes/1.0.1/arlekojur-shapes.ttl`. La imputación queda cerrada: admite el expediente, un delito de la lista, la anotación, la tentativa y la flagrancia. `codigoDelito` no se escribe en el expediente; en el individuo `Delito` tiene que ser una de las 864 cadenas. Un expediente no repite un delito. Cada provincia lleva un código AFIP de dos dígitos y un código ISO 3166-2:AR. Toda propiedad de objeto apunta a un IRI. Las tablas 1, 1.1, 1.2, 2, 2.1, 3, 3.1, 4, 4.1, 4.2, 5, 5.1, 6, 6.1 y 6.2 exigen la clave de la fila. Fecha, conteos, género y edad siguen siendo opcionales. El perfil también rechaza un delito cometido que no fue imputado, una causa penal en un tribunal sin fuero penal y un objeto de litigio ajeno al fuero de la materia. Acepta varios delitos distintos en el mismo caso, un concurso real o ideal, una prejudicialidad entre fueros y una unidad con más de un fuero. Rechaza un concurso de una sola imputación, un concurso que mezcla expedientes, una prejudicialidad de un expediente consigo mismo y una contienda con una sola unidad.
+`shapes/arlekojur-shapes.ttl` es el perfil SHACL 1.0.1. La imputación queda cerrada: admite el expediente, un delito de la lista, la anotación, la tentativa y la flagrancia. `codigoDelito` no se escribe en el expediente; en el individuo `Delito` tiene que ser una de las 864 cadenas. Un expediente no repite un delito. Cada provincia lleva un código AFIP de dos dígitos y un código ISO 3166-2:AR. Toda propiedad de objeto apunta a un IRI. Las tablas 1, 1.1, 1.2, 2, 2.1, 3, 3.1, 4, 4.1, 4.2, 5, 5.1, 6, 6.1 y 6.2 exigen la clave de la fila. Fecha, conteos, género y edad siguen siendo opcionales. El perfil también rechaza un delito cometido que no fue imputado, una causa penal en un tribunal sin fuero penal y un objeto de litigio ajeno al fuero de la materia. Acepta varios delitos distintos en el mismo caso, un concurso real o ideal, una prejudicialidad entre fueros y una unidad con más de un fuero. Rechaza un concurso de una sola imputación, un concurso que mezcla expedientes, una prejudicialidad de un expediente consigo mismo y una contienda con una sola unidad.
 
 Para repetir el parseo:
 
@@ -320,6 +320,6 @@ python3 -m venv .venv
 
 Personal data stay out of the model. A natural person is an anonymous local code plus gender and age. The CSV sentinels `na`, `sd` and null are omitted rather than stored. Repeated district and unit keys are normalized onto the operational unit. Prosecution **cases** and judicial **proceedings** (`causa`) are disjoint branches, and every proceeding is either criminal or non-criminal.
 
-The Turtle file was parsed with RDFLib. The graph contains **18,244 triples, 45 classes, 96 object properties, 75 datatype properties, 1 annotation property, 3 datatypes, 33 SKOS schemes and 1,265 concepts**. Alignments to OWL 2, SHACL, SKOS, XKOS, ORG, WGS84 Geo, PROV, DCAT and ISO 3166-2 use canonical IRIs and do not import those ontologies. The offence scheme points to the UNODC ICCS and does not assert a concept-level match. The ontology declares `dcterms:conformsTo <https://w3id.org/arleko-jur/shapes/1.0.1>`. That SHACL profile closes an offence imputation, keeps `codigoDelito` on the catalogue individual, rejects a repeated offence in the same proceeding, checks the two-digit AFIP code and the ISO 3166-2:AR code, requires IRIs on object properties, and requires the key of each protocol table. It also rejects a litigation subject outside the court's subject-matter jurisdiction, a proceeding linked to itself, a concurrence across two proceedings, and a jurisdictional dispute with a single court. `https://w3id.org/arleko-jur` is the stable vocabulary IRI. Content negotiation is defined in `w3id/arleko-jur/.htaccess`: browsers are sent to GitHub Pages and Turtle clients to jsDelivr. The rules are copied to `ids/arleko-jur/` in perma-id/w3id.org after the repository `ar-leko/ar-leko-jur`, its Pages site, and the `1.0.1` tag are public.
+The Turtle file was parsed with RDFLib. The graph contains **18,244 triples, 45 classes, 96 object properties, 75 datatype properties, 1 annotation property, 3 datatypes, 33 SKOS schemes and 1,265 concepts**. Alignments to OWL 2, SHACL, SKOS, XKOS, ORG, WGS84 Geo, PROV, DCAT and ISO 3166-2 use canonical IRIs and do not import those ontologies. The offence scheme points to the UNODC ICCS and does not assert a concept-level match. The ontology declares `dcterms:conformsTo <https://w3id.org/arleko-jur/shapes/1.0.1>`. That SHACL profile closes an offence imputation, keeps `codigoDelito` on the catalogue individual, rejects a repeated offence in the same proceeding, checks the two-digit AFIP code and the ISO 3166-2:AR code, requires IRIs on object properties, and requires the key of each protocol table. It also rejects a litigation subject outside the court's subject-matter jurisdiction, a proceeding linked to itself, a concurrence across two proceedings, and a jurisdictional dispute with a single court. `https://w3id.org/arleko-jur` is the stable vocabulary IRI. Content negotiation is defined in `publication/w3id/ids/arleko-jur/.htaccess`: browsers are sent to GitHub Pages and RDF clients to jsDelivr. The rules are copied to `ids/arleko-jur/` in perma-id/w3id.org. The public repository is `ar-leko/ar-leko-jur-ontology`.
 
 **Outstanding work:** an OWL 2 DL consistency check; the coherence between age in years and the age band; an explicit alignment of the 2019 offence nomenclature with the UNODC ICCS; and the variables of disciplinary table B.3, which the protocol names without defining them.

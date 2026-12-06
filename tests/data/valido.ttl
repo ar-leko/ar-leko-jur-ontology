@@ -1,0 +1,16 @@
+@prefix arlekojur: <https://w3id.org/arleko-jur#> .
+@prefix ajv: <https://w3id.org/arleko-jur/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/arleko-jur-test#> .
+
+ex:unidad a arlekojur:UnidadOperativa ;
+    arlekojur:fuero ajv:Fuero-Penal .
+
+ex:caso a arlekojur:Caso ;
+    arlekojur:identificadorLocal "IPP-100" ;
+    arlekojur:tramitadoPor ex:unidad .
+
+ex:imputacion a arlekojur:ImputacionDelito ;
+    arlekojur:registradaEn ex:caso ;
+    arlekojur:delito ajv:Delito-CP.079.0.00.00.00 ;
+    arlekojur:tentativa true .

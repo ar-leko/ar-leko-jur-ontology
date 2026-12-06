@@ -69,6 +69,8 @@
     vann:preferredNamespacePrefix "arlekojur" ;
     vann:preferredNamespaceUri "https://w3id.org/arleko-jur#" ;
     rdfs:seeAlso <https://w3id.org/arleko> ;
+    rdfs:seeAlso <https://w3id.org/arleko/per> ;
+    rdfs:seeAlso <https://w3id.org/arleko-jur/alignments> ;
     rdfs:seeAlso <https://www.w3.org/2004/02/skos/core> ;
     rdfs:seeAlso <http://rdf-vocabulary.ddialliance.org/xkos> ;
     rdfs:seeAlso <http://www.w3.org/ns/org> ;
@@ -106,7 +108,12 @@
 # SHACL: https://www.w3.org/TR/shacl/
 # ISO 3166-1 alfa-3 (ARG) e ISO 3166-2:AR para la subdivisión provincial.
 # AR-LEKO (normas): https://w3id.org/arleko#
-# No se usa FOAF para personas físicas: el protocolo prohíbe datos identificatorios.
+# AR-LEKO-PER (personas): https://w3id.org/arleko/per#
+# La compatibilidad está en alignments/arlekojur-alignments.ttl.
+# Cada ley citada es una arleko:Norma. Cada persona física citada es una
+# arper:NaturalPerson y cada persona jurídica citada es una arper:LegalPerson.
+# Este archivo no importa esas ontologías ni usa FOAF: el protocolo prohíbe
+# nombre, documento y domicilio de la persona física.
 
 # =====================================================================
 # 2. CLASES
@@ -156,7 +163,8 @@ arlekojur:Prejudicialidad a owl:Class ;
     rdfs:comment "Un expediente espera el pronunciamiento de otro para dictar sentencia. Cada uno sigue en su fuero y en su unidad, y el trámite del que espera no se detiene. No cita un número para identificar el enlace, no acumula las causas y no discute qué juzgado es competente. El artículo 1775 del Código Civil y Comercial suspende el dictado de la sentencia civil definitiva hasta la conclusión del proceso penal, con las excepciones de ese artículo."@es ;
     rdfs:label "Prejudicialidad"@es ;
     rdfs:label "Preliminary question"@en ;
-    rdfs:label "Prejudicialidade"@pt .
+    rdfs:label "Prejudicialidade"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko-jur/norma/codigo-civil-comercial> .
 
 arlekojur:ContiendaCompetencia a owl:Class ;
     rdfs:comment "Dos o más unidades declinan o reclaman la tramitación de un mismo expediente. La contienda registra esa disputa y no elige la unidad que queda tramitando ni cambia el fuero del asunto."@es ;
@@ -168,7 +176,8 @@ arlekojur:Concurso a owl:Class ;
     rdfs:comment "Combinación de dos o más imputaciones del mismo expediente. El artículo 54 del Código Penal llama concurso ideal al hecho que cae bajo más de una sanción, y el artículo 55 llama concurso real a varios hechos independientes. Cada imputación sigue señalando un delito distinto de la lista."@es ;
     rdfs:label "Concurso de delitos"@es ;
     rdfs:label "Concurrence of offences"@en ;
-    rdfs:label "Concurso de delitos"@pt .
+    rdfs:label "Concurso de delitos"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko-jur/norma/codigo-penal> .
 
 arlekojur:ImputacionDelito a owl:Class ;
     rdfs:comment "Delito de la lista oficial consignado en un caso (tabla 1.1) o en una causa penal (tabla 5.1). Cada registro señala un individuo distinto: el mismo delito no se repite en el expediente. Varias personas pueden cometerlo. La anotación adicional queda en el registro."@es ;
@@ -224,33 +233,38 @@ arlekojur:VictimaRegistrada a owl:Class ;
     rdfs:comment "Víctima identificada de un caso del ministerio público. Tabla 1.2. No es un registro de identidad."@es ;
     rdfs:label "Víctima registrada"@es ;
     rdfs:label "Recorded victim"@en ;
-    rdfs:label "Vítima registrada"@pt .
+    rdfs:label "Vítima registrada"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#Person> .
 
 arlekojur:PersonaDenunciada a owl:Class ;
     rdfs:comment "Código local de una persona denunciada o imputada, distinguible dentro del caso o de la causa e insuficiente para reidentificarla. Tablas 2.1 y 6.1. Puede cometer varios delitos de la lista. En el expediente, cada delito aparece una sola vez."@es ;
     rdfs:label "Persona denunciada"@es ;
     rdfs:label "Accused person record"@en ;
-    rdfs:label "Pessoa denunciada"@pt .
+    rdfs:label "Pessoa denunciada"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#NaturalPerson> .
 
 arlekojur:Parte a owl:Class ;
     rdfs:comment "Intervención de una persona física o jurídica en una causa no penal. Tabla 3.1. El registro no se reutiliza como ficha de identidad fuera de la causa."@es ;
     rdfs:label "Parte"@es ;
     rdfs:label "Party record"@en ;
-    rdfs:label "Parte"@pt .
+    rdfs:label "Parte"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#Person> .
 
 arlekojur:PartePersonaFisica a owl:Class ;
     rdfs:subClassOf arlekojur:Parte ;
     rdfs:comment "Parte cuyo tipo informado es persona física. La edad y el género se registran aquí y no en una ficha identificatoria."@es ;
     rdfs:label "Parte persona física"@es ;
     rdfs:label "Natural-person party"@en ;
-    rdfs:label "Parte pessoa física"@pt .
+    rdfs:label "Parte pessoa física"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#NaturalPerson> .
 
 arlekojur:PartePersonaJuridica a owl:Class ;
     rdfs:subClassOf arlekojur:Parte ;
     rdfs:comment "Parte cuyo tipo informado es persona jurídica. El CUIT se admite solo en este caso, como identificador de la persona jurídica."@es ;
     rdfs:label "Parte persona jurídica"@es ;
     rdfs:label "Legal-entity party"@en ;
-    rdfs:label "Parte pessoa jurídica"@pt .
+    rdfs:label "Parte pessoa jurídica"@pt ;
+    rdfs:seeAlso <https://w3id.org/arleko/per#LegalPerson> .
 
 arlekojur:InstitucionJusticia a owl:Class ;
     rdfs:subClassOf org:Organization ;

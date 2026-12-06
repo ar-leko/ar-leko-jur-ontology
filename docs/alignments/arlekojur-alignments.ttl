@@ -1,0 +1,210 @@
+@prefix arlekojur: <https://w3id.org/arleko-jur#> .
+@prefix ajv:       <https://w3id.org/arleko-jur/vocab#> .
+@prefix arleko:    <https://w3id.org/arleko#> .
+@prefix arlekov:   <https://w3id.org/arleko/vocab#> .
+@prefix arper:     <https://w3id.org/arleko/per#> .
+@prefix person:    <https://w3id.org/arleko/per/person#> .
+@prefix fiscal:    <https://w3id.org/arleko/per/fiscal#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:   <http://purl.org/dc/terms/> .
+
+# Alineaciones de AR-LEKO-JUR 1.0.1.
+# Cargar este archivo junto con la ontología activa la compatibilidad.
+# No declara owl:imports. No copia nombre, documento ni domicilio.
+
+<https://w3id.org/arleko-jur/alignments> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/arleko-jur/alignments/1.0.1> ;
+    owl:versionInfo "1.0.1" ;
+    rdfs:label "Alineaciones de AR-LEKO-JUR 1.0.1"@es ;
+    rdfs:label "AR-LEKO-JUR 1.0.1 alignments"@en ;
+    rdfs:label "Alinhamentos de AR-LEKO-JUR 1.0.1"@pt ;
+    dcterms:title "Alineaciones de AR-LEKO-JUR con AR-LEKO y AR-LEKO-PER"@es ;
+    dcterms:description "Cada ley citada es una norma de AR-LEKO. Cada persona física citada es una persona humana de AR-LEKO-PER y cada persona jurídica citada es una persona jurídica de AR-LEKO-PER."@es ;
+    dcterms:created "2026-12-06"^^xsd:date ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:creator <https://github.com/ar-leko> ;
+    dcterms:publisher <https://github.com/ar-leko> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:requires <https://w3id.org/arleko-jur> ;
+    rdfs:seeAlso <https://w3id.org/arleko> ;
+    rdfs:seeAlso <https://w3id.org/arleko/per> ;
+    rdfs:comment "Subclases hacia AR-LEKO-PER y normas de AR-LEKO para las leyes citadas. Cargar este archivo junto con arlekojur.ttl activa esos axiomas. No importa las ontologías ajenas."@es .
+
+# --- Personas: AR-LEKO-PER -------------------------------------------------
+
+arlekojur:PersonaDenunciada rdfs:subClassOf arper:NaturalPerson .
+arlekojur:PartePersonaFisica rdfs:subClassOf arper:NaturalPerson .
+arlekojur:PartePersonaJuridica rdfs:subClassOf arper:LegalPerson .
+arlekojur:Parte rdfs:subClassOf arper:Person .
+arlekojur:VictimaRegistrada rdfs:subClassOf arper:Person .
+
+arlekojur:genero rdfs:seeAlso person:genderIdentity .
+arlekojur:cuit rdfs:seeAlso fiscal:CUIT .
+
+# --- Leyes: AR-LEKO --------------------------------------------------------
+
+arlekojur:fuenteNormativa a owl:ObjectProperty ;
+    rdfs:label "fuente normativa"@es ;
+    rdfs:label "source statute"@en ;
+    rdfs:label "fonte normativa"@pt ;
+    rdfs:range arleko:Norma ;
+    rdfs:comment "Norma de AR-LEKO citada por el término. No copia el texto de la ley."@es .
+
+<https://w3id.org/arleko-jur/norma/codigo-penal> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Codigo ;
+    arleko:titulo "Código Penal"@es .
+<https://w3id.org/arleko-jur/norma/codigo-civil-comercial> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Codigo ;
+    arleko:titulo "Código Civil y Comercial de la Nación"@es .
+<https://w3id.org/arleko-jur/norma/ley-26743> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "26743" ;
+    arleko:titulo "Ley 26.743 de identidad de género"@es .
+<https://w3id.org/arleko-jur/norma/ley-27372> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "27372" ;
+    arleko:titulo "Ley 27.372 de derechos de las víctimas"@es .
+<https://w3id.org/arleko-jur/norma/ley-22172> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "22172" ;
+    arleko:titulo "Ley 22.172 de exhortos"@es .
+<https://w3id.org/arleko-jur/norma/ley-11723> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "11723" ;
+    arleko:titulo "Ley 11.723 de propiedad intelectual"@es .
+<https://w3id.org/arleko-jur/norma/ley-12331> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "12331" ;
+    arleko:titulo "Ley 12.331 de profilaxis de las enfermedades venéreas"@es .
+<https://w3id.org/arleko-jur/norma/ley-13944> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "13944" ;
+    arleko:titulo "Ley 13.944 de incumplimiento de los deberes de asistencia familiar"@es .
+<https://w3id.org/arleko-jur/norma/ley-14346> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "14346" ;
+    arleko:titulo "Ley 14.346 de malos tratos y actos de crueldad a los animales"@es .
+<https://w3id.org/arleko-jur/norma/ley-19359> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "19359" ;
+    arleko:titulo "Ley 19.359 de régimen penal cambiario"@es .
+<https://w3id.org/arleko-jur/norma/ley-19945> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "19945" ;
+    arleko:titulo "Ley 19.945, Código Electoral Nacional"@es .
+<https://w3id.org/arleko-jur/norma/ley-20655> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "20655" ;
+    arleko:titulo "Ley 20.655 de delitos en el deporte"@es .
+<https://w3id.org/arleko-jur/norma/ley-22362> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "22362" ;
+    arleko:titulo "Ley 22.362 de marcas y designaciones"@es .
+<https://w3id.org/arleko-jur/norma/ley-22415> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "22415" ;
+    arleko:titulo "Ley 22.415 de delitos aduaneros"@es .
+<https://w3id.org/arleko-jur/norma/ley-22421> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "22421" ;
+    arleko:titulo "Ley 22.421 de conservación de la fauna"@es .
+<https://w3id.org/arleko-jur/norma/ley-22990> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "22990" ;
+    arleko:titulo "Ley 22.990 de sangre"@es .
+<https://w3id.org/arleko-jur/norma/ley-23184> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "23184" ;
+    arleko:titulo "Ley 23.184 de violencia en espectáculos deportivos"@es .
+<https://w3id.org/arleko-jur/norma/ley-23592> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "23592" ;
+    arleko:titulo "Ley 23.592 de actos discriminatorios"@es .
+<https://w3id.org/arleko-jur/norma/ley-23737> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "23737" ;
+    arleko:titulo "Ley 23.737 de estupefacientes"@es .
+<https://w3id.org/arleko-jur/norma/ley-24051> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24051" ;
+    arleko:titulo "Ley 24.051 de residuos peligrosos"@es .
+<https://w3id.org/arleko-jur/norma/ley-24193> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24193" ;
+    arleko:titulo "Ley 24.193 de trasplante de órganos y materiales anatómicos"@es .
+<https://w3id.org/arleko-jur/norma/ley-24270> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24270" ;
+    arleko:titulo "Ley 24.270 de impedimento de contacto de los hijos con sus padres"@es .
+<https://w3id.org/arleko-jur/norma/ley-24452> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24452" ;
+    arleko:titulo "Ley 24.452 de cheques"@es .
+<https://w3id.org/arleko-jur/norma/ley-24769> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24769" ;
+    arleko:titulo "Ley 24.769 de régimen penal tributario"@es .
+<https://w3id.org/arleko-jur/norma/ley-24788> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "24788" ;
+    arleko:titulo "Ley 24.788 de lucha contra el alcoholismo"@es .
+<https://w3id.org/arleko-jur/norma/ley-25761> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "25761" ;
+    arleko:titulo "Ley 25.761 de desarmado de autopartes"@es .
+<https://w3id.org/arleko-jur/norma/ley-25891> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "25891" ;
+    arleko:titulo "Ley 25.891 de servicios de comunicaciones móviles"@es .
+<https://w3id.org/arleko-jur/norma/ley-26364> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "26364" ;
+    arleko:titulo "Ley 26.364 de prevención y sanción de la trata de personas"@es .
+<https://w3id.org/arleko-jur/norma/ley-26991> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "26991" ;
+    arleko:titulo "Ley 26.991 de relaciones de producción y consumo"@es .
+<https://w3id.org/arleko-jur/norma/ley-27330> a arleko:Norma ;
+    arleko:tipoNorma arlekov:TipoNorma-Ley ;
+    arleko:numeroNorma "27330" ;
+    arleko:titulo "Ley 27.330 de carrera de perros"@es .
+
+ajv:EsquemaDelito arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-penal> .
+arlekojur:Concurso arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-penal> .
+ajv:EsquemaTipoConcurso arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-penal> .
+ajv:EsquemaGenero arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-26743> .
+ajv:Victima-PF arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-27372> .
+ajv:Victima-PF rdfs:seeAlso arper:NaturalPerson .
+ajv:Victima-PJ arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-civil-comercial> .
+ajv:Victima-PJ rdfs:seeAlso arper:LegalPerson .
+arlekojur:Prejudicialidad arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-civil-comercial> .
+ajv:Objeto-P11 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-civil-comercial> .
+ajv:Objeto-P12 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/codigo-civil-comercial> .
+ajv:Objeto-P17 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-22172> .
+ajv:Rama-Ley11723 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-11723> .
+ajv:Rama-Ley12331 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-12331> .
+ajv:Rama-Ley13944 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-13944> .
+ajv:Rama-Ley14346 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-14346> .
+ajv:Rama-Ley19359 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-19359> .
+ajv:Rama-Ley19945 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-19945> .
+ajv:Rama-Ley20655 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-20655> .
+ajv:Rama-Ley22362 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-22362> .
+ajv:Rama-Ley22415 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-22415> .
+ajv:Rama-Ley22421 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-22421> .
+ajv:Rama-Ley22990 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-22990> .
+ajv:Rama-Ley23184 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-23184> .
+ajv:Rama-Ley23592 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-23592> .
+ajv:Rama-Ley23737 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-23737> .
+ajv:Rama-Ley24051 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24051> .
+ajv:Rama-Ley24193 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24193> .
+ajv:Rama-Ley24270 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24270> .
+ajv:Rama-Ley24452 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24452> .
+ajv:Rama-Ley24769 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24769> .
+ajv:Rama-Ley24788 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-24788> .
+ajv:Rama-Ley25761 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-25761> .
+ajv:Rama-Ley25891 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-25891> .
+ajv:Rama-Ley26364 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-26364> .
+ajv:Rama-Ley26991 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-26991> .
+ajv:Rama-Ley27330 arlekojur:fuenteNormativa <https://w3id.org/arleko-jur/norma/ley-27330> .

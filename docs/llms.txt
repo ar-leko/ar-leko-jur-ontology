@@ -36,3 +36,4 @@ Versión publicada 1.0.1: https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/a
 - [README](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/README.md): modelo, vocabularios y límites.
 - [Citación](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/CITATION.cff): Citation File Format 1.2.0.
 - [Formas SHACL](https://github.com/ar-leko/ar-leko-jur-ontology/blob/main/shapes/arlekojur-shapes.ttl): validación de instancias, no del archivo de la ontología.
+- [Alineaciones](https://ar-leko.github.io/ar-leko-jur-ontology/alignments/arlekojur-alignments.ttl): cada ley citada es una norma de AR-LEKO; cada persona citada es una persona de AR-LEKO-PER.

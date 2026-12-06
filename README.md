@@ -1,4 +1,4 @@
-# AR-LEKO-JUR — Ontología de Datos Abiertos de Justicia
+# AR-LEKO-JUR — Ontología de Datos Abiertos
 
 **Nombre en inglés:** Argentine Open Justice Data Ontology  
 **Versión:** 1.0.1  

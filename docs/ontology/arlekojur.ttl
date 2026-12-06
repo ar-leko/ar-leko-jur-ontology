@@ -2261,7 +2261,7 @@ arlekojur:formatoPublicacion a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tramoEdad a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:VictimaRegistrada arlekojur:PersonaDenunciada arlekojur:PartePersonaFisica ) ] ;
     rdfs:range skos:Concept ;
-    rdfs:comment "Se la edad informada es 65+, se usa el tramo y no edadAnios."@es ;
+    rdfs:comment "Si la edad informada es 65+, se usa el tramo y no edadAnios."@es ;
     rdfs:label "tramo de edad"@es ;
     rdfs:label "age band"@en ;
     rdfs:label "faixa de idade"@pt .

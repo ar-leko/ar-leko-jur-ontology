@@ -2793,3 +2793,33 @@ arlekojur:FormaObjetoIRI a sh:NodeShape ;
     sh:targetObjectsOf <https://w3id.org/arleko-jur#victimaDe> ;
     sh:targetObjectsOf <https://w3id.org/arleko-jur#vinculadaA> ;
     sh:message "El objeto de la propiedad es un IRI."@es .
+
+# El CSV 65+ no es un entero: se anota el tramo y no edadAnios.
+# Una edad en años menor de 65 no puede llevar ese tramo.
+
+arlekojur:FormaEdadYTramo a sh:NodeShape ;
+    rdfs:label "edad en años y tramo 65+"@es ;
+    sh:targetSubjectsOf arlekojur:edadAnios ;
+    sh:targetSubjectsOf arlekojur:tramoEdad ;
+    sh:sparql [
+        sh:message "Si se usa el tramo de 65 años o más, no se informa la edad en años."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+            SELECT $this WHERE {
+                $this arlekojur:tramoEdad ajv:TramoEdad-65oMas ;
+                      arlekojur:edadAnios ?edad .
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        sh:message "El tramo de edad es el de 65 años o más."@es ;
+        sh:select """
+            PREFIX arlekojur: <https://w3id.org/arleko-jur#>
+            PREFIX ajv: <https://w3id.org/arleko-jur/vocab#>
+            SELECT $this WHERE {
+                $this arlekojur:tramoEdad ?tramo .
+                FILTER (?tramo != ajv:TramoEdad-65oMas)
+            }
+        """ ;
+    ] .

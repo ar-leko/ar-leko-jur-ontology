@@ -112,6 +112,42 @@ class ShapesTests(unittest.TestCase):
             "Ese delito ya está imputado en el mismo expediente.",
         )
 
+    def test_edad_con_tramo_65(self):
+        self.assertViolation(
+            """
+            @prefix arlekojur: <https://w3id.org/arleko-jur#> .
+            @prefix ajv: <https://w3id.org/arleko-jur/vocab#> .
+            @prefix ex: <https://example.org/arleko-jur-test#> .
+            ex:persona a arlekojur:PersonaDenunciada ;
+                arlekojur:vinculadaA ex:caso ;
+                arlekojur:edadAnios 70 ;
+                arlekojur:tramoEdad ajv:TramoEdad-65oMas .
+            ex:caso a arlekojur:Caso ;
+                arlekojur:identificadorLocal "IPP-100" ;
+                arlekojur:tramitadoPor ex:unidad .
+            ex:unidad a arlekojur:UnidadOperativa ;
+                arlekojur:fuero ajv:Fuero-Penal .
+            """,
+            "Si se usa el tramo de 65 años o más, no se informa la edad en años.",
+        )
+
+    def test_tramo_solo_es_valido(self):
+        self.assertConforms(
+            """
+            @prefix arlekojur: <https://w3id.org/arleko-jur#> .
+            @prefix ajv: <https://w3id.org/arleko-jur/vocab#> .
+            @prefix ex: <https://example.org/arleko-jur-test#> .
+            ex:persona a arlekojur:PersonaDenunciada ;
+                arlekojur:vinculadaA ex:caso ;
+                arlekojur:tramoEdad ajv:TramoEdad-65oMas .
+            ex:caso a arlekojur:Caso ;
+                arlekojur:identificadorLocal "IPP-100" ;
+                arlekojur:tramitadoPor ex:unidad .
+            ex:unidad a arlekojur:UnidadOperativa ;
+                arlekojur:fuero ajv:Fuero-Penal .
+            """
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

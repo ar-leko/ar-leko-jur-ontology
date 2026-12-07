@@ -101,11 +101,56 @@
 # SKOS:  https://www.w3.org/2004/02/skos/core#
 # ORG:   http://www.w3.org/ns/org#
 # Geo:   http://www.w3.org/2003/01/geo/wgs84_pos#
+
+geo:lat a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "latitude"@en ;
+    rdfs:comment "Propiedad de WGS84 Geo. AR-LEKO-JUR la tipa aquí porque no importa esa ontología."@es ;
+    rdfs:comment "WGS84 Geo property. AR-LEKO-JUR types it here because it does not import that ontology."@en ;
+    rdfs:comment "Propriedade de WGS84 Geo. AR-LEKO-JUR tipifica-a aqui porque não importa essa ontologia."@pt .
+
+geo:long a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "longitude"@en ;
+    rdfs:comment "Propiedad de WGS84 Geo. AR-LEKO-JUR la tipa aquí porque no importa esa ontología."@es ;
+    rdfs:comment "WGS84 Geo property. AR-LEKO-JUR types it here because it does not import that ontology."@en ;
+    rdfs:comment "Propriedade de WGS84 Geo. AR-LEKO-JUR tipifica-a aqui porque não importa essa ontologia."@pt .
+
+
 # PROV:  http://www.w3.org/ns/prov#
 # DCAT:  http://www.w3.org/ns/dcat#
 # XKOS:  http://rdf-vocabulary.ddialliance.org/xkos#
 # OWL 2: https://www.w3.org/TR/owl2-overview/
 # SHACL: https://www.w3.org/TR/shacl/
+
+# Tipado local de IRIs externos reutilizados. No importa sus axiomas.
+skos:Concept a owl:Class ;
+    rdfs:label "concepto SKOS"@es ;
+    rdfs:comment "Clase SKOS reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+skos:ConceptScheme a owl:Class ;
+    rdfs:label "esquema de conceptos SKOS"@es ;
+    rdfs:comment "Esquema SKOS reutilizado. AR-LEKO-JUR lo tipa porque no importa esa ontología."@es .
+xkos:ClassificationLevel a owl:Class ;
+    rdfs:label "nivel de clasificación XKOS"@es ;
+    rdfs:comment "Nivel XKOS reutilizado. AR-LEKO-JUR lo tipa porque no importa esa ontología."@es .
+org:Organization a owl:Class ;
+    rdfs:label "organización"@es ;
+    rdfs:comment "Clase ORG reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+dcat:Dataset a owl:Class ;
+    rdfs:label "conjunto de datos"@es ;
+    rdfs:comment "Clase DCAT reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+dcat:Distribution a owl:Class ;
+    rdfs:label "distribución"@es ;
+    rdfs:comment "Clase DCAT reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+prov:Activity a owl:Class ;
+    rdfs:label "actividad"@es ;
+    rdfs:comment "Clase PROV reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+prov:Entity a owl:Class ;
+    rdfs:label "entidad"@es ;
+    rdfs:comment "Clase PROV reutilizada. AR-LEKO-JUR la tipa porque no importa esa ontología."@es .
+
 # ISO 3166-1 alfa-3 (ARG) e ISO 3166-2:AR para la subdivisión provincial.
 # AR-LEKO (normas): https://w3id.org/arleko#
 # AR-LEKO-PER (personas): https://w3id.org/arleko/per#
@@ -1500,6 +1545,9 @@ arlekojur:PartePersonaFisica owl:disjointWith arlekojur:PartePersonaJuridica .
 arlekojur:tieneUnidad a owl:ObjectProperty ;
     rdfs:domain arlekojur:InstitucionJusticia ;
     rdfs:range arlekojur:UnidadOperativa ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene unidad"@es ;
     rdfs:label "has unit"@en ;
     rdfs:label "tem unidade"@pt .
@@ -1507,6 +1555,9 @@ arlekojur:tieneUnidad a owl:ObjectProperty ;
 arlekojur:comprendeUnidad a owl:ObjectProperty ;
     rdfs:domain arlekojur:Circunscripcion ;
     rdfs:range arlekojur:UnidadOperativa ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "comprende unidad"@es ;
     rdfs:label "includes unit"@en ;
     rdfs:label "compreende unidade"@pt .
@@ -1514,6 +1565,9 @@ arlekojur:comprendeUnidad a owl:ObjectProperty ;
 arlekojur:tieneInstitucion a owl:ObjectProperty ;
     rdfs:domain arlekojur:Jurisdiccion ;
     rdfs:range arlekojur:InstitucionJusticia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene institución"@es ;
     rdfs:label "has institution"@en ;
     rdfs:label "tem instituição"@pt .
@@ -1521,6 +1575,9 @@ arlekojur:tieneInstitucion a owl:ObjectProperty ;
 arlekojur:tieneCircunscripcion a owl:ObjectProperty ;
     rdfs:domain arlekojur:InstitucionJusticia ;
     rdfs:range arlekojur:Circunscripcion ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene circunscripción"@es ;
     rdfs:label "has district"@en ;
     rdfs:label "tem circunscrição"@pt .
@@ -1528,6 +1585,9 @@ arlekojur:tieneCircunscripcion a owl:ObjectProperty ;
 arlekojur:tramitaCaso a owl:ObjectProperty ;
     rdfs:domain arlekojur:UnidadMinisterioPublico ;
     rdfs:range arlekojur:Caso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tramita caso"@es ;
     rdfs:label "handles case"@en ;
     rdfs:label "tramita caso"@pt .
@@ -1535,6 +1595,9 @@ arlekojur:tramitaCaso a owl:ObjectProperty ;
 arlekojur:tramitaCausa a owl:ObjectProperty ;
     rdfs:domain arlekojur:UnidadOperativaJusticia ;
     rdfs:range arlekojur:Causa ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tramita causa"@es ;
     rdfs:label "handles court case"@en ;
     rdfs:label "tramita causa"@pt .
@@ -1542,6 +1605,9 @@ arlekojur:tramitaCausa a owl:ObjectProperty ;
 arlekojur:tieneCausaJudicial a owl:ObjectProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range arlekojur:CausaPenal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene causa judicial"@es ;
     rdfs:label "has court case"@en ;
     rdfs:label "tem causa judicial"@pt .
@@ -1557,6 +1623,9 @@ arlekojur:tieneImputacion a owl:ObjectProperty ;
 arlekojur:tieneDecision a owl:ObjectProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range arlekojur:DecisionCaso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene decisión"@es ;
     rdfs:label "has decision"@en ;
     rdfs:label "tem decisão"@pt .
@@ -1564,6 +1633,9 @@ arlekojur:tieneDecision a owl:ObjectProperty ;
 arlekojur:afectadaPorDecision a owl:ObjectProperty ;
     rdfs:domain arlekojur:PersonaDenunciada ;
     rdfs:range arlekojur:DecisionCaso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "afectada por decisión"@es ;
     rdfs:label "affected by decision"@en ;
     rdfs:label "afetada por decisão"@pt .
@@ -1571,6 +1643,9 @@ arlekojur:afectadaPorDecision a owl:ObjectProperty ;
 arlekojur:tieneActoProcesal a owl:ObjectProperty ;
     rdfs:domain arlekojur:CausaPenal ;
     rdfs:range arlekojur:ActoProcesalPenal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene acto procesal"@es ;
     rdfs:label "has procedural act"@en ;
     rdfs:label "tem ato processual"@pt .
@@ -1578,6 +1653,9 @@ arlekojur:tieneActoProcesal a owl:ObjectProperty ;
 arlekojur:tieneMovimiento a owl:ObjectProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range arlekojur:MovimientoProcesal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene movimiento"@es ;
     rdfs:label "has procedural event"@en ;
     rdfs:label "tem movimento"@pt .
@@ -1585,6 +1663,9 @@ arlekojur:tieneMovimiento a owl:ObjectProperty ;
 arlekojur:movimientoDeAcumulacion a owl:ObjectProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range arlekojur:MovimientoProcesal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "movimiento de acumulación"@es ;
     rdfs:label "joinder event"@en ;
     rdfs:label "movimento de acumulação"@pt .
@@ -1592,6 +1673,9 @@ arlekojur:movimientoDeAcumulacion a owl:ObjectProperty ;
 arlekojur:tieneAudiencia a owl:ObjectProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range arlekojur:Audiencia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene audiencia"@es ;
     rdfs:label "has hearing"@en ;
     rdfs:label "tem audiência"@pt .
@@ -1599,6 +1683,9 @@ arlekojur:tieneAudiencia a owl:ObjectProperty ;
 arlekojur:tieneVictima a owl:ObjectProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range arlekojur:VictimaRegistrada ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene víctima"@es ;
     rdfs:label "has victim"@en ;
     rdfs:label "tem vítima"@pt .
@@ -1606,6 +1693,9 @@ arlekojur:tieneVictima a owl:ObjectProperty ;
 arlekojur:tienePersonaDenunciada a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:Caso arlekojur:CausaPenal ) ] ;
     rdfs:range arlekojur:PersonaDenunciada ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene persona denunciada"@es ;
     rdfs:label "has accused-person record"@en ;
     rdfs:label "tem pessoa denunciada"@pt .
@@ -1613,6 +1703,9 @@ arlekojur:tienePersonaDenunciada a owl:ObjectProperty ;
 arlekojur:tieneParte a owl:ObjectProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range arlekojur:Parte ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene parte"@es ;
     rdfs:label "has party"@en ;
     rdfs:label "tem parte"@pt .
@@ -1620,6 +1713,9 @@ arlekojur:tieneParte a owl:ObjectProperty ;
 arlekojur:recibeRecurso a owl:ObjectProperty ;
     rdfs:domain arlekojur:UnidadOperativaJusticia ;
     rdfs:range arlekojur:Recurso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "recibe recurso"@es ;
     rdfs:label "receives appeal"@en ;
     rdfs:label "recebe recurso"@pt .
@@ -1627,6 +1723,9 @@ arlekojur:recibeRecurso a owl:ObjectProperty ;
 arlekojur:remiteRecurso a owl:ObjectProperty ;
     rdfs:domain arlekojur:UnidadOperativaJusticia ;
     rdfs:range arlekojur:Recurso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "remite recurso"@es ;
     rdfs:label "refers appeal"@en ;
     rdfs:label "remite recurso"@pt .
@@ -1634,6 +1733,9 @@ arlekojur:remiteRecurso a owl:ObjectProperty ;
 arlekojur:tieneInforme a owl:ObjectProperty ;
     rdfs:domain arlekojur:InstitucionJusticia ;
     rdfs:range arlekojur:InformeEstructural ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene informe"@es ;
     rdfs:label "has report"@en ;
     rdfs:label "tem relatório"@pt .
@@ -1641,6 +1743,9 @@ arlekojur:tieneInforme a owl:ObjectProperty ;
 arlekojur:tieneInformeUnidad a owl:ObjectProperty ;
     rdfs:domain arlekojur:UnidadOperativa ;
     rdfs:range arlekojur:InformeEstructural ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene informe de unidad"@es ;
     rdfs:label "has unit report"@en ;
     rdfs:label "tem relatório da unidade"@pt .
@@ -1648,6 +1753,9 @@ arlekojur:tieneInformeUnidad a owl:ObjectProperty ;
 arlekojur:archivoEnEnvio a owl:ObjectProperty ;
     rdfs:domain arlekojur:ArchivoDatos ;
     rdfs:range arlekojur:EnvioDatos ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "archivo en envío"@es ;
     rdfs:label "file in submission"@en ;
     rdfs:label "arquivo no envio"@pt .
@@ -1655,6 +1763,9 @@ arlekojur:archivoEnEnvio a owl:ObjectProperty ;
 arlekojur:tieneControl a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:EnvioDatos arlekojur:ArchivoDatos ) ] ;
     rdfs:range arlekojur:ControlCalidad ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene control"@es ;
     rdfs:label "has quality control"@en ;
     rdfs:label "tem controle"@pt .
@@ -1662,6 +1773,9 @@ arlekojur:tieneControl a owl:ObjectProperty ;
 arlekojur:tienePublicacion a owl:ObjectProperty ;
     rdfs:domain arlekojur:EnvioDatos ;
     rdfs:range arlekojur:Publicacion ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene publicación"@es ;
     rdfs:label "has publication"@en ;
     rdfs:label "tem publicação"@pt .
@@ -1669,6 +1783,9 @@ arlekojur:tienePublicacion a owl:ObjectProperty ;
 arlekojur:tipificadoPor a owl:ObjectProperty ;
     rdfs:domain arlekojur:Delito ;
     rdfs:range [ a owl:Class ; owl:unionOf ( arlekojur:ImputacionDelito arlekojur:DecisionCaso arlekojur:ActoProcesalPenal arlekojur:RecursoPenal ) ] ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipificado por"@es ;
     rdfs:label "typed by"@en ;
     rdfs:label "tipificado por"@pt .
@@ -1704,6 +1821,9 @@ arlekojur:institucionEnJurisdiccion a owl:ObjectProperty, owl:FunctionalProperty
     owl:inverseOf arlekojur:tieneInstitucion ;
     rdfs:domain arlekojur:InstitucionJusticia ;
     rdfs:range arlekojur:Jurisdiccion ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "institución en jurisdicción"@es ;
     rdfs:label "institution in jurisdiction"@en ;
     rdfs:label "instituição na jurisdição"@pt .
@@ -1712,6 +1832,9 @@ arlekojur:circunscripcionDeInstitucion a owl:ObjectProperty, owl:FunctionalPrope
     owl:inverseOf arlekojur:tieneCircunscripcion ;
     rdfs:domain arlekojur:Circunscripcion ;
     rdfs:range arlekojur:InstitucionJusticia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "circunscripción de institución"@es ;
     rdfs:label "district of institution"@en ;
     rdfs:label "circunscrição da instituição"@pt .
@@ -1721,6 +1844,9 @@ arlekojur:tramitadoPor a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range arlekojur:UnidadMinisterioPublico ;
     arlekojur:campoProtocolo "id_unidad_mp" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tramitado por"@es ;
     rdfs:label "handled by"@en ;
     rdfs:label "tramitado por"@pt .
@@ -1730,6 +1856,9 @@ arlekojur:tramitadaPor a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Causa ;
     rdfs:range arlekojur:UnidadOperativaJusticia ;
     arlekojur:campoProtocolo "id_uosj" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tramitada por"@es ;
     rdfs:label "heard by"@en ;
     rdfs:label "tramitada por"@pt .
@@ -1747,6 +1876,9 @@ arlekojur:casoOrigen a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tieneVinculo a owl:ObjectProperty ;
     rdfs:domain arlekojur:Expediente ;
     rdfs:range arlekojur:VinculoExpediente ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene vínculo"@es ;
     rdfs:label "has link"@en ;
     rdfs:label "tem vínculo"@pt .
@@ -1779,6 +1911,9 @@ arlekojur:tipoVinculo a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tienePrejudicialidad a owl:ObjectProperty ;
     rdfs:domain arlekojur:Expediente ;
     rdfs:range arlekojur:Prejudicialidad ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene prejudicialidad"@es ;
     rdfs:label "has preliminary question"@en ;
     rdfs:label "tem prejudicialidade"@pt .
@@ -1803,6 +1938,9 @@ arlekojur:expedientePrejudicial a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tieneContienda a owl:ObjectProperty ;
     rdfs:domain arlekojur:Expediente ;
     rdfs:range arlekojur:ContiendaCompetencia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene contienda"@es ;
     rdfs:label "has jurisdictional dispute"@en ;
     rdfs:label "tem conflito de competência"@pt .
@@ -1827,6 +1965,9 @@ arlekojur:unidadEnContienda a owl:ObjectProperty ;
 arlekojur:tieneConcurso a owl:ObjectProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:Caso arlekojur:CausaPenal ) ] ;
     rdfs:range arlekojur:Concurso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tiene concurso"@es ;
     rdfs:label "has concurrence"@en ;
     rdfs:label "tem concurso"@pt .
@@ -1841,12 +1982,25 @@ arlekojur:concursoEn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "concurso em"@pt .
 
 arlekojur:agrupaImputacion a owl:ObjectProperty ;
+    owl:inverseOf arlekojur:imputacionEnConcurso ;
     rdfs:domain arlekojur:Concurso ;
     rdfs:range arlekojur:ImputacionDelito ;
     rdfs:comment "Imputación que integra el concurso. Hacen falta al menos dos, de delitos distintos, en el mismo expediente."@es ;
     rdfs:label "agrupa imputación"@es ;
     rdfs:label "groups imputation"@en ;
     rdfs:label "agrupa imputação"@pt .
+
+arlekojur:imputacionEnConcurso a owl:ObjectProperty ;
+    owl:inverseOf arlekojur:agrupaImputacion ;
+    rdfs:domain arlekojur:ImputacionDelito ;
+    rdfs:range arlekojur:Concurso ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "imputación en concurso"@es ;
+    rdfs:label "imputation in concurrence"@en ;
+    rdfs:label "imputação em concurso"@pt .
+
 
 arlekojur:tipoConcurso a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Concurso ;
@@ -1871,6 +2025,9 @@ arlekojur:decisionEnCaso a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:DecisionCaso ;
     rdfs:range arlekojur:Caso ;
     arlekojur:campoProtocolo "id_caso" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "decisión en caso"@es ;
     rdfs:label "decision in case"@en ;
     rdfs:label "decisão no caso"@pt .
@@ -1890,23 +2047,44 @@ arlekojur:actoEnCausa a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:ActoProcesalPenal ;
     rdfs:range arlekojur:CausaPenal ;
     arlekojur:campoProtocolo "id_causa" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "acto en causa"@es ;
     rdfs:label "act in court case"@en ;
     rdfs:label "ato na causa"@pt .
 
 arlekojur:afectaImputado a owl:ObjectProperty, owl:FunctionalProperty ;
+    owl:inverseOf arlekojur:afectadoPorActo ;
     rdfs:domain arlekojur:ActoProcesalPenal ;
     rdfs:range arlekojur:PersonaDenunciada ;
     arlekojur:campoProtocolo "item_causa" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "afecta a imputado"@es ;
     rdfs:label "concerns accused person"@en ;
     rdfs:label "afeta imputado"@pt .
+
+arlekojur:afectadoPorActo a owl:ObjectProperty ;
+    owl:inverseOf arlekojur:afectaImputado ;
+    rdfs:domain arlekojur:PersonaDenunciada ;
+    rdfs:range arlekojur:ActoProcesalPenal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "afectado por acto"@es ;
+    rdfs:label "concerned by act"@en ;
+    rdfs:label "afetado por ato"@pt .
 
 arlekojur:movimientoEn a owl:ObjectProperty, owl:FunctionalProperty ;
     owl:inverseOf arlekojur:tieneMovimiento ;
     rdfs:domain arlekojur:MovimientoProcesal ;
     rdfs:range arlekojur:CausaNoPenal ;
     arlekojur:campoProtocolo "id_causa" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "movimiento en"@es ;
     rdfs:label "event in"@en ;
     rdfs:label "movimento em"@pt .
@@ -1926,6 +2104,9 @@ arlekojur:audienciaEn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Audiencia ;
     rdfs:range arlekojur:CausaNoPenal ;
     arlekojur:campoProtocolo "id_causa" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "audiencia en"@es ;
     rdfs:label "hearing in"@en ;
     rdfs:label "audiência em"@pt .
@@ -1935,6 +2116,9 @@ arlekojur:victimaDe a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:VictimaRegistrada ;
     rdfs:range arlekojur:Caso ;
     arlekojur:campoProtocolo "id_caso" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "víctima de"@es ;
     rdfs:label "victim of"@en ;
     rdfs:label "vítima de"@pt .
@@ -1944,6 +2128,9 @@ arlekojur:parteEn a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Parte ;
     rdfs:range arlekojur:CausaNoPenal ;
     arlekojur:campoProtocolo "id_causa" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "parte en"@es ;
     rdfs:label "party in"@en ;
     rdfs:label "parte em"@pt .
@@ -1953,6 +2140,9 @@ arlekojur:tribunalAlzada a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Recurso ;
     rdfs:range arlekojur:UnidadOperativaJusticia ;
     arlekojur:campoProtocolo "uosj_alzada" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tribunal de alzada"@es ;
     rdfs:label "appellate court"@en ;
     rdfs:label "tribunal de alçada"@pt .
@@ -1962,6 +2152,9 @@ arlekojur:tribunalOrigen a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Recurso ;
     rdfs:range arlekojur:UnidadOperativaJusticia ;
     arlekojur:campoProtocolo "uosj_origen" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tribunal de origen"@es ;
     rdfs:label "court of origin"@en ;
     rdfs:label "tribunal de origem"@pt .
@@ -1970,6 +2163,9 @@ arlekojur:deInstitucion a owl:ObjectProperty, owl:FunctionalProperty ;
     owl:inverseOf arlekojur:tieneInforme ;
     rdfs:domain arlekojur:InformeEstructural ;
     rdfs:range arlekojur:InstitucionJusticia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "de institución"@es ;
     rdfs:label "of institution"@en ;
     rdfs:label "da instituição"@pt .
@@ -1987,6 +2183,9 @@ arlekojur:contieneArchivo a owl:ObjectProperty ;
     owl:inverseOf arlekojur:archivoEnEnvio ;
     rdfs:domain arlekojur:EnvioDatos ;
     rdfs:range arlekojur:ArchivoDatos ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "contiene archivo"@es ;
     rdfs:label "contains file"@en ;
     rdfs:label "contém arquivo"@pt .
@@ -1995,6 +2194,9 @@ arlekojur:publicaDatosDe a owl:ObjectProperty, owl:FunctionalProperty ;
     owl:inverseOf arlekojur:tienePublicacion ;
     rdfs:domain arlekojur:Publicacion ;
     rdfs:range arlekojur:EnvioDatos ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "publica datos de"@es ;
     rdfs:label "publishes data from"@en ;
     rdfs:label "publica dados de"@pt .
@@ -2034,11 +2236,26 @@ arlekojur:correspondeAMateria a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:label "corresponde à matéria"@pt .
 
 arlekojur:indicadorDe a owl:ObjectProperty, owl:FunctionalProperty ;
+    owl:inverseOf arlekojur:tieneIndicador ;
     rdfs:domain arlekojur:Indicador ;
     rdfs:range arlekojur:Publicacion ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "indicador de"@es ;
     rdfs:label "indicator of"@en ;
     rdfs:label "indicador de"@pt .
+
+arlekojur:tieneIndicador a owl:ObjectProperty ;
+    owl:inverseOf arlekojur:indicadorDe ;
+    rdfs:domain arlekojur:Publicacion ;
+    rdfs:range arlekojur:Indicador ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "tiene indicador"@es ;
+    rdfs:label "has indicator"@en ;
+    rdfs:label "tem indicador"@pt .
 
 arlekojur:vinculadaA a owl:ObjectProperty, owl:FunctionalProperty ;
     owl:inverseOf arlekojur:tienePersonaDenunciada ;
@@ -2053,6 +2270,9 @@ arlekojur:controlSobre a owl:ObjectProperty, owl:FunctionalProperty ;
     owl:inverseOf arlekojur:tieneControl ;
     rdfs:domain arlekojur:ControlCalidad ;
     rdfs:range [ a owl:Class ; owl:unionOf ( arlekojur:EnvioDatos arlekojur:ArchivoDatos ) ] ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "control sobre"@es ;
     rdfs:label "check of"@en ;
     rdfs:label "controle sobre"@pt .
@@ -2064,6 +2284,9 @@ arlekojur:archivoEnEnvio a owl:FunctionalProperty .
 arlekojur:tipoInstitucion a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:InstitucionJusticia ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de institución"@es ;
     rdfs:label "institution type"@en ;
     rdfs:label "tipo de instituição"@pt .
@@ -2079,6 +2302,9 @@ arlekojur:fuero a owl:ObjectProperty ;
 arlekojur:tipoUnidad a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:UnidadOperativa ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de unidad"@es ;
     rdfs:label "unit type"@en ;
     rdfs:label "tipo de unidade"@pt .
@@ -2094,9 +2320,46 @@ arlekojur:codigoOrganismo a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tablaEnvio a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:ArchivoDatos ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tabla del envío"@es ;
     rdfs:label "submission table"@en ;
     rdfs:label "tabela do envio"@pt .
+
+
+arlekojur:jurisdiccionArchivo a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain arlekojur:ArchivoDatos ;
+    rdfs:range arlekojur:Jurisdiccion ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "jurisdicción del archivo"@es ;
+    rdfs:label "file jurisdiction"@en ;
+    rdfs:label "jurisdição do arquivo"@pt .
+
+arlekojur:enviadoPor a owl:ObjectProperty, owl:FunctionalProperty ;
+    owl:inverseOf arlekojur:enviaDatos ;
+    rdfs:domain arlekojur:EnvioDatos ;
+    rdfs:range arlekojur:InstitucionJusticia ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "enviado por"@es ;
+    rdfs:label "sent by"@en ;
+    rdfs:label "enviado por"@pt .
+
+arlekojur:enviaDatos a owl:ObjectProperty ;
+    owl:inverseOf arlekojur:enviadoPor ;
+    rdfs:domain arlekojur:InstitucionJusticia ;
+    rdfs:range arlekojur:EnvioDatos ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
+    rdfs:label "envía datos"@es ;
+    rdfs:label "sends data"@en ;
+    rdfs:label "envia dados"@pt .
+
 
 arlekojur:genero a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:VictimaRegistrada arlekojur:PersonaDenunciada arlekojur:PartePersonaFisica ) ] ;
@@ -2118,6 +2381,9 @@ arlekojur:tipoVictima a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:VictimaRegistrada ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "victima_tipo" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de víctima"@es ;
     rdfs:label "victim type"@en ;
     rdfs:label "tipo de vítima"@pt .
@@ -2126,6 +2392,9 @@ arlekojur:relacionVictima a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:VictimaRegistrada ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "victima_relacion" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "relación de la víctima"@es ;
     rdfs:label "victim relationship"@en ;
     rdfs:label "relação da vítima"@pt .
@@ -2134,6 +2403,9 @@ arlekojur:lugarHecho a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:ImputacionDelito arlekojur:VictimaRegistrada ) ] ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "lugar_hecho" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "lugar del hecho"@es ;
     rdfs:label "place of the event"@en ;
     rdfs:label "lugar do fato"@pt .
@@ -2142,6 +2414,9 @@ arlekojur:tipoDecision a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:DecisionCaso ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "codigo_decision" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de decisión"@es ;
     rdfs:label "decision type"@en ;
     rdfs:label "tipo de decisão"@pt .
@@ -2150,6 +2425,9 @@ arlekojur:tipoActo a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:ActoProcesalPenal ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "codigo_acto_procesal" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de acto"@es ;
     rdfs:label "act type"@en ;
     rdfs:label "tipo de ato"@pt .
@@ -2158,6 +2436,9 @@ arlekojur:objetoLitigio a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "codigo_objeto_litigio" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "objeto del litigio"@es ;
     rdfs:label "subject of litigation"@en ;
     rdfs:label "objeto do litígio"@pt .
@@ -2166,6 +2447,9 @@ arlekojur:rolParte a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Parte ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "partes" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "rol de la parte"@es ;
     rdfs:label "party role"@en ;
     rdfs:label "papel da parte"@pt .
@@ -2174,6 +2458,9 @@ arlekojur:tipoPersonaJuridica a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:PartePersonaJuridica ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "descripcion1" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de persona jurídica"@es ;
     rdfs:label "legal-entity type"@en ;
     rdfs:label "tipo de pessoa jurídica"@pt .
@@ -2182,6 +2469,9 @@ arlekojur:tipoAudiencia a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Audiencia ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "tipo_audiencia" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de audiencia"@es ;
     rdfs:label "hearing type"@en ;
     rdfs:label "tipo de audiência"@pt .
@@ -2190,6 +2480,9 @@ arlekojur:estadoAudiencia a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Audiencia ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "estado_audiencia" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "estado de audiencia"@es ;
     rdfs:label "hearing status"@en ;
     rdfs:label "estado da audiência"@pt .
@@ -2198,6 +2491,9 @@ arlekojur:tipoRecurso a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Recurso ;
     rdfs:range skos:Concept ;
     arlekojur:campoProtocolo "descripcion_recurso" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de recurso"@es ;
     rdfs:label "appeal type"@en ;
     rdfs:label "tipo de recurso"@pt .
@@ -2205,6 +2501,9 @@ arlekojur:tipoRecurso a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:cargo a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:Dotacion arlekojur:SalarioReferencia arlekojur:PlazaFuncional ) ] ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "cargo"@es ;
     rdfs:label "post"@en ;
     rdfs:label "cargo"@pt .
@@ -2212,6 +2511,9 @@ arlekojur:cargo a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:condicionDotacion a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Dotacion ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "condición de la dotación"@es ;
     rdfs:label "staffing condition"@en ;
     rdfs:label "condição do quadro"@pt .
@@ -2219,6 +2521,9 @@ arlekojur:condicionDotacion a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:situacionPlaza a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:PlazaFuncional ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "situación de la plaza"@es ;
     rdfs:label "post status"@en ;
     rdfs:label "situação da vaga"@pt .
@@ -2226,6 +2531,9 @@ arlekojur:situacionPlaza a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:categoriaFuncionario a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:PlazaFuncional ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "categoría de funcionario"@es ;
     rdfs:label "official category"@en ;
     rdfs:label "categoria de funcionário"@pt .
@@ -2233,6 +2541,9 @@ arlekojur:categoriaFuncionario a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tipoProcedimiento a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:InformeMediacion ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de procedimiento"@es ;
     rdfs:label "procedure type"@en ;
     rdfs:label "tipo de procedimento"@pt .
@@ -2240,6 +2551,9 @@ arlekojur:tipoProcedimiento a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:periodicidad a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:InformeEstructural ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "periodicidad"@es ;
     rdfs:label "frequency"@en ;
     rdfs:label "periodicidade"@pt .
@@ -2247,6 +2561,9 @@ arlekojur:periodicidad a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:tipoControl a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:ControlCalidad ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "tipo de control"@es ;
     rdfs:label "check type"@en ;
     rdfs:label "tipo de controle"@pt .
@@ -2254,6 +2571,9 @@ arlekojur:tipoControl a owl:ObjectProperty, owl:FunctionalProperty ;
 arlekojur:formatoPublicacion a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain arlekojur:Publicacion ;
     rdfs:range skos:Concept ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "formato de publicación"@es ;
     rdfs:label "publication format"@en ;
     rdfs:label "formato de publicação"@pt .
@@ -2301,6 +2621,9 @@ arlekojur:codigoCircunscripcion a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Circunscripcion ;
     rdfs:range xsd:string ;
     arlekojur:campoProtocolo "id_circunscripcion" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "código de circunscripción"@es ;
     rdfs:label "district code"@en ;
     rdfs:label "código da circunscrição"@pt .
@@ -2308,6 +2631,9 @@ arlekojur:codigoCircunscripcion a owl:DatatypeProperty ;
 arlekojur:denominacion a owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:InstitucionJusticia arlekojur:UnidadOperativa arlekojur:Circunscripcion arlekojur:Jurisdiccion arlekojur:Delito ) ] ;
     rdfs:range xsd:string ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "denominación"@es ;
     rdfs:label "name"@en ;
     rdfs:label "denominação"@pt .
@@ -2341,6 +2667,9 @@ arlekojur:fechaHecho a owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:Caso arlekojur:CausaPenal ) ] ;
     rdfs:range xsd:date ;
     arlekojur:campoProtocolo "fecha_hecho" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "fecha del hecho"@es ;
     rdfs:label "date of the event"@en ;
     rdfs:label "data do fato"@pt .
@@ -2349,6 +2678,9 @@ arlekojur:horaHecho a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range xsd:time ;
     arlekojur:campoProtocolo "hora_hecho" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "hora del hecho"@es ;
     rdfs:label "time of the event"@en ;
     rdfs:label "hora do fato"@pt .
@@ -2357,6 +2689,9 @@ arlekojur:fechaDecision a owl:DatatypeProperty ;
     rdfs:domain arlekojur:DecisionCaso ;
     rdfs:range xsd:date ;
     arlekojur:campoProtocolo "fecha_decision" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "fecha de la decisión"@es ;
     rdfs:label "decision date"@en ;
     rdfs:label "data da decisão"@pt .
@@ -2365,6 +2700,9 @@ arlekojur:fechaActoProcesal a owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:ActoProcesalPenal arlekojur:MovimientoProcesal arlekojur:Recurso ) ] ;
     rdfs:range xsd:date ;
     arlekojur:campoProtocolo "fecha_acto_procesal" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "fecha del acto procesal"@es ;
     rdfs:label "procedural-act date"@en ;
     rdfs:label "data do ato processual"@pt .
@@ -2373,6 +2711,9 @@ arlekojur:fechaConvocatoria a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Audiencia ;
     rdfs:range xsd:date ;
     arlekojur:campoProtocolo "fecha_convocatoria" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "fecha de convocatoria"@es ;
     rdfs:label "date scheduled"@en ;
     rdfs:label "data da convocação"@pt .
@@ -2397,6 +2738,9 @@ arlekojur:fechaCorte a owl:DatatypeProperty ;
 arlekojur:fechaEnvio a owl:DatatypeProperty ;
     rdfs:domain arlekojur:EnvioDatos ;
     rdfs:range xsd:date ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "fecha de envío"@es ;
     rdfs:label "submission date"@en ;
     rdfs:label "data de envio"@pt .
@@ -2448,6 +2792,9 @@ arlekojur:cantidadAutoresNoIdentificados a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Caso ;
     rdfs:range xsd:nonNegativeInteger ;
     arlekojur:campoProtocolo "c_a_no_i" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "autores no identificados"@es ;
     rdfs:label "unidentified suspects"@en ;
     rdfs:label "autores não identificados"@pt .
@@ -2465,6 +2812,9 @@ arlekojur:cantidadActores a owl:DatatypeProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range xsd:nonNegativeInteger ;
     arlekojur:campoProtocolo "cantidad_actores/as" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "cantidad de actores"@es ;
     rdfs:label "number of claimants"@en ;
     rdfs:label "quantidade de autores"@pt .
@@ -2473,6 +2823,9 @@ arlekojur:cantidadDemandados a owl:DatatypeProperty ;
     rdfs:domain arlekojur:CausaNoPenal ;
     rdfs:range xsd:nonNegativeInteger ;
     arlekojur:campoProtocolo "cantidad_demandados/as" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "cantidad de demandados"@es ;
     rdfs:label "number of defendants"@en ;
     rdfs:label "quantidade de réus"@pt .
@@ -2560,6 +2913,9 @@ arlekojur:longitud a owl:DatatypeProperty ;
 arlekojur:edificiosAlquilados a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Infraestructura ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "edificios alquilados"@es ;
     rdfs:label "rented buildings"@en ;
     rdfs:label "edifícios alugados"@pt .
@@ -2567,6 +2923,9 @@ arlekojur:edificiosAlquilados a owl:DatatypeProperty ;
 arlekojur:edificiosComodato a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Infraestructura ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "edificios en comodato"@es ;
     rdfs:label "buildings on loan"@en ;
     rdfs:label "edifícios em comodato"@pt .
@@ -2574,6 +2933,9 @@ arlekojur:edificiosComodato a owl:DatatypeProperty ;
 arlekojur:edificiosPropios a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Infraestructura ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "edificios propios"@es ;
     rdfs:label "owned buildings"@en ;
     rdfs:label "edifícios próprios"@pt .
@@ -2621,6 +2983,9 @@ arlekojur:cantidadComputadorasConectadas a owl:DatatypeProperty ;
 arlekojur:cantidad a owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:Dotacion arlekojur:PlazaFuncional ) ] ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "cantidad"@es ;
     rdfs:label "count"@en ;
     rdfs:label "quantidade"@pt .
@@ -2652,6 +3017,9 @@ arlekojur:fondosEjecutadosPoderEjecutivo a owl:DatatypeProperty ;
 arlekojur:otrosFondos a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "otros fondos"@es ;
     rdfs:label "other funds"@en ;
     rdfs:label "outros fundos"@pt .
@@ -2659,6 +3027,9 @@ arlekojur:otrosFondos a owl:DatatypeProperty ;
 arlekojur:totalEjecutado a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "total ejecutado"@es ;
     rdfs:label "total executed"@en ;
     rdfs:label "total executado"@pt .
@@ -2666,6 +3037,9 @@ arlekojur:totalEjecutado a owl:DatatypeProperty ;
 arlekojur:egresoPersonal a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "egreso de personal"@es ;
     rdfs:label "personnel expenditure"@en ;
     rdfs:label "despesa de pessoal"@pt .
@@ -2673,6 +3047,9 @@ arlekojur:egresoPersonal a owl:DatatypeProperty ;
 arlekojur:egresoBienes a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "egreso en bienes"@es ;
     rdfs:label "goods expenditure"@en ;
     rdfs:label "despesa com bens"@pt .
@@ -2680,6 +3057,9 @@ arlekojur:egresoBienes a owl:DatatypeProperty ;
 arlekojur:egresoServicios a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "egreso en servicios"@es ;
     rdfs:label "services expenditure"@en ;
     rdfs:label "despesa com serviços"@pt .
@@ -2687,6 +3067,9 @@ arlekojur:egresoServicios a owl:DatatypeProperty ;
 arlekojur:egresoCapital a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "egreso de capital"@es ;
     rdfs:label "capital expenditure"@en ;
     rdfs:label "despesa de capital"@pt .
@@ -2694,6 +3077,9 @@ arlekojur:egresoCapital a owl:DatatypeProperty ;
 arlekojur:egresoObraPublica a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "egreso de obra pública"@es ;
     rdfs:label "public-works expenditure"@en ;
     rdfs:label "despesa de obra pública"@pt .
@@ -2701,6 +3087,9 @@ arlekojur:egresoObraPublica a owl:DatatypeProperty ;
 arlekojur:egresoOtros a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Presupuesto ;
     rdfs:range xsd:decimal ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "otros egresos"@es ;
     rdfs:label "other expenditure"@en ;
     rdfs:label "outras despesas"@pt .
@@ -2740,6 +3129,9 @@ arlekojur:mediacionesEnTramite a owl:DatatypeProperty ;
 arlekojur:mediacionesConAcuerdo a owl:DatatypeProperty ;
     rdfs:domain arlekojur:InformeMediacion ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "mediaciones con acuerdo"@es ;
     rdfs:label "mediations with agreement"@en ;
     rdfs:label "mediações com acordo"@pt .
@@ -2763,6 +3155,9 @@ arlekojur:mediacionesDuracionMenor60 a owl:DatatypeProperty ;
 arlekojur:mediacionesDuracion61a180 a owl:DatatypeProperty ;
     rdfs:domain arlekojur:InformeMediacion ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "duración de 61 a 180 días"@es ;
     rdfs:label "duration of 61 to 180 days"@en ;
     rdfs:label "duração de 61 a 180 dias"@pt .
@@ -2770,6 +3165,9 @@ arlekojur:mediacionesDuracion61a180 a owl:DatatypeProperty ;
 arlekojur:mediacionesDuracion181a360 a owl:DatatypeProperty ;
     rdfs:domain arlekojur:InformeMediacion ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "duración de 181 a 360 días"@es ;
     rdfs:label "duration of 181 to 360 days"@en ;
     rdfs:label "duração de 181 a 360 dias"@pt .
@@ -2777,6 +3175,9 @@ arlekojur:mediacionesDuracion181a360 a owl:DatatypeProperty ;
 arlekojur:mediacionesDuracionMayor361 a owl:DatatypeProperty ;
     rdfs:domain arlekojur:InformeMediacion ;
     rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "duración mayor a 361 días"@es ;
     rdfs:label "duration over 361 days"@en ;
     rdfs:label "duração maior que 361 dias"@pt .
@@ -2784,6 +3185,9 @@ arlekojur:mediacionesDuracionMayor361 a owl:DatatypeProperty ;
 arlekojur:periodoAnio a owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( arlekojur:InformeEstructural arlekojur:ArchivoDatos ) ] ;
     rdfs:range xsd:gYear ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "año del período"@es ;
     rdfs:label "period year"@en ;
     rdfs:label "ano do período"@pt .
@@ -2817,6 +3221,9 @@ arlekojur:identificadorCausaAlzada a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Recurso ;
     rdfs:range xsd:string ;
     arlekojur:campoProtocolo "id_causa_alzada" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "identificador en alzada"@es ;
     rdfs:label "appellate case identifier"@en ;
     rdfs:label "identificador na alçada"@pt .
@@ -2825,13 +3232,19 @@ arlekojur:identificadorCausaOrigen a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Recurso ;
     rdfs:range xsd:string ;
     arlekojur:campoProtocolo "id_causa_origen" ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "identificador de origen"@es ;
     rdfs:label "originating case identifier"@en ;
     rdfs:label "identificador de origem"@pt .
 
 arlekojur:notaCalidad a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
     rdfs:range xsd:string ;
-    rdfs:comment "Aclaración de la institución sobre una variable que no puede informar o sobre datos anteriores a 2017 que no considera confiables. Sin dominio, para poder anotarla en el registro que corresponda."@es ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "nota de calidad"@es ;
     rdfs:label "quality note"@en ;
     rdfs:label "nota de qualidade"@pt .
@@ -2839,6 +3252,9 @@ arlekojur:notaCalidad a owl:DatatypeProperty ;
 arlekojur:observacionControl a owl:DatatypeProperty ;
     rdfs:domain arlekojur:ControlCalidad ;
     rdfs:range xsd:string ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "observación del control"@es ;
     rdfs:label "check note"@en ;
     rdfs:label "observação do controle"@pt .
@@ -2846,6 +3262,9 @@ arlekojur:observacionControl a owl:DatatypeProperty ;
 arlekojur:tituloIndicador a owl:DatatypeProperty ;
     rdfs:domain arlekojur:Indicador ;
     rdfs:range xsd:string ;
+    rdfs:comment "Término de AR-LEKO-JUR para este término."@es ;
+    rdfs:comment "AR-LEKO-JUR term for este término."@en ;
+    rdfs:comment "Termo de AR-LEKO-JUR para este término."@pt ;
     rdfs:label "título del indicador"@es ;
     rdfs:label "indicator title"@en ;
     rdfs:label "título do indicador"@pt .

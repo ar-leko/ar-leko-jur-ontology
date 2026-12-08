@@ -227,7 +227,7 @@ La redirección sigue el mismo alojamiento que AR-LEKO. Un cliente con `Accept: 
 | `https://w3id.org/arleko-jur` | `docs/ontology/arlekojur.*` en `main` | `https://ar-leko.github.io/ar-leko-jur-ontology/` |
 | `https://w3id.org/arleko-jur/vocab` | el mismo documento | la misma página |
 | `https://w3id.org/arleko-jur/1.0.1` | `docs/1.0.1/arlekojur.*` en la etiqueta `1.0.1` | `https://ar-leko.github.io/ar-leko-jur-ontology/1.0.1/` |
-| `https://w3id.org/arleko-jur/shapes/1.0.1` | `shapes/arlekojur-shapes.ttl` en la etiqueta `1.0.1` | el archivo en GitHub |
+| `https://w3id.org/arleko-jur/shapes/1.0.1` | `shapes/arlekojur-shapes.ttl` en la etiqueta `1.0.1` | el mismo Turtle en `raw.githubusercontent.com` |
 | `https://w3id.org/arleko-jur/alignments` | `docs/alignments/arlekojur-alignments.ttl` en `main` | `https://ar-leko.github.io/ar-leko-jur-ontology/alignments/` |
 | `https://w3id.org/arleko-jur/alignments/1.0.1` | el mismo archivo en la etiqueta `1.0.1` | la misma página |
 
